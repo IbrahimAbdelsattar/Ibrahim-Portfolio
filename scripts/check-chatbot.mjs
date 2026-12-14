@@ -7,10 +7,7 @@ const apiUrl = process.argv.find(arg => arg.startsWith('--url='))?.slice(6);
 let local;
 if (!apiUrl) {
   local = parseEnv(readFileSync(new URL('../.env.vercel.local', import.meta.url), 'utf8'));
-  const required = local.OPENROUTER_API_KEY
-    ? ['OPENROUTER_API_KEY', 'OPENROUTER_MODEL']
-    : ['OMNIROUTE_API_KEY', 'OMNIROUTE_API_URL', 'OMNIROUTE_MODEL'];
-  for (const name of required) {
+  for (const name of ['CHATBOT_API_KEY', 'CHATBOT_BASE_URL', 'CHATBOT_MODEL']) {
     if (!local[name]?.trim()) throw new Error(`${name} is missing from .env.vercel.local`);
   }
   console.log('Using server configuration from .env.vercel.local (key not displayed).');

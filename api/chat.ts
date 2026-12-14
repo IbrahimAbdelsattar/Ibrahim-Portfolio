@@ -63,7 +63,8 @@ function streamReply(response: Response, controller: AbortController, cleanup: (
             if (event.error || event.choices?.[0]?.finish_reason === "error") throw new Error("Provider stream failed");
             const delta = event.choices?.[0]?.delta?.content;
             if (typeof delta === "string" && delta) { text += delta; emit({ type: "delta", text: delta }); }
-            if (event.choices?.[0]?.finish_reason === "stop") completed = true;
+            // Any non-error finish reason ("stop", "length", ...) ends a valid answer.
+            if (typeof event.choices?.[0]?.finish_reason === "string") completed = true;
           }
         } else {
           const reply = parseReply(await response.text());
@@ -84,6 +85,27 @@ function streamReply(response: Response, controller: AbortController, cleanup: (
     "Cache-Control": "no-cache, no-store, no-transform",
     "X-Accel-Buffering": "no",
   } });
+}
+
+/**
+ * Read the OpenAI-compatible provider from server-only environment variables.
+ * CHATBOT_BASE_URL may be the API root (https://openrouter.ai/api/v1) or the
+ * full chat completions endpoint; "/chat/completions" is added when missing.
+ */
+export function resolveChatProvider(env: ChatEnvironment):
+  { url: URL; key: string; model: string } | { error: string } {
+  const key = env.CHATBOT_API_KEY?.trim();
+  const baseUrl = env.CHATBOT_BASE_URL?.trim();
+  const model = env.CHATBOT_MODEL?.trim();
+  if (!key || !baseUrl || !model) return { error: "Chatbot is not configured" };
+  try {
+    const url = new URL(baseUrl);
+    const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    if (url.protocol !== "https:" && !(local && url.protocol === "http:")) throw new Error("Insecure endpoint");
+    if (url.username || url.password) throw new Error("Credentials belong in CHATBOT_API_KEY");
+    if (!/\/chat\/completions\/?$/.test(url.pathname)) url.pathname = `${url.pathname.replace(/\/+$/, "")}/chat/completions`;
+    return { url, key, model };
+  } catch { return { error: "Chatbot endpoint or model is not configured correctly" }; }
 }
 
 export async function fetchChat(request: Request, env: ChatEnvironment = process.env): Promise<Response> {
@@ -115,101 +137,67 @@ export async function fetchChat(request: Request, env: ChatEnvironment = process
   )) return json({ error: "Invalid conversation history" }, 400);
   const history: ConversationTurn[] = rawHistory.map(turn => ({ role: turn.role, content: turn.content }));
 
-  // OpenRouter is exclusive when configured: use the owner's selected model,
-  // without falling back to stale credentials or a different paid model.
-  const openRouterKey = env.OPENROUTER_API_KEY?.trim();
-  const openRouterModel = env.OPENROUTER_MODEL?.trim();
-  const openRouterFallback = env.OPENROUTER_FALLBACK_MODEL?.trim();
-  if (openRouterKey && !openRouterModel)
-    return json({ error: "OpenRouter model is not configured" }, 503);
-  if (openRouterKey && openRouterFallback && !openRouterFallback.endsWith(":free") && openRouterFallback !== "openrouter/free")
-    return json({ error: "The automatic fallback must be a free model" }, 503);
-  // Legacy providers remain available for installations without OpenRouter.
-  const omniKey = env.OMNIROUTE_API_KEY?.trim();
-  const omniUrl = env.OMNIROUTE_API_URL?.trim();
-  const omniModel = env.OMNIROUTE_MODEL?.trim();
-  if (!openRouterKey && omniKey) {
-    try {
-      if (!omniUrl || !omniModel || new URL(omniUrl).protocol !== "https:") throw new Error("Invalid configuration");
-    } catch { return json({ error: "Chatbot endpoint or model is not configured correctly" }, 503); }
-  }
-  // Retain the incoming real Gateway integration, with refreshed platform OIDC.
-  const runtimeOidc = env.VERCEL === "1" ? request.headers.get("x-vercel-oidc-token") : null;
-  const gatewayKey = env.AI_GATEWAY_API_KEY || runtimeOidc || env.VERCEL_OIDC_TOKEN;
-  const providers = openRouterKey ? [openRouterModel!, ...(openRouterFallback && openRouterFallback !== openRouterModel ? [openRouterFallback] : [])]
-    .map(model => ({ name: "openrouter", url: "https://openrouter.ai/api/v1/chat/completions", key: openRouterKey, model })) : [
-    ...(omniKey && omniUrl && omniModel ? [{ name: "omniroute", url: omniUrl, key: omniKey, model: omniModel }] : []),
-    ...(gatewayKey ? [{ name: "vercel", url: "https://ai-gateway.vercel.sh/v1/chat/completions",
-      key: gatewayKey, model: env.AI_GATEWAY_MODEL || "google/gemini-3.1-flash-lite" }] : []),
-  ];
-  if (!providers.length) return json({ error: "Chatbot is not configured" }, 503);
+  // One OpenAI-compatible provider, configured only through server environment
+  // variables, so the owner can switch OpenRouter, OmniRoute or any other
+  // compatible service in Vercel without a code change.
+  const config = resolveChatProvider(env);
+  if ("error" in config) return json({ error: config.error }, 503);
+  const provider = { name: config.url.host, url: config.url.toString(), key: config.key, model: config.model };
   const deadline = Date.now() + CHAT_PROVIDER_TIMEOUT_MS;
-  let timedOut = false;
-  let authenticationFailed = false;
-  let busy = false;
-  let rateLimited = false;
-  let retryAfter = 3;
-  for (const [index, provider] of providers.entries()) {
-    const remaining = deadline - Date.now();
-    if (remaining < 500 || request.signal.aborted) break;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), index === 0 && providers.length > 1 ? Math.min(8000, remaining) : remaining);
-    let streamOwnsTimer = false;
-    try {
-      const options = {
-        method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${provider.key}` },
-        body: JSON.stringify({ model: provider.model, temperature: 0.2, max_tokens: CHAT_MAX_OUTPUT_TOKENS,
-          messages: [{ role: "system", content: `${IBRAHIM_SYSTEM_PROMPT}\n\nVERIFIED PUBLIC EVIDENCE:\n${buildAssistantContext(message, history, true)}` },
-            ...history, { role: "user", content: message }], stream: streaming,
-          ...(provider.name === "openrouter" ? { reasoning: { enabled: false }, provider: { sort: "latency" } } : {}),
-        }),
-        signal: AbortSignal.any([request.signal, controller.signal]),
-      };
-      let response = await fetch(provider.url, options);
-      // Give an overloaded free endpoint time to recover. Retry only before any
-      // text is delivered, with cancellation and the existing overall deadline.
-      for (const delay of provider.name === "openrouter" ? (providers.length > 1 && index === 0 ? [300] : [300, 900, 1800]) : []) {
-        if (![502, 503, 504].includes(response.status) || deadline - Date.now() < delay + 1000) break;
-        await response.body?.cancel();
-        await waitForRetry(delay, options.signal);
-        response = await fetch(provider.url, options);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CHAT_PROVIDER_TIMEOUT_MS);
+  let streamOwnsTimer = false;
+  try {
+    const options = {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${provider.key}` },
+      body: JSON.stringify({ model: provider.model, temperature: 0.2, max_tokens: CHAT_MAX_OUTPUT_TOKENS,
+        messages: [{ role: "system", content: `${IBRAHIM_SYSTEM_PROMPT}\n\nVERIFIED PUBLIC EVIDENCE:\n${buildAssistantContext(message, history, true)}` },
+          ...history, { role: "user", content: message }], stream: streaming }),
+      signal: AbortSignal.any([request.signal, controller.signal]),
+    };
+    let response = await fetch(provider.url, options);
+    // Give an overloaded endpoint time to recover. Retry only before any text
+    // is delivered, with cancellation and the overall deadline.
+    for (const delay of [300, 900, 1800]) {
+      if (![502, 503, 504].includes(response.status) || deadline - Date.now() < delay + 1000) break;
+      await response.body?.cancel();
+      await waitForRetry(delay, options.signal);
+      response = await fetch(provider.url, options);
+    }
+    if (response.ok) {
+      if (streaming) {
+        streamOwnsTimer = true;
+        return streamReply(response, controller, () => clearTimeout(timer), provider.name);
       }
-      if (response.ok) {
-        if (streaming) {
-          streamOwnsTimer = true;
-          return streamReply(response, controller, () => clearTimeout(timer), provider.name);
-        }
-        const reply = parseReply(await response.text());
-        if (typeof reply === "string" && reply.trim()) return json({ reply: reply.trim(), isLive: true, source: "ai" });
-        console.warn("portfolio_chat_provider_unavailable", { provider: provider.name, reason: "empty_reply" });
-      } else {
-        authenticationFailed ||= [401, 403].includes(response.status);
-        busy ||= [502, 503, 504].includes(response.status);
-        rateLimited ||= response.status === 429;
-        const hint = Number(response.headers.get("retry-after"));
-        if (response.status === 429 && Number.isFinite(hint) && hint > 0) retryAfter = Math.min(Math.ceil(hint), 86400);
-        const reason = await providerFailureReason(response);
-        console.warn("portfolio_chat_provider_unavailable", {
-          provider: provider.name, status: response.status, ...(reason ? { reason } : {}),
-        });
-        if (provider.name === "openrouter" && [401, 403].includes(response.status)) break;
-      }
-    } catch (error) {
-      timedOut ||= controller.signal.aborted || (error instanceof Error && error.name === "AbortError");
-      if (!request.signal.aborted) console.warn("portfolio_chat_provider_unavailable", {
-        provider: provider.name, reason: timedOut ? "timeout" : "connection_or_invalid_reply",
-      });
-    } finally { if (!streamOwnsTimer) clearTimeout(timer); }
-  }
-  // Generation failures are errors, never local profile text presented as AI.
-  if (authenticationFailed) return json({ error: "The AI service is currently unavailable.", code: "PROVIDER_AUTH_FAILED" }, 502);
-  if (rateLimited || busy) {
-    const response = json({ error: rateLimited ? "The AI provider is temporarily rate limited." : "The AI provider is temporarily busy.",
-      code: rateLimited ? "PROVIDER_RATE_LIMITED" : "PROVIDER_BUSY", retryAfter }, rateLimited ? 429 : 503);
-    response.headers.set("Retry-After", String(retryAfter));
-    return response;
-  }
-  return json({ error: timedOut ? "The AI provider timed out." : "The AI provider returned no usable answer." }, timedOut ? 504 : 502);
+      const reply = parseReply(await response.text());
+      if (typeof reply === "string" && reply.trim()) return json({ reply: reply.trim(), isLive: true, source: "ai" });
+      console.warn("portfolio_chat_provider_unavailable", { provider: provider.name, reason: "empty_reply" });
+      return json({ error: "The AI provider returned no usable answer." }, 502);
+    }
+    const reason = await providerFailureReason(response);
+    console.warn("portfolio_chat_provider_unavailable", {
+      provider: provider.name, status: response.status, ...(reason ? { reason } : {}),
+    });
+    // Generation failures are errors, never local profile text presented as AI.
+    if ([401, 403].includes(response.status))
+      return json({ error: "The AI service is currently unavailable.", code: "PROVIDER_AUTH_FAILED" }, 502);
+    if ([429, 502, 503, 504].includes(response.status)) {
+      const rateLimited = response.status === 429;
+      const hint = Number(response.headers.get("retry-after"));
+      const retryAfter = rateLimited && Number.isFinite(hint) && hint > 0 ? Math.min(Math.ceil(hint), 86400) : 3;
+      const failure = json({ error: rateLimited ? "The AI provider is temporarily rate limited." : "The AI provider is temporarily busy.",
+        code: rateLimited ? "PROVIDER_RATE_LIMITED" : "PROVIDER_BUSY", retryAfter }, rateLimited ? 429 : 503);
+      failure.headers.set("Retry-After", String(retryAfter));
+      return failure;
+    }
+    return json({ error: "The AI provider returned no usable answer." }, 502);
+  } catch (error) {
+    const timedOut = controller.signal.aborted || (error instanceof Error && error.name === "AbortError");
+    if (!request.signal.aborted) console.warn("portfolio_chat_provider_unavailable", {
+      provider: provider.name, reason: timedOut ? "timeout" : "connection_or_invalid_reply",
+    });
+    return json({ error: timedOut ? "The AI provider timed out." : "The AI provider returned no usable answer." }, timedOut ? 504 : 502);
+  } finally { if (!streamOwnsTimer) clearTimeout(timer); }
 }
 
 // Share the deployed Web handler with Vite's Node middleware and CLI checks.

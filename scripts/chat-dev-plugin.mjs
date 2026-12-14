@@ -2,15 +2,14 @@ import { loadEnv } from 'vite';
 import { handleChat } from '../api/chat.ts';
 
 export function chatDevPlugin() {
-  const names = ['OPENROUTER_API_KEY', 'OPENROUTER_MODEL', 'OPENROUTER_FALLBACK_MODEL', 'OMNIROUTE_API_URL', 'OMNIROUTE_API_KEY', 'OMNIROUTE_MODEL',
-    'AI_GATEWAY_API_KEY', 'AI_GATEWAY_MODEL', 'VERCEL_OIDC_TOKEN'];
+  const names = ['CHATBOT_API_KEY', 'CHATBOT_BASE_URL', 'CHATBOT_MODEL'];
   const runtimeEnv = Object.fromEntries(names.map(name => [name, process.env[name]]));
   return {
     name: 'portfolio-chat-api',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         if (req.url?.split('?')[0] !== '/api/chat') return next();
-        const env = loadEnv('vercel', server.config.root, ['OMNIROUTE_', 'OPENROUTER_', 'AI_GATEWAY_', 'VERCEL_OIDC_TOKEN']);
+        const env = loadEnv('vercel', server.config.root, ['CHATBOT_']);
         const config = Object.fromEntries(names.map(name => [name, runtimeEnv[name] || env[name]]));
         res.status = code => { res.statusCode = code; return res; };
         res.json = body => {

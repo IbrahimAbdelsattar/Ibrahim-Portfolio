@@ -70,8 +70,8 @@ const post = (body, extra = {}) => new Request('https://portfolio.example/api/ch
 });
 
 const providerEnv = (values = {}) => {
-  values = { ...(values.OMNIROUTE_API_KEY ? { OMNIROUTE_API_URL: 'https://omniroute.example/v1/chat/completions', OMNIROUTE_MODEL: 'test-model' } : {}), ...values };
-  const names = ['OPENROUTER_API_KEY', 'OPENROUTER_MODEL', 'OMNIROUTE_API_KEY', 'OMNIROUTE_API_URL', 'OMNIROUTE_MODEL', 'VITE_OMNIROUTE_API_KEY', 'AI_GATEWAY_API_KEY', 'VERCEL_OIDC_TOKEN', 'AI_GATEWAY_MODEL', 'VERCEL'];
+  values = { ...(values.CHATBOT_API_KEY ? { CHATBOT_BASE_URL: 'https://provider.example/v1', CHATBOT_MODEL: 'test-model' } : {}), ...values };
+  const names = ['CHATBOT_API_KEY', 'CHATBOT_BASE_URL', 'CHATBOT_MODEL', 'VITE_CHATBOT_API_KEY'];
   const saved = Object.fromEntries(names.map(name => [name, process.env[name]]));
   for (const name of names) {
     if (values[name] === undefined) delete process.env[name]; else process.env[name] = values[name];
@@ -104,7 +104,7 @@ test('API validates requests and returns an error without a provider', async () 
 });
 
 test('provider receives verified evidence and allowed roles, with an error on failure', async () => {
-  const restore = providerEnv({ OMNIROUTE_API_KEY: 'unit-test-placeholder' });
+  const restore = providerEnv({ CHATBOT_API_KEY: 'unit-test-placeholder' });
   const originalFetch = globalThis.fetch;
   let payload;
   globalThis.fetch = async (_url, options) => {
@@ -130,65 +130,18 @@ test('provider receives verified evidence and allowed roles, with an error on fa
   }
 });
 
-test('Vercel OIDC authenticates generated answers and a gateway key takes precedence', async () => {
-  const originalFetch = globalThis.fetch;
-  const restore = providerEnv({ VERCEL_OIDC_TOKEN: 'test-oidc-not-a-real-token' });
-  const calls = [];
-  globalThis.fetch = async (url, options) => {
-    calls.push({ url, options, payload: JSON.parse(options.body) });
-    return Response.json({ choices: [{ message: { content: 'أنا شغال Full Stack AI Engineer في EFS من يونيو 2026.' } }] });
-  };
-  try {
-    const data = await (await handler.fetch(post({ message: 'عرفني على خبرتك' }))).json();
-    assert.equal(data.source, 'ai');
-    assert.equal(calls[0].url, 'https://ai-gateway.vercel.sh/v1/chat/completions');
-    assert.equal(calls[0].options.headers.Authorization, 'Bearer test-oidc-not-a-real-token');
-    assert.equal(calls[0].payload.model, 'google/gemini-3.1-flash-lite');
-    assert.match(calls[0].payload.messages[0].content, /VERIFIED PUBLIC EVIDENCE/);
-    process.env.AI_GATEWAY_API_KEY = 'test-gateway-key';
-    process.env.AI_GATEWAY_MODEL = 'configured-model';
-    await handler.fetch(post({ message: 'EFS' }));
-    assert.equal(calls[1].options.headers.Authorization, 'Bearer test-gateway-key');
-    assert.equal(calls[1].payload.model, 'configured-model');
-  } finally { globalThis.fetch = originalFetch; restore(); }
-});
-
-test('live Vercel requests use the rotated platform token instead of a stale build token', async () => {
-  const restore = providerEnv({ VERCEL: '1', VERCEL_OIDC_TOKEN: 'stale-build-token' });
-  const originalFetch = globalThis.fetch;
-  let authorization;
-  globalThis.fetch = async (_url, options) => {
-    authorization = options.headers.Authorization;
-    return Response.json({ choices: [{ message: { content: 'I work at EFS.' } }] });
-  };
-  try {
-    const data = await (await handler.fetch(post({ message: 'EFS' }, { 'x-vercel-oidc-token': 'fresh-platform-token' }))).json();
-    assert.equal(data.source, 'ai');
-    assert.equal(authorization, 'Bearer fresh-platform-token');
-    delete process.env.VERCEL;
-    await handler.fetch(post({ message: 'EFS' }, { 'x-vercel-oidc-token': 'untrusted-local-header' }));
-    assert.equal(authorization, 'Bearer stale-build-token');
-  } finally { globalThis.fetch = originalFetch; restore(); }
-});
-
-test('unavailable OmniRoute fails over to Vercel and diagnostics never log conversation or secrets', async () => {
-  const restore = providerEnv({ OMNIROUTE_API_KEY: 'test-omni-secret', VERCEL_OIDC_TOKEN: 'test-oidc-secret' });
+test('provider failures are errors and diagnostics never log conversation or secrets', async () => {
+  const restore = providerEnv({ CHATBOT_API_KEY: 'test-provider-secret' });
   const originalFetch = globalThis.fetch;
   const originalWarn = console.warn;
   const warnings = [];
-  const calls = [];
   console.warn = (...args) => warnings.push(args);
-  globalThis.fetch = async url => {
-    calls.push(url);
-    return calls.length === 1 ? Response.json({ error: 'provider error body' }, { status: 401 })
-      : Response.json({ choices: [{ message: { content: 'I work at EFS.' } }] });
-  };
+  globalThis.fetch = async () => Response.json({ error: 'provider error body' }, { status: 401 });
   try {
-    const data = await (await handler.fetch(post({ message: 'private-message-sentinel' }))).json();
-    assert.equal(data.source, 'ai');
-    assert.equal(calls.length, 2);
-    assert.match(calls[1], /ai-gateway.vercel.sh/);
-    assert.deepEqual(warnings, [['portfolio_chat_provider_unavailable', { provider: 'omniroute', status: 401 }]]);
+    const response = await handler.fetch(post({ message: 'private-message-sentinel' }));
+    assert.equal(response.status, 502);
+    assert.equal((await response.json()).reply, undefined);
+    assert.deepEqual(warnings, [['portfolio_chat_provider_unavailable', { provider: 'provider.example', status: 401 }]]);
     assert.doesNotMatch(JSON.stringify(warnings), /secret|private-message-sentinel|provider error body/);
     globalThis.fetch = async () => Response.json({ error: 'unavailable' }, { status: 402 });
     const unavailable = await handler.fetch(post({ message: 'EFS' }));
