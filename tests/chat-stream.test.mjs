@@ -7,7 +7,7 @@ import { buildAssistantContext } from '../src/data/ibrahimKnowledge.ts';
 
 const originalFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = originalFetch; });
-const config = { OPENROUTER_API_KEY: 'server-test-key', OPENROUTER_MODEL: 'nvidia/nemotron-3.5-super-vl:free' };
+const config = { CHATBOT_API_KEY: 'server-test-key', CHATBOT_BASE_URL: 'https://provider.example/api/v1', CHATBOT_MODEL: 'vendor/test-model' };
 const encoder = new TextEncoder();
 const event = data => `data: ${JSON.stringify(data)}\r\n\r\n`;
 const delta = text => event({ choices: [{ delta: { content: text } }] });
@@ -22,7 +22,7 @@ test('visible Arabic text travels from provider through API to client before gen
   const upstream = new ReadableStream({ start(c) { source = c; } });
   let payload;
   wire(async (url, options) => {
-    assert.equal(url, 'https://openrouter.ai/api/v1/chat/completions');
+    assert.equal(url, 'https://provider.example/api/v1/chat/completions');
     payload = JSON.parse(options.body);
     return responseFor(upstream);
   });
@@ -39,8 +39,9 @@ test('visible Arabic text travels from provider through API to client before gen
   assert.equal(finished, false);
   assert.equal(updates[0], 'أهلاً');
   assert.equal(payload.stream, true);
-  assert.deepEqual(payload.provider, { sort: 'latency' });
-  assert.deepEqual(payload.reasoning, { enabled: false });
+  assert.equal(payload.model, 'vendor/test-model');
+  assert.equal(payload.provider, undefined, 'no provider-specific request fields');
+  assert.equal(payload.reasoning, undefined, 'no provider-specific request fields');
   source.enqueue(encoder.encode(delta('**إبراهيم**\nhttps://example.com/project') + event({ choices: [{ delta: {}, finish_reason: 'stop' }] }) + 'data: [DONE]\r\n\r\n'));
   source.close();
   const result = await answer;
@@ -61,7 +62,7 @@ test('errors, truncated or empty streams cannot become successful AI answers', a
   }
 });
 
-test('transient OpenRouter rejections use bounded retries before any answer text is delivered', async () => {
+test('transient provider rejections use bounded retries before any answer text is delivered', async () => {
   let calls = 0;
   wire(async () => ++calls === 1 ? new Response('Busy', { status: 502 })
     : responseFor(textStream(delta('Recovered answer') + 'data: [DONE]\n\n')));
@@ -108,11 +109,11 @@ test('compact context retains profile facts, named project evidence, and upstrea
   assert.ok(compact.length < full.length / 2);
   assert.match(compact, /MTI University/);
   assert.match(compact, /3\.5/);
-  assert.equal(JSON.parse(compact).repositoryCounts.total, 60);
+  assert.equal(JSON.parse(compact).repositoryCounts.total, 67);
   const project = JSON.parse(buildAssistantContext('Tell me about OpenClaw', [], true)).relevantProjects[0];
   assert.equal(project.sourceKind, 'fork');
   assert.match(project.upstreamUrl, /^https:\/\/github.com\//);
-  assert.equal(JSON.parse(buildAssistantContext('List all repositories', [], true)).repositoryDirectory.length, 60);
+  assert.equal(JSON.parse(buildAssistantContext('List all repositories', [], true)).repositoryDirectory.length, 67);
 });
 
 test('a follow-up survives several provider 502s without changing its conversation or model', async () => {
@@ -129,7 +130,7 @@ test('a follow-up survives several provider 502s without changing its conversati
   assert.equal(result.text, 'More about his projects.');
   assert.equal(bodies.length, 4);
   assert.ok(bodies.every(body => JSON.stringify(body) === JSON.stringify(bodies[0])));
-  assert.equal(bodies[0].model, config.OPENROUTER_MODEL);
+  assert.equal(bodies[0].model, config.CHATBOT_MODEL);
   assert.deepEqual(bodies[0].messages.slice(-3), [
     { role: 'user', content: 'Tell me about Ibrahim' },
     { role: 'assistant', content: 'He is an AI engineer.' },
@@ -149,31 +150,6 @@ test('upstream rate limits stay 429 with Retry-After and are not blindly retried
   assert.equal(body.code, 'PROVIDER_RATE_LIMITED');
   assert.equal(calls, 1);
   assert.ok(!JSON.stringify(body).includes('private-upstream-sentinel'));
-});
-
-test('an explicitly configured free fallback recovers a rejected primary with the same conversation', async () => {
-  const bodies = [];
-  globalThis.fetch = async (_, options) => {
-    const body = JSON.parse(options.body);bodies.push(body);
-    return body.model === config.OPENROUTER_MODEL ? Response.json({ error: { code: 429 } }, { status: 429 })
-      : responseFor(textStream(delta('Fallback answer') + 'data: [DONE]\n\n'));
-  };
-  const response = await fetchChat(post({ message: 'what more', history: [{ role: 'user', content: 'Tell me about Ibrahim' }], stream: true }),
-    { ...config, OPENROUTER_FALLBACK_MODEL: 'openrouter/free' });
-  assert.equal(response.status, 200);
-  let result='';for await(const raw of readSseData(response.body)){const event=JSON.parse(raw);if(event.type==='delta')result+=event.text;}
-  assert.equal(result, 'Fallback answer');
-  assert.deepEqual(bodies.map(b=>b.model), [config.OPENROUTER_MODEL, 'openrouter/free']);
-  assert.deepEqual(bodies[0].messages, bodies[1].messages);
-});
-
-test('a paid fallback is rejected and failed credentials never trigger model fallback', async () => {
-  let calls=0;
-  globalThis.fetch=async()=>{calls++;return new Response('Invalid key',{status:401});};
-  const invalid=await fetchChat(post({message:'Hello',stream:true}),{...config,OPENROUTER_FALLBACK_MODEL:'paid/model'});
-  assert.equal(invalid.status,503);assert.equal(calls,0);
-  const auth=await fetchChat(post({message:'Hello',stream:true}),{...config,OPENROUTER_FALLBACK_MODEL:'openrouter/free'});
-  assert.equal(auth.status,502);assert.equal(calls,1);
 });
 
 test('requests from the same IP have no local quota and accept larger questions and previous replies', async () => {

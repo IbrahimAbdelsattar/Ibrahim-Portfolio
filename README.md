@@ -55,7 +55,7 @@ flowchart TD
 
 ### Main workflow
 
-Portfolio navigation runs in React. Chat requests reach the same-origin Vercel function. The function uses verified profile and repository evidence with OmniRoute or Vercel AI Gateway. If live generation fails, the UI shows a localized error and retry action. Neither the function nor the browser substitutes a canned answer.
+Portfolio navigation runs in React. Chat requests reach the same-origin Vercel function. The function uses verified profile and repository evidence with one OpenAI-compatible provider configured through environment variables. If live generation fails, the UI shows a localized error and retry action. Neither the function nor the browser substitutes a canned answer.
 
 ```mermaid
 sequenceDiagram
@@ -109,14 +109,20 @@ Open the local origin printed by the development server.
 
 ## Chat runtime
 
-Deploy the repository to Vercel to run `api/chat.ts` with the frontend. `npm run dev` also serves the same handler through Vite middleware, loading server-only OmniRoute settings from `.env.vercel.local`. A static preview requires an API server to generate answers.
+Deploy the repository to Vercel to run `api/chat.ts` with the frontend. `npm run dev` also serves the same handler through Vite middleware, loading the server-only settings from `.env.vercel.local`. A static preview requires an API server to generate answers.
 
-On Vercel, generated replies authenticate to AI Gateway with the refreshed `x-vercel-oidc-token` request header injected by the platform, without a permanent API key. The header is read only in the Vercel runtime; `VERCEL_OIDC_TOKEN` is used for local development. AI Gateway access and credits must be available on the linked team. The default model is `google/gemini-3.1-flash-lite`; set `AI_GATEWAY_MODEL` to override it. A server-only `AI_GATEWAY_API_KEY` takes precedence over OIDC when configured, and works for development outside Vercel.
+The chatbot talks to any OpenAI-compatible chat completions API (for example OpenRouter or OmniRoute). There is no provider-specific code: switch providers by changing three server-only environment variables in Vercel and redeploying.
 
-OmniRoute is tried first using `OMNIROUTE_API_KEY`, `OMNIROUTE_MODEL`, and the full HTTPS completion endpoint in `OMNIROUTE_API_URL`. These three variables must be configured on the server. Client-exposed `VITE_` credentials are never accepted. Vercel AI Gateway is tried next when configured. The entire generation attempt is bounded to 120 seconds; when both providers are available, OmniRoute gets up to eight seconds before trying Gateway. Operational logs include only provider names and failure categories or HTTP status, never prompts, credentials, or provider error bodies.
+| Variable | Example | Notes |
+|---|---|---|
+| `CHATBOT_BASE_URL` | `https://openrouter.ai/api/v1` | API root or the full `/chat/completions` endpoint. HTTPS only. |
+| `CHATBOT_API_KEY` | (secret) | Sent as `Authorization: Bearer …`. Never prefix it with `VITE_`. |
+| `CHATBOT_MODEL` | `vendor/model-id` | Model id exactly as the provider names it. |
 
-Use `npm run check:chat` to verify live OmniRoute responses against `.env.vercel.local`; automated tests use controlled provider responses and do not prove that a real key works.
+All three must be set, or the API answers 503 without calling a provider. `VITE_CHATBOT_ENABLED=true` (a public build-time flag) shows the launcher. Operational logs include only the provider host and failure category or HTTP status, never prompts, credentials, or provider error bodies.
 
-`GET /api/chat` reports readiness; `POST /api/chat` accepts up to 10,000 characters and twelve conversation turns. Replies are not cached or persisted. There is no application request-count quota; OpenRouter and its model providers still enforce their own limits. Requests retain size validation, replies allow up to 4,096 output tokens, and the provider timeout is 120 seconds (the function allows 150 seconds).
+Use `npm run check:chat` to verify live responses against `.env.vercel.local`; automated tests use controlled provider responses and do not prove that a real key works.
+
+`GET /api/chat` reports readiness; `POST /api/chat` accepts up to 10,000 characters and twelve conversation turns. Replies are not cached or persisted. There is no application request-count quota; the configured provider still enforces its own limits. Requests retain size validation, replies allow up to 4,096 output tokens, and the provider timeout is 120 seconds (the function allows 150 seconds).
 
 Streaming text is forwarded as it arrives, then presented with a short adaptive animation buffer to smooth network bursts. The chat follows new text only while the reader is near the bottom; scrolling up preserves their reading position. Reduced-motion users receive text directly.

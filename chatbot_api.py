@@ -31,10 +31,10 @@ def configuration():
     if env_file.exists():
         for line in env_file.read_text(encoding="utf-8-sig").splitlines():
             name, separator, value = line.partition("=")
-            if separator and name.strip().startswith("OMNIROUTE_"):
+            if separator and name.strip().startswith("CHATBOT_"):
                 local[name.strip()] = value.strip().strip('"').strip("'")
     return {name: os.environ.get(name) or local.get(name) for name in
-            ("OMNIROUTE_API_URL", "OMNIROUTE_API_KEY", "OMNIROUTE_MODEL")}
+            ("CHATBOT_BASE_URL", "CHATBOT_API_KEY", "CHATBOT_MODEL")}
 
 
 class HistoryMessage(BaseModel):
@@ -53,7 +53,9 @@ def chat_endpoint(body: ChatRequest, request: Request):
     if not body.message.strip():
         raise HTTPException(400, "Message cannot be empty")
     config = configuration()
-    endpoint = config["OMNIROUTE_API_URL"]
+    endpoint = (config["CHATBOT_BASE_URL"] or "").rstrip("/")
+    if endpoint and not endpoint.endswith("/chat/completions"):
+        endpoint += "/chat/completions"
     if not all(config.values()) or urlparse(endpoint).scheme != "https":
         raise HTTPException(503, "Chatbot is not configured")
     profile = json.loads((ROOT / "src/data/ibrahimProfile.json").read_text(encoding="utf-8"))
@@ -72,14 +74,14 @@ def chat_endpoint(body: ChatRequest, request: Request):
         "explain that you help with Ibrahim's portfolio. PORTFOLIO FACTS:\n" + json.dumps(profile)
     )
     payload = {
-        "model": config["OMNIROUTE_MODEL"],
+        "model": config["CHATBOT_MODEL"],
         "messages": [{"role": "system", "content": prompt}]
         + [{"role": item.role, "content": item.content} for item in body.history]
         + [{"role": "user", "content": body.message.strip()}],
         "temperature": 0.2, "max_tokens": 700, "stream": False,
     }
     request = urllib.request.Request(endpoint, data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": "Bearer " + config["OMNIROUTE_API_KEY"]})
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + config["CHATBOT_API_KEY"]})
     try:
         with urllib.request.urlopen(request, timeout=40) as response:
             raw = response.read().decode("utf-8")

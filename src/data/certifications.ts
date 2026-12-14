@@ -11,6 +11,21 @@ export const certifications = [
     image: "/certificates/ai-data-science-depi.png",
   },
   {
+    title: "Workshop Instructor Appreciation (Season '26)",
+    issuer: "Minders",
+    image: "/certificates/minders-instructor-appreciation-2026.jpg",
+  },
+  {
+    title: "AI Hackathons (40 hrs, Score 95.5)",
+    issuer: "CREATIVA, ITIDA & TIEC × Orange Digital Center",
+    image: "/certificates/ai-hackathons-creativa-odc.png",
+  },
+  {
+    title: "AI For Business (Score 94%)",
+    issuer: "Digital Egypt Youth, NTI & CREATIVA",
+    image: "/certificates/ai-for-business-nti-dey.png",
+  },
+  {
     title: "Natural Language Processing(NLP)",
     issuer: "ITIDA & NTI",
     image: "/certificates/Screenshot-2025-12-10-054754.png",

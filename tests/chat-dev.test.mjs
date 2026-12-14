@@ -7,8 +7,8 @@ test('development serves the real API with server credentials and JSON errors, n
   const originalEnv = { ...process.env };
   const originalFetch = globalThis.fetch;
   Object.assign(process.env, {
-    OMNIROUTE_API_URL: 'https://provider.example/v1/chat/completions',
-    OMNIROUTE_API_KEY: 'server-test-secret', OMNIROUTE_MODEL: 'configured-test-model',
+    CHATBOT_BASE_URL: 'https://provider.example/v1/chat/completions',
+    CHATBOT_API_KEY: 'server-test-secret', CHATBOT_MODEL: 'configured-test-model',
   });
   const server = await createServer({ configFile: false, plugins: [chatDevPlugin()],
     server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
@@ -18,7 +18,7 @@ test('development serves the real API with server credentials and JSON errors, n
     const endpoint = `http://127.0.0.1:${address.port}/api/chat`;
     let providerCalls = 0;
     globalThis.fetch = async (url, options) => {
-      assert.equal(url, process.env.OMNIROUTE_API_URL);
+      assert.equal(url, process.env.CHATBOT_BASE_URL);
       assert.equal(options.headers.Authorization, 'Bearer server-test-secret');
       assert.equal(JSON.parse(options.body).model, 'configured-test-model');
       providerCalls++;
@@ -40,10 +40,10 @@ test('development serves the real API with server credentials and JSON errors, n
   }
 });
 
-test('development flushes OpenRouter tokens before completion and aborts on disconnect', { timeout: 5000 }, async () => {
+test('development flushes provider tokens before completion and aborts on disconnect', { timeout: 5000 }, async () => {
   const originalEnv = { ...process.env };
   const originalFetch = globalThis.fetch;
-  Object.assign(process.env, { OPENROUTER_API_KEY: 'stream-test-key', OPENROUTER_MODEL: 'nvidia/nemotron-3.5-super-vl:free' });
+  Object.assign(process.env, { CHATBOT_API_KEY: 'stream-test-key', CHATBOT_BASE_URL: 'https://provider.example/api/v1', CHATBOT_MODEL: 'vendor/test-model' });
   const server = await createServer({ configFile: false, plugins: [chatDevPlugin()],
     server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
   let providerAborted;
@@ -52,7 +52,7 @@ test('development flushes OpenRouter tokens before completion and aborts on disc
   try {
     await server.listen();
     globalThis.fetch = async (url, options) => {
-      assert.equal(url, 'https://openrouter.ai/api/v1/chat/completions');
+      assert.equal(url, 'https://provider.example/api/v1/chat/completions');
       assert.equal(JSON.parse(options.body).stream, true);
       options.signal.addEventListener('abort', providerAborted, { once: true });
       return new Response(new ReadableStream({

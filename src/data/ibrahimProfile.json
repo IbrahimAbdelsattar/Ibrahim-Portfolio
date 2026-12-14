@@ -1,14 +1,14 @@
 {
   "name": "Ibrahim Abdelsattar",
   "fullName": "Ibrahim Abdelsattar Abdelsattar",
-  "title": "Data Scientist & AI Specialist",
+  "title": "Full Stack AI Engineer",
   "subtitle": "Specializing in Generative AI, RAG Systems, Dialectal Arabic NLP, Audio AI, and Production MLOps",
   "location": "Cairo, Egypt",
   "email": "ibrahimabdelsattar042@gmail.com",
   "github": "https://github.com/IbrahimAbdelsattar",
   "linkedin": "https://www.linkedin.com/in/ibrahim-abdelsattar/",
   "kaggle": "https://www.kaggle.com/ibrahimabdelsattar10",
-  "portfolio": "https://sites.google.com/view/ibrahimabdelsattar",
+  "portfolio": "https://www.ibrahim-abdelsattar.cloud/",
   "education": {
     "institution": "MTI University (Modern University for Technology and Information)",
     "degree": "Bachelor of Computer Science & Artificial Intelligence",
@@ -18,9 +18,16 @@
   },
   "experiences": [
     {
-      "role": "Machine Learning Instructor",
+      "role": "Full Stack AI Engineer",
+      "company": "EFS (Soliman Group)",
+      "period": "Jun 2026 - Present",
+      "location": "Cairo, Egypt",
+      "summary": "Building internal web platforms and AI tools for Soliman Group's businesses."
+    },
+    {
+      "role": "Machine Learning Workshop Instructor",
       "company": "Minders",
-      "period": "Nov 2025 - Present",
+      "period": "Nov 2025 - Dec 2026",
       "location": "Cairo, Egypt",
       "summary": "Instructing emerging developers and university students in advanced AI, Machine Learning, and Deep Learning.",
       "achievements": [
@@ -312,6 +319,18 @@
     {
       "title": "AI & Data Science Specialist",
       "issuer": "Digital Egypt Pioneers Initiative (DEPI) - MCIT"
+    },
+    {
+      "title": "Workshop Instructor Appreciation (Season '26)",
+      "issuer": "Minders"
+    },
+    {
+      "title": "AI Hackathons (40 hrs, Score 95.5)",
+      "issuer": "CREATIVA, ITIDA & TIEC × Orange Digital Center"
+    },
+    {
+      "title": "AI For Business (Score 94%)",
+      "issuer": "Digital Egypt Youth, NTI & CREATIVA"
     },
     {
       "title": "Natural Language Processing (NLP)",

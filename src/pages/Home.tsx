@@ -219,7 +219,7 @@ const Home = () => {
               <Reveal className="max-w-3xl mx-auto text-center">
                   <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">Who I Am</h2>
                   <p className="text-base sm:text-lg text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
-                      I am a passionate <span className="text-primary font-semibold">AI & Data Science Engineer</span> dedicated to bridging the gap between complex data and actionable insights. With a strong foundation in machine learning, deep learning, and NLP, I create scalable solutions that solve real-world problems. My experience spans across finance, healthcare, and retail analytics, where I've helped organizations optimize their operations through intelligent automation.
+                      I am a <span className="text-primary font-semibold">Full Stack AI Engineer</span> at EFS (Soliman Group) and a Computer Science & AI student at MTI University. I build AI products end to end, from adaptive learning with Wajehni and speech research with VoxMind to supply-chain intelligence with SupplyMind AI, and I ship the web platforms around them. With a strong foundation in machine learning, deep learning, and Arabic NLP, I also teach AI workshops and mentor students on hands-on projects.
                   </p>
                   <Link to="/about">
                       <Button variant="secondary" className="rounded-full">
