@@ -24,21 +24,23 @@ export const ibrahimProfile = {
       "company": "EFS",
       "period": "Jun 2026 – Present",
       "periodAr": "يونيو 2026 – حتى الآن",
-      "summary": "Working as a Full Stack AI Engineer at EFS since June 2026.",
+      "summary": "Full Stack AI Engineer at EFS (Soliman Group) since June 2026, building internal web platforms and AI tools for the group's businesses.",
       "description": [
-        "Full Stack AI Engineer at EFS, June 2026 to present."
+        "Full Stack AI Engineer at EFS, part of Soliman Group, since June 2026.",
+        "Built the Soliman Group corporate website, the SRCL Arabic shift-readiness checklist platform for catering sites, and the TRIO business card generator."
       ]
     },
     {
-      "role": "Machine Learning Instructor",
+      "role": "Machine Learning Workshop Instructor",
       "company": "Minders",
-      "period": "Nov 2025 - Present",
-      "periodAr": "نوفمبر 2025 - حتى الآن",
+      "period": "Nov 2025 - Dec 2026",
+      "periodAr": "نوفمبر 2025 - ديسمبر 2026",
       "description": [
-        "Delivering comprehensive AI coursework covering Machine Learning, Deep Learning, and Neural Networks.",
-        "Mentoring students on hands-on AI projects, model tuning, and deployment best practices."
+        "Delivered AI workshops covering Machine Learning, Deep Learning, and Neural Networks for Minders' 2026 season.",
+        "Mentored students on hands-on AI projects, model tuning, and deployment best practices.",
+        "Received a Certificate of Appreciation as a Workshop Instructor for season '26."
       ],
-      "summary": "Delivering comprehensive AI coursework covering Machine Learning, Deep Learning, and Neural Networks. Mentoring students on hands-on AI projects, model tuning, and deployment best practices."
+      "summary": "Delivered AI workshops covering Machine Learning, Deep Learning, and Neural Networks for Minders' 2026 season, mentoring students on hands-on projects. Recognized with a Certificate of Appreciation as a Workshop Instructor."
     },
     {
       "role": "AI Engineer Intern",
