@@ -109,11 +109,11 @@ test('compact context retains profile facts, named project evidence, and upstrea
   assert.ok(compact.length < full.length / 2);
   assert.match(compact, /MTI University/);
   assert.match(compact, /3\.5/);
-  assert.equal(JSON.parse(compact).repositoryCounts.total, 60);
+  assert.equal(JSON.parse(compact).repositoryCounts.total, 67);
   const project = JSON.parse(buildAssistantContext('Tell me about OpenClaw', [], true)).relevantProjects[0];
   assert.equal(project.sourceKind, 'fork');
   assert.match(project.upstreamUrl, /^https:\/\/github.com\//);
-  assert.equal(JSON.parse(buildAssistantContext('List all repositories', [], true)).repositoryDirectory.length, 60);
+  assert.equal(JSON.parse(buildAssistantContext('List all repositories', [], true)).repositoryDirectory.length, 67);
 });
 
 test('a follow-up survives several provider 502s without changing its conversation or model', async () => {
