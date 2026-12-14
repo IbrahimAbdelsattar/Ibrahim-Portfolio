@@ -37,7 +37,7 @@ test('every fork carries upstream attribution', () => {
   }
 });
 test('public counters reflect the reviewed inventory', () => {
-  assert.equal(projectStats.total, 60);
+  assert.equal(projectStats.total, 67);
   assert.equal(projectStats.publicRepos, inventory.filter(r => !r.private).length);
   assert.equal(projectStats.forks, inventory.filter(r => r.fork).length);
 });

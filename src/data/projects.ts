@@ -1,7 +1,7 @@
 import type { Project } from "./types";
 
 /**
- * All owner repositories reviewed on 2026-10-01.
+ * All owner repositories reviewed on 2026-10-01; new repositories added 2026-12-14.
  * Preserve existing case-study slugs; keep each repository independently searchable.
  * Descriptions come from reviewed source and READMEs. Forks credit their upstream.
  * Private repositories are represented without exposing source URLs to visitors.
@@ -276,61 +276,66 @@ export const projects: Project[] = [
   {
     "id": "vox-mind",
     "title": "VoxMind",
-    "tagline": "Multimodal speech platform for early Alzheimer's and MCI detection.",
+    "tagline": "Bilingual speech-analysis research platform for cognitive-health screening.",
     "category": "AI Products",
     "status": "Research",
     "tier": "flagship",
     "year": "2026",
     "role": "AI Engineer",
-    "description": "VoxMind is a clinical decision-support and governance platform for early Alzheimer's disease and mild cognitive impairment detection from speech. It denoises recordings with DeepFilterNet3, segments voice activity with Silero VAD, transcribes with a speech-to-text model, and then fuses acoustic biomarkers with linguistic NLP features into a decision model built on a LoRA-tuned language model plus XGBoost. Access is governed through Clerk SSO and organisation join codes, with audit logging over a Supabase Postgres instance using row-level security.",
-    "problem": "Early cognitive decline is detectable in speech long before it is caught by standard cognitive screening, but clinicians lack tooling that fuses acoustic and linguistic signal under proper clinical governance.",
+    "description": "VoxMind turns consented English and Egyptian Arabic speech into structured acoustic, linguistic and embedding evidence, paired with separate research inference and evidence-linked reports across Patient, Doctor, Hospital and Developer workspaces. A Next.js app owns identity, consent and orchestration, while feature extraction runs in a private Python engine (local Uvicorn in development, a token-authenticated Modal service in production). The V2 path uses a three-class research decision engine (healthy control, MCI and dementia) and a separate bilingual report writer. It is a research tool, not a clinical diagnosis.",
+    "problem": "Early cognitive decline can show up in speech, but clinicians lack tooling that turns recordings into traceable evidence under proper consent and governance.",
     "highlights": [
-      "Acoustic biomarkers extracted after DeepFilterNet3 denoising and Silero VAD segmentation",
-      "Speech-to-text transcription pipeline feeding linguistic NLP features",
-      "Multimodal fusion of acoustic and linguistic signal into a decision model",
-      "Decision model combining a LoRA-tuned LLM with XGBoost",
-      "Clerk SSO with organisation join codes and Supabase row-level security",
-      "HIPAA-oriented audit and governance layer"
+      "799-position evidence bundle: 16 acoustic/timing values, 15 linguistic values and 768 frozen HuBERT coordinates",
+      "Three-class research inference with Extra Trees, linear SVM and MLP comparators, gated by audio quality and task completeness",
+      "Evidence-linked bilingual clinician reports and patient summaries with PDF and Word export",
+      "Separate consent gates for recording, external measurement transfer and report generation",
+      "Four role workspaces with server-owned identity and clinical scope",
+      "Staged GPT-Live patient speech screening over WebRTC",
+      "Native Android (Kotlin, Jetpack Compose) and Flutter companion apps"
+    ],
+    "notes": [
+      "Research scope only: Arabic calls collect measurements and abstain from classification, and clinical validation is outside the current evidence."
     ],
     "technologies": [
       "Next.js",
       "React",
       "TypeScript",
-      "FastAPI",
       "Python",
-      "Tailwind CSS",
-      "DeepFilterNet3",
-      "Silero VAD",
-      "XGBoost",
-      "LoRA",
+      "Modal",
+      "HuBERT",
+      "scikit-learn",
       "Clerk",
       "Supabase",
+      "Kotlin",
+      "Flutter",
       "Audio DSP"
     ],
     "architecture": {
       "frontend": [
         "Next.js",
         "React",
-        "TypeScript",
-        "Tailwind CSS"
+        "TypeScript"
       ],
       "backend": [
-        "FastAPI"
+        "Next.js API routes",
+        "Python extraction engine"
       ],
       "ai": [
-        "Acoustic biomarkers",
-        "Linguistic NLP",
-        "Multimodal fusion",
-        "LoRA",
-        "XGBoost"
+        "Acoustic and linguistic features",
+        "Frozen HuBERT embeddings",
+        "Extra Trees / SVM / MLP research classifiers",
+        "LLM report writer"
       ],
       "database": [
-        "Supabase Postgres",
-        "RLS"
+        "Supabase Postgres"
       ],
       "infrastructure": [
-        "Clerk SSO",
-        "Audit governance"
+        "Modal",
+        "GitHub Actions CI"
+      ],
+      "integrations": [
+        "Clerk",
+        "OpenAI GPT-Live (WebRTC)"
       ]
     },
     "sourcePrivate": true,
@@ -1995,6 +2000,293 @@ export const projects: Project[] = [
     "repository": "love",
     "sourceKind": "project",
     "sourcePrivate": true
+  },
+  {
+    "id": "mizan",
+    "title": "MIZAN",
+    "tagline": "Offline-first Android personal finance manager with an AI copilot.",
+    "category": "AI Products",
+    "status": "Active Development",
+    "tier": "notable",
+    "year": "2026",
+    "role": "Android & AI Engineer",
+    "description": "MIZAN (ميزان) is a native Android personal finance app built with Jetpack Compose and Room. It tracks income, expenses, multi-currency accounts, budgets, bills, debts and savings goals fully offline, stores money as integer minor units to avoid rounding errors, and runs every figure through one central accounting engine. A bilingual natural-language parser turns sentences like \"Spent 150 EGP on lunch today\" or their Arabic equivalent into transactions, and an AI copilot gives advice from the live ledger through any OpenAI-compatible gateway, falling back to deterministic calculations when offline.",
+    "problem": "Most finance apps need a cloud account and mishandle transfers, refunds and card repayments, so people never get a trustworthy picture of their own cash flow.",
+    "highlights": [
+      "Offline-first Room database as the single source of truth",
+      "Integer currency arithmetic and a central accounting engine for transfers, refunds and card repayments",
+      "English and Arabic natural-language transaction entry",
+      "AI financial copilot with an explainable 0 to 100 health score and spending anomaly detection",
+      "Spending donut, weekly bar chart and calendar heatmap visualizations",
+      "Bilingual UI with EGP, USD, EUR, SAR and AED"
+    ],
+    "technologies": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Room",
+      "SQLite",
+      "LLMs",
+      "Android"
+    ],
+    "architecture": {
+      "frontend": [
+        "Jetpack Compose"
+      ],
+      "database": [
+        "Room",
+        "SQLite"
+      ],
+      "ai": [
+        "Natural-language transaction parser",
+        "OpenAI-compatible LLM copilot"
+      ]
+    },
+    "sourcePrivate": true,
+    "repository": "mizan",
+    "sourceKind": "project"
+  },
+  {
+    "id": "autonomous-vehicle-object-detection",
+    "title": "Autonomous Vehicle Object Detection",
+    "tagline": "YOLO11 road-object detection with ONNX inference, MLOps gates and reproducible benchmarks.",
+    "category": "Machine Learning",
+    "status": "Research",
+    "tier": "notable",
+    "year": "2026",
+    "role": "Machine Learning Engineer",
+    "description": "A road-scene object detection pipeline built on YOLO11 with PyTorch, OpenCV and ONNX Runtime. It trains and compares candidate models, benchmarks full-path inference on CPU, records every run with hashes and latency percentiles, and promotes models only through explicit quality, parity and runtime gates tracked in MLflow. The README reports results honestly: the selected YOLO11s package reaches 29.21 FPS on the recorded CPU workload, but holdout recall is 22.96%, so it remains a development candidate.",
+    "problem": "Detection demos often report speed without showing how reliable the model actually is, which hides the gap between a prototype and something safe to put on a vehicle camera.",
+    "highlights": [
+      "YOLO11 training and candidate comparison on 96 images with 1,691 labeled objects",
+      "ONNX Runtime CPU inference at 29.21 FPS on the recorded workload",
+      "MLflow tracking with quality, parity and runtime promotion gates and atomic rollback",
+      "115 automated tests and a live Windows webcam preview",
+      "Per-class metrics and error analysis published alongside the model"
+    ],
+    "notes": [
+      "Development candidate only: holdout recall is 22.96% and vehicle-camera qualification is unverified."
+    ],
+    "technologies": [
+      "Python",
+      "YOLO",
+      "PyTorch",
+      "OpenCV",
+      "ONNX Runtime",
+      "MLflow"
+    ],
+    "architecture": {
+      "ai": [
+        "YOLO11",
+        "ONNX Runtime"
+      ],
+      "infrastructure": [
+        "MLflow",
+        "GitHub Actions CI"
+      ]
+    },
+    "sourcePrivate": true,
+    "repository": "autonomous-vehicle-object-detection",
+    "sourceKind": "project"
+  },
+  {
+    "id": "srcl",
+    "title": "SRCL Shift Readiness Checklist",
+    "tagline": "Arabic RTL shift-readiness checklist platform for catering site supervisors and managers.",
+    "category": "Full-Stack Systems",
+    "status": "Active Development",
+    "tier": "notable",
+    "year": "2026",
+    "role": "Full-Stack Engineer",
+    "description": "SRCL is an Arabic, right-to-left web platform used by a catering company at its client sites. Supervisors complete a 68-question readiness checklist across 10 sections at the start of every shift, while managers and admins track readiness, resolve flagged items and manage accounts. A background worker sends scheduled Telegram and email reminders during assigned shifts until the report is submitted or the shift ends. It is self-hosted on Dokploy against PostgreSQL.",
+    "problem": "Paper or chat-based shift handovers make it hard for managers to see which sites are ready and which issues were never followed up.",
+    "highlights": [
+      "68-question checklist across 10 sections with condition-style items",
+      "Role-based supervisor, manager and admin workflows",
+      "Durable reminder worker using Telegram and Resend with webhook delivery tracking",
+      "PostgreSQL with ordered, checksummed migrations",
+      "Self-hosted on Dokploy, with an alternate Cloudflare Workers build"
+    ],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Telegram Bot API",
+      "Resend",
+      "Dokploy"
+    ],
+    "architecture": {
+      "frontend": [
+        "React SPA",
+        "Arabic RTL"
+      ],
+      "backend": [
+        "HTTP API",
+        "Reminder worker"
+      ],
+      "database": [
+        "PostgreSQL"
+      ],
+      "infrastructure": [
+        "Dokploy",
+        "Cloudflare Workers (alternate)"
+      ],
+      "integrations": [
+        "Telegram Bot API",
+        "Resend"
+      ]
+    },
+    "sourcePrivate": true,
+    "repository": "SRCL",
+    "sourceKind": "project"
+  },
+  {
+    "id": "nexahr",
+    "title": "NexaHR",
+    "tagline": "Bilingual HRIS with 14 modules, role-based access and a full UML design set.",
+    "category": "Full-Stack Systems",
+    "status": "Completed",
+    "tier": "notable",
+    "year": "2026",
+    "role": "Full-Stack Engineer",
+    "description": "NexaHR is a full-stack employee management system (HRIS) built as a Software Engineering II deliverable at MTI. It covers 14 HR modules, including attendance, leave approval, onboarding, tasks, performance and EGP payroll simulation, with role-based access control and Egyptian Arabic RTL plus English interfaces. The repository ships a complete UML set: use case, activity, sequence, class, ER, state machine, component and deployment diagrams, plus a requirements-to-code traceability matrix.",
+    "highlights": [
+      "14 HRIS modules with leave, attendance and onboarding workflows",
+      "Role-based access control with confidential payroll views",
+      "Egyptian Arabic RTL and English LTR interfaces",
+      "Five-layer clean architecture",
+      "Full UML and ER design set with a traceability matrix"
+    ],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Express",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Firebase",
+      "Tailwind CSS"
+    ],
+    "architecture": {
+      "frontend": [
+        "React",
+        "Vite",
+        "Tailwind CSS"
+      ],
+      "backend": [
+        "Express"
+      ],
+      "database": [
+        "PostgreSQL",
+        "Drizzle ORM"
+      ],
+      "integrations": [
+        "Firebase"
+      ]
+    },
+    "sourcePrivate": false,
+    "githubUrl": "https://github.com/IbrahimAbdelsattar/employee-management-system",
+    "repository": "employee-management-system",
+    "sourceKind": "project"
+  },
+  {
+    "id": "scarfy",
+    "title": "Scarfy",
+    "tagline": "E-commerce store and admin dashboard for a premium scarf and hijab brand.",
+    "category": "Full-Stack Systems",
+    "status": "Active Development",
+    "tier": "notable",
+    "year": "2026",
+    "role": "Full-Stack Engineer",
+    "description": "Scarfy (سكارفي) is a full e-commerce platform for a premium scarf and hijab brand. Shoppers browse products, keep a wishlist, manage a cart and check out, while an admin dashboard manages products, fabrics, orders and profit. It runs a React and Vite frontend with an Express server, PostgreSQL through Drizzle ORM, Firebase authentication and server-side Gemini features.",
+    "highlights": [
+      "Storefront with wishlist, cart and checkout",
+      "Admin dashboard for products, fabrics, orders and profit",
+      "Customer accounts and profile pages",
+      "Server-side Gemini integration"
+    ],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Express",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Firebase",
+      "Gemini"
+    ],
+    "architecture": {
+      "frontend": [
+        "React",
+        "Vite"
+      ],
+      "backend": [
+        "Express"
+      ],
+      "database": [
+        "PostgreSQL",
+        "Drizzle ORM"
+      ],
+      "ai": [
+        "Gemini"
+      ],
+      "integrations": [
+        "Firebase Auth"
+      ]
+    },
+    "sourcePrivate": true,
+    "repository": "Scarfy",
+    "sourceKind": "project"
+  },
+  {
+    "id": "trio-business-card-generator",
+    "title": "TRIO Business Card Generator",
+    "tagline": "Business card generator with offline vCard QR codes and high-resolution export.",
+    "category": "Developer Tools",
+    "status": "Completed",
+    "tier": "archive",
+    "year": "2026",
+    "role": "Frontend Engineer",
+    "description": "An internal business card generator for TRIO Catering, part of Soliman Group. It builds cards from dual-orientation templates, generates vCard 3.0 QR codes offline, and exports high-resolution images and PDFs.",
+    "highlights": [
+      "Offline vCard 3.0 QR code generation",
+      "Portrait and landscape card templates",
+      "High-resolution image and PDF export"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "sourcePrivate": true,
+    "repository": "Business-card-generator-",
+    "sourceKind": "project"
+  },
+  {
+    "id": "openwa",
+    "title": "OpenWA",
+    "tagline": "A fork of OpenWA, a free, open-source, self-hosted WhatsApp API gateway.",
+    "category": "Developer Tools",
+    "status": "Research",
+    "tier": "archive",
+    "year": "2026",
+    "role": "Fork owner; upstream authors credited",
+    "description": "A fork of OpenWA, a self-hosted gateway that exposes WhatsApp messaging through a REST API with a web dashboard for sessions, webhooks and API keys. Upstream authorship belongs to the OpenWA maintainers.",
+    "highlights": [
+      "REST API for WhatsApp messaging",
+      "Dashboard for sessions, webhooks and API keys",
+      "Multiple concurrent sessions and an MCP server for AI agents"
+    ],
+    "technologies": [
+      "TypeScript",
+      "NestJS",
+      "Node.js"
+    ],
+    "sourcePrivate": false,
+    "githubUrl": "https://github.com/IbrahimAbdelsattar/OpenWA",
+    "upstreamUrl": "https://github.com/rmyndharis/OpenWA",
+    "repository": "OpenWA",
+    "sourceKind": "fork"
   }
 ];
 

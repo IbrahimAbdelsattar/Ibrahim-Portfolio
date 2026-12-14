@@ -298,5 +298,40 @@
     "name": "openclaw",
     "private": false,
     "fork": true
+  },
+  {
+    "name": "SRCL",
+    "private": true,
+    "fork": false
+  },
+  {
+    "name": "OpenWA",
+    "private": false,
+    "fork": true
+  },
+  {
+    "name": "Scarfy",
+    "private": true,
+    "fork": false
+  },
+  {
+    "name": "employee-management-system",
+    "private": false,
+    "fork": false
+  },
+  {
+    "name": "autonomous-vehicle-object-detection",
+    "private": true,
+    "fork": false
+  },
+  {
+    "name": "mizan",
+    "private": true,
+    "fork": false
+  },
+  {
+    "name": "Business-card-generator-",
+    "private": true,
+    "fork": false
   }
 ]
