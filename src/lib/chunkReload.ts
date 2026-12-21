@@ -20,6 +20,15 @@ const CHUNK_ERROR =
 export const isChunkLoadError = (error: unknown): boolean =>
   CHUNK_ERROR.test(error instanceof Error ? error.message : String(error));
 
+/** A chunk loaded, so the last reload (if any) worked: let a later deploy reload again. */
+const clearReloadGuard = () => {
+  try {
+    sessionStorage.removeItem(RELOAD_KEY);
+  } catch {
+    // Nothing to clear when storage is blocked.
+  }
+};
+
 /** Reloads the page once; returns false when a reload was already tried just now. */
 export const reloadForNewDeploy = (): boolean => {
   if (reloadedThisPage) return false;
@@ -28,7 +37,8 @@ export const reloadForNewDeploy = (): boolean => {
     if (Date.now() - last < RELOAD_GUARD_MS) return false;
     sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
   } catch {
-    // Storage can be blocked (private mode); the in-memory flag still limits it to one reload.
+    // Without storage the guard can't survive the reload, so reloading could loop: skip it.
+    return false;
   }
   reloadedThisPage = true;
   window.location.reload();
@@ -39,11 +49,17 @@ export const reloadForNewDeploy = (): boolean => {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const lazyWithReload = <T extends ComponentType<any>>(load: () => Promise<{ default: T }>) =>
   lazy(() =>
-    load().catch((error: unknown) => {
-      // While the page reloads, keep the Suspense fallback instead of an error screen.
-      if (isChunkLoadError(error) && reloadForNewDeploy()) return new Promise<never>(() => {});
-      throw error;
-    }),
+    load().then(
+      (module) => {
+        clearReloadGuard();
+        return module;
+      },
+      (error: unknown) => {
+        // While the page reloads, keep the Suspense fallback instead of an error screen.
+        if (isChunkLoadError(error) && reloadForNewDeploy()) return new Promise<never>(() => {});
+        throw error;
+      },
+    ),
   );
 
 /** Vite fires this when preloading a lazy chunk's dependencies fails. */
