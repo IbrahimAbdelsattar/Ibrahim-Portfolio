@@ -128,7 +128,7 @@ const Home = () => {
                   <a href="https://linkedin.com/in/ibrahim-abdelsattar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-3 min-w-[48px] min-h-[48px] flex items-center justify-center hover:bg-primary/10 rounded-full transition-colors">
                      <Linkedin className="w-6 h-6" />
                   </a>
-                  <a href="mailto:ibrahimabdelsattar042@gmail.com" aria-label="Email" className="p-3 min-w-[48px] min-h-[48px] flex items-center justify-center hover:bg-primary/10 rounded-full transition-colors">
+                  <a href="mailto:ibrahimabdelsattar042@gmail.com" aria-label={m.footer.email} className="p-3 min-w-[48px] min-h-[48px] flex items-center justify-center hover:bg-primary/10 rounded-full transition-colors">
                      <Mail className="w-6 h-6" />
                   </a>
               </div>
