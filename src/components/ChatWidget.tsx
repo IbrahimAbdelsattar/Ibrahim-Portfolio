@@ -17,7 +17,7 @@ const ChatWidget = () => {
   const preload = () => { void loadChat().then(() => setReady(true)); };
   const open = () => { setOpened(true); setIsOpen(true); preload(); };
   return <>
-    {(!isOpen || !ready) && <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 pb-safe">
+    {(!isOpen || !ready) && <div className="fixed bottom-4 end-4 sm:bottom-6 sm:end-6 z-50 pb-safe">
       <motion.button type="button" onClick={open} onPointerEnter={preload} onFocus={preload}
         aria-label={ui.launcher} aria-controls="portfolio-chat" aria-expanded={isOpen} aria-busy={isOpen && !ready}
         whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}

@@ -47,7 +47,9 @@ const AnimatedTabs = ({ tabs, value, onChange, id = "tabs", ariaLabel = "Tabs" }
       onChange(tabs[tabs.length - 1].value);
       focusTab(tabs.length - 1);
     } else {
-      const dir = e.key === "ArrowRight" ? 1 : -1;
+      // Arrow keys follow the visual order, which is mirrored in right-to-left layouts.
+      const rtl = listRef.current ? getComputedStyle(listRef.current).direction === "rtl" : false;
+      const dir = (e.key === "ArrowRight") !== rtl ? 1 : -1;
       const next = (activeIndex + dir + tabs.length) % tabs.length;
       onChange(tabs[next].value);
       focusTab(next);

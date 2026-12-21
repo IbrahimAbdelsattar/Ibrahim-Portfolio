@@ -61,7 +61,7 @@ const CertificationModal = ({ certification, isOpen, onClose }: CertificationMod
             <button
               onClick={onClose}
               aria-label={m.certifications.close}
-              className="absolute top-3 right-3 z-20 p-2.5 sm:p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground bg-card/80 backdrop-blur-xl border border-white/10 dark:border-white/10 rounded-full transition-all hover:scale-105 shadow-lg"
+              className="absolute top-3 end-3 z-20 p-2.5 sm:p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground bg-card/80 backdrop-blur-xl border border-white/10 dark:border-white/10 rounded-full transition-all hover:scale-105 shadow-lg"
             >
               <X className="w-5 h-5" />
             </button>

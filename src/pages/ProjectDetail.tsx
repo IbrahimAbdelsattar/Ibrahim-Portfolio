@@ -62,7 +62,7 @@ const ProjectDetail = () => {
             to={to("/projects")}
             className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 font-medium bg-primary text-primary-foreground hover:bg-primary/90"
           >
-            <ArrowLeft className="w-4 h-4" /> {t.backToAll}
+            <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" /> {t.backToAll}
           </Link>
         </div>
       </>
@@ -82,7 +82,7 @@ const ProjectDetail = () => {
             to={to("/projects")}
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
             {t.allProjects}
           </Link>
 
@@ -220,7 +220,7 @@ const ProjectDetail = () => {
                           {items.map((item) => (
                             <li
                               key={item}
-                              className="text-sm text-muted-foreground before:content-['·'] before:mr-2 before:text-primary"
+                              className="text-sm text-muted-foreground before:content-['·'] before:me-2 before:text-primary"
                             >
                               {architectureLabel(item, locale)}
                             </li>
@@ -289,7 +289,7 @@ const ProjectDetail = () => {
               to={to("/projects")}
               className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
               {t.backToAll}
             </Link>
             <Link

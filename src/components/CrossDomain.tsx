@@ -34,7 +34,7 @@ const CrossDomain = () => {
                 <h3 className="font-semibold text-foreground text-lg">{domain.area}</h3>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mb-4">{domain.summary}</p>
-              <ul className="list-disc list-outside pl-5 space-y-2 text-sm text-muted-foreground">
+              <ul className="list-disc list-outside ps-5 space-y-2 text-sm text-muted-foreground">
                 {domain.evidence.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

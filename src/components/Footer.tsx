@@ -31,7 +31,7 @@ const Footer = () => {
     <footer className="relative border-t border-white/10 dark:border-white/10 bg-card/35 backdrop-blur-2xl overflow-x-clip">
       <div className="container mx-auto px-4 lg:px-8 py-6 pb-safe">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-muted-foreground text-xs sm:text-sm px-2 text-center sm:text-left">
+          <p className="text-muted-foreground text-xs sm:text-sm px-2 text-center sm:text-start">
             © {currentYear} {m.meta.siteName}. {m.footer.rights}
           </p>
 

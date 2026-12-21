@@ -28,7 +28,7 @@ const BackToTop = () => {
           transition={{ duration: reduceMotion ? 0 : 0.25 }}
           onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })}
           aria-label={m.layout.backToTop}
-          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 p-3 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full glass-card text-primary shadow-xl hover:border-primary/40 transition-colors pb-safe"
+          className="fixed bottom-4 start-4 sm:bottom-6 sm:start-6 z-40 p-3 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full glass-card text-primary shadow-xl hover:border-primary/40 transition-colors pb-safe"
         >
           <ArrowUp className="w-5 h-5" />
         </motion.button>

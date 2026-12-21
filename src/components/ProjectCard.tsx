@@ -111,7 +111,7 @@ const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
               className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl min-h-[44px] px-3 text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/20 transition-colors"
             >
               {t.caseStudy}
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" aria-hidden="true" />
               <span className="sr-only"> {t.caseStudyFor} {project.title}</span>
             </Link>
 

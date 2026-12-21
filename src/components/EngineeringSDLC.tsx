@@ -32,7 +32,7 @@ const EngineeringSDLC = () => {
                     <Icon className="w-5 h-5 text-primary" />
                   </div>
                   <h3 className="font-semibold text-foreground text-base sm:text-lg leading-snug">
-                    <span className="text-primary mr-1">{index + 1}.</span>
+                    <span className="text-primary me-1">{index + 1}.</span>
                     {step.phase}
                   </h3>
                 </div>

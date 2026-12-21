@@ -36,7 +36,7 @@ const CertificationCard = ({
         type="button"
         onClick={onClick}
         aria-label={format(m.certifications.viewCertificate, { title })}
-        className="w-full h-full text-left group rounded-3xl cursor-pointer"
+        className="w-full h-full text-start group rounded-3xl cursor-pointer"
       >
         <div className="h-full glass-card rounded-3xl overflow-hidden hover-glow flex flex-col">
           {/* Certificate Image */}
@@ -50,7 +50,7 @@ const CertificationCard = ({
             <div className="absolute inset-0 bg-gradient-to-t from-card/95 via-card/40 to-transparent" />
             
             {/* Badge */}
-            <div className="absolute top-4 right-4 w-10 h-10 rounded-full glass-card border border-white/20 flex items-center justify-center backdrop-blur-md shadow-xl transition-transform">
+            <div className="absolute top-4 end-4 w-10 h-10 rounded-full glass-card border border-white/20 flex items-center justify-center backdrop-blur-md shadow-xl transition-transform">
               <Award className="w-5 h-5 text-primary" />
             </div>
           </div>

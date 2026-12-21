@@ -91,7 +91,7 @@ const Home = () => {
               initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="text-center lg:text-left"
+              className="text-center lg:text-start"
             >
               <h2 className="text-lg sm:text-xl lg:text-2xl font-medium text-primary mb-3 sm:mb-4">
                 {t.greeting}
@@ -110,12 +110,12 @@ const Home = () => {
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">
                 <Link to={to("/projects")} className="w-full sm:w-auto">
                   <Button size="lg" className="rounded-full h-12 px-8 text-base w-full sm:w-auto min-h-[48px]">
-                    {t.viewWork} <ArrowRight className="ml-2 w-4 h-4" />
+                    {t.viewWork} <ArrowRight className="ms-2 w-4 h-4 rtl:-scale-x-100" />
                   </Button>
                 </Link>
                 <a href="/Ibrahim Abdelsattar Data Scientist resume.pdf" download="Ibrahim Abdelsattar Data Scientist resume" className="w-full sm:w-auto">
                   <Button variant="outline" size="lg" className="rounded-full h-12 px-8 text-base w-full sm:w-auto min-h-[48px]">
-                    {t.downloadCv} <Download className="ml-2 w-4 h-4" />
+                    {t.downloadCv} <Download className="ms-2 w-4 h-4" />
                   </Button>
                 </a>
               </div>
@@ -159,7 +159,7 @@ const Home = () => {
 
                         animate={heroMotion ? { y: [0, -10, 0] } : { y: 0 }}
                         transition={{ duration: heroMotion ? 4 : 0, repeat: heroMotion ? Infinity : 0, ease: "easeInOut" }}
-                        className="hidden lg:block absolute -left-14 top-10 glass-card p-4 rounded-2xl z-30  shadow-2xl"
+                        className="hidden lg:block absolute -start-14 top-10 glass-card p-4 rounded-2xl z-30  shadow-2xl"
                     >
                         <div className="flex items-center gap-3">
                             <div className="p-2 bg-primary/15 border border-primary/25 rounded-xl text-primary backdrop-blur-md">
@@ -176,7 +176,7 @@ const Home = () => {
 
                         animate={heroMotion ? { y: [0, 10, 0] } : { y: 0 }}
                         transition={{ duration: heroMotion ? 5 : 0, repeat: heroMotion ? Infinity : 0, ease: "easeInOut", delay: 1 }}
-                        className="hidden lg:block absolute -right-14 bottom-12 glass-card p-4 rounded-2xl z-30  shadow-2xl"
+                        className="hidden lg:block absolute -end-14 bottom-12 glass-card p-4 rounded-2xl z-30  shadow-2xl"
                     >
                         <div className="flex items-center gap-3">
                             <div className="p-2 bg-secondary/20 border border-secondary/30 rounded-xl text-primary backdrop-blur-md">
@@ -197,7 +197,7 @@ const Home = () => {
       </section>
 
       {/* Equal-width copies keep the marquee seamless at the loop boundary. */}
-      <section ref={techRef} className="py-8 sm:py-10 border-y border-border/40 bg-card/20 overflow-x-clip">
+      <section ref={techRef} dir="ltr" className="py-8 sm:py-10 border-y border-border/40 bg-card/20 overflow-x-clip">
         <div className={`tech-marquee flex relative w-full ${enhancedEffects ? "overflow-hidden" : "overflow-x-auto"}`}
           tabIndex={0} role="region" aria-label={t.techStackLabel} >
           <div className={`flex items-center w-max ${enhancedEffects ? "tech-marquee-track" : ""}`}
@@ -222,7 +222,7 @@ const Home = () => {
                   </p>
                   <Link to={to("/about")}>
                       <Button variant="secondary" className="rounded-full">
-                          {t.readMore} <ArrowRight className="ml-2 w-4 h-4" />
+                          {t.readMore} <ArrowRight className="ms-2 w-4 h-4 rtl:-scale-x-100" />
                       </Button>
                   </Link>
               </Reveal>
@@ -274,7 +274,7 @@ const Home = () => {
                 </Reveal>
                 <Link to={to("/projects")} className="hidden md:block shrink-0">
                     <Button variant="ghost" className="group min-h-[44px]">
-                        {t.viewAllProjects} <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        {t.viewAllProjects} <ArrowRight className="ms-2 w-4 h-4 rtl:-scale-x-100 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
                     </Button>
                 </Link>
             </div>
@@ -296,7 +296,7 @@ const Home = () => {
       {/* Achievements / Impact */}
       <section className="py-12 sm:py-20 border-y border-white/10 dark:border-white/10 bg-card/30 backdrop-blur-xl">
           <div className="container mx-auto px-4">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center sm:divide-x divide-primary/20 divide-y sm:divide-y-0">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center sm:divide-x rtl:divide-x-reverse divide-primary/20 divide-y sm:divide-y-0">
                   {stats.map((stat, index) => (
                       <motion.div
                         key={index}
@@ -331,7 +331,7 @@ const Home = () => {
                     >
                       <div className="card-surface h-full rounded-3xl">
                         <div className="p-6 sm:p-8 h-full rounded-3xl glass-card hover-glow relative flex flex-col justify-between ">
-                          <div className="text-4xl text-primary/20 absolute top-4 left-4 pointer-events-none">"</div>
+                          <div className="text-4xl text-primary/20 absolute top-4 start-4 pointer-events-none">"</div>
                           <p className="text-sm sm:text-base italic mb-6 relative z-10 text-muted-foreground flex-grow  leading-relaxed">
                             "{testimonial.text}"
                           </p>
@@ -369,7 +369,7 @@ const Home = () => {
                       </p>
                       <Link to={to("/contact")} className="inline-block w-full sm:w-auto">
                           <Button size="lg" className="rounded-full px-8 sm:px-12 h-12 sm:h-14 text-base sm:text-lg w-full sm:w-auto min-h-[48px] shadow-xl shadow-primary/20 hover:shadow-primary/40 transition-shadow">
-                              {t.ctaButton} <Mail className="ml-2 w-5 h-5" />
+                              {t.ctaButton} <Mail className="ms-2 w-5 h-5" />
                           </Button>
                       </Link>
                   </div>

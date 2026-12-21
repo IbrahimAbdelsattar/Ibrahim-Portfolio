@@ -9,6 +9,7 @@ import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
 import type { ChatLocale } from "@/data/chatUi";
 import { CHAT_MAX_MESSAGE_CHARS } from "@/lib/chatLimits";
 import { createStreamingText } from "@/lib/streamingText";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 const timestamp = (locale: string) => new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 
@@ -16,6 +17,8 @@ interface ChatProps { isOpen: boolean; onClose: () => void; onLocaleChange?: (lo
 const IbrahimChatbot = ({ isOpen, onClose, onLocaleChange }: ChatProps) => {
   const [locale, setLocale] = useState(initialChatLocale);
   const reducedMotion = useReducedMotionPreference();
+  // The panel opens on the same side as its launcher, which mirrors with the page.
+  const { dir: pageDir } = useLocale();
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [replyStarted, setReplyStarted] = useState(false);
@@ -122,7 +125,7 @@ const IbrahimChatbot = ({ isOpen, onClose, onLocaleChange }: ChatProps) => {
             initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }} transition={{ duration: 0.2 }}
             onKeyDown={e => { if (e.key === "Escape") onClose(); }}
-            className="fixed z-50 inset-x-2 bottom-2 sm:inset-x-auto sm:bottom-6 sm:right-6 flex h-[min(720px,88dvh)] sm:h-[min(680px,85dvh)] w-auto sm:w-[420px] sm:max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-2xl shadow-black/25"
+            className={`fixed z-50 inset-x-2 bottom-2 sm:inset-x-auto sm:bottom-6 ${pageDir === "rtl" ? "sm:left-6" : "sm:right-6"} flex h-[min(720px,88dvh)] sm:h-[min(680px,85dvh)] w-auto sm:w-[420px] sm:max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-2xl shadow-black/25`}
           >
             <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-gradient-to-br from-primary/10 to-transparent px-4 py-4">
               <div className="flex min-w-0 items-center gap-3">

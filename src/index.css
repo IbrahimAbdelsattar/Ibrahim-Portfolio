@@ -102,7 +102,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
-    font-family: "Poppins", "Amiri", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "Poppins", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -119,7 +119,7 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: "Poppins", "Amiri", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "Poppins", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -174,7 +174,7 @@
   h4,
   h5,
   h6 {
-    font-family: "Poppins", "Amiri", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "Poppins", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-weight: 700;
   }
 
@@ -542,9 +542,17 @@
   display: inline;
 }
 
+/* Arabic typography. Letter-spacing breaks the joins between Arabic letters,
+   synthetic italics distort them, and the taller glyphs need looser leading. */
+html[lang="ar"] body { line-height: 1.75; }
+html[lang="ar"] :is(h1, h2, h3, h4) { line-height: 1.45; letter-spacing: 0; }
+[dir="rtl"] :is(.tracking-tight, .tracking-tighter, .tracking-wide, .tracking-wider, .tracking-widest, .eyebrow) { letter-spacing: 0; }
+[dir="rtl"] .eyebrow { font-size: .8rem; }
+[dir="rtl"] .italic { font-style: normal; }
+
 /* Navigation, discovery, and keyboard interaction share the same visual language. */
 .eyebrow { color: hsl(var(--primary)); font-size: .68rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
-.skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; transform: translateY(-150%); padding: .8rem 1.2rem; border-radius: .75rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.skip-link { position: fixed; top: 1rem; inset-inline-start: 1rem; z-index: 100; transform: translateY(-150%); padding: .8rem 1.2rem; border-radius: .75rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .skip-link:focus { transform: translateY(0); }
 :where(a, button, input, textarea, select):focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
 ::selection { background: #7BA4D0; color: #0D2440; }

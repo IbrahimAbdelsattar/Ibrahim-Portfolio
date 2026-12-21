@@ -80,12 +80,12 @@ const Projects = () => {
         <div className="glass-card rounded-2xl p-3 sm:p-4 mb-5">
           <div className="flex flex-col lg:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
               <input type="search" inputMode="search" placeholder={t.searchPlaceholder}
                 value={query} onChange={(event) => updateParam("q", event.target.value)}
-                aria-label={t.searchLabel} className="w-full pl-10 pr-10 py-3 rounded-xl glass-input text-base sm:text-sm" />
+                aria-label={t.searchLabel} className="w-full ps-10 pe-10 py-3 rounded-xl glass-input text-base sm:text-sm" />
               {query && <button type="button" onClick={() => updateParam("q", "")}
-                aria-label={t.clearSearch} className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center text-muted-foreground hover:text-foreground">
+                aria-label={t.clearSearch} className="absolute end-1 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center text-muted-foreground hover:text-foreground">
                 <X className="h-4 w-4" />
               </button>}
             </div>
@@ -109,7 +109,7 @@ const Projects = () => {
             onClick={() => updateParam("category", option.value, "All")} aria-pressed={category === option.value}
             className={`shrink-0 rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-colors ${category === option.value
               ? "bg-primary text-primary-foreground border-primary" : "bg-card/40 border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"}`}>
-            {filterLabel(option.value)}<span className="ml-2 opacity-70 tabular-nums">{option.count}</span>
+            {filterLabel(option.value)}<span className="ms-2 opacity-70 tabular-nums">{option.count}</span>
           </button>)}
         </div>
 

@@ -83,7 +83,7 @@ const About = () => {
                             {job.period}
                           </span>
                         </div>
-                        <ul className="list-disc list-outside pl-5 space-y-1 text-sm text-muted-foreground mt-3 ">
+                        <ul className="list-disc list-outside ps-5 space-y-1 text-sm text-muted-foreground mt-3 ">
                           {job.description.map((point, i) => (
                             <li key={i}>{point}</li>
                           ))}
