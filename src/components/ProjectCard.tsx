@@ -6,6 +6,9 @@ import ProjectCover from "./project/ProjectCover";
 import TechBadge from "./project/TechBadge";
 import ProjectStatusBadge from "./project/ProjectStatusBadge";
 import type { Project } from "@/data/types";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { format } from "@/i18n/messages";
+import { categoryLabel } from "@/i18n/content";
 
 interface ProjectCardProps extends Project {
   index: number;
@@ -20,6 +23,8 @@ interface ProjectCardProps extends Project {
  */
 const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
   const reducedMotion = useReducedMotionPreference();
+  const { m, locale, to } = useLocale();
+  const t = m.projectCard;
   const visibleTech = project.technologies.slice(0, 4);
   const overflow = project.technologies.length - visibleTech.length;
   const hasLive = Boolean(project.liveUrl);
@@ -56,11 +61,11 @@ const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
               <div className="absolute top-3 left-3 right-3 z-10 flex items-start justify-between gap-2">
                 {project.tier === "flagship" ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-primary/25 backdrop-blur-xl border border-primary/50 px-2.5 py-1 text-[11px] font-semibold text-white">
-                    Featured
+                    {t.featured}
                   </span>
                 ) : project.sourceKind === "fork" ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-background/90 border border-border px-2.5 py-1 text-[11px] font-medium text-foreground">
-                    <GitFork className="h-3 w-3" aria-hidden="true" /> Fork
+                    <GitFork className="h-3 w-3" aria-hidden="true" /> {t.fork}
                   </span>
                 ) : (
                   <span />
@@ -79,9 +84,9 @@ const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
                 </span>
               </div>
 
-              <p className="text-xs font-medium text-primary/80 mb-2">{project.category}</p>
+              <p className="text-xs font-medium text-primary/80 mb-2">{categoryLabel(project.category, locale)}</p>
               <p className="font-mono text-[10px] text-muted-foreground break-all mb-3" title={project.repository}>
-                {project.repository}
+                <bdi dir="ltr">{project.repository}</bdi>
               </p>
               <p className="text-muted-foreground text-sm mb-4 line-clamp-2 leading-relaxed">
                 {project.tagline}
@@ -92,7 +97,7 @@ const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
                   <TechBadge key={tech} tech={tech} compact />
                 ))}
                 {overflow > 0 && (
-                  <span className="px-2 py-0.5 text-xs font-medium rounded-lg text-muted-foreground bg-muted/30">
+                  <span dir="ltr" className="px-2 py-0.5 text-xs font-medium rounded-lg text-muted-foreground bg-muted/30">
                     +{overflow}
                   </span>
                 )}
@@ -102,12 +107,12 @@ const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
 
           <div className="p-4 sm:p-5 pt-3 mt-3 border-t border-border/40 flex items-center gap-2.5 bg-card/25 backdrop-blur-sm relative">
             <Link
-              to={`/projects/${project.id}`}
+              to={to(`/projects/${project.id}`)}
               className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl min-h-[44px] px-3 text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/20 transition-colors"
             >
-              Case study
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="sr-only"> for {project.title}</span>
+              {t.caseStudy}
+              <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" aria-hidden="true" />
+              <span className="sr-only"> {t.caseStudyFor} {project.title}</span>
             </Link>
 
             {hasLive && (
@@ -115,11 +120,11 @@ const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={`Open ${project.title} live`}
+                title={format(t.openLive, { title: project.title })}
                 className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl border border-primary/40 hover:border-primary text-primary hover:bg-primary/10 min-h-[44px] px-3 text-xs font-medium transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                Live
+                {t.live}
               </a>
             )}
 
@@ -128,20 +133,20 @@ const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={`View ${project.title} source on GitHub`}
+                title={format(t.viewSource, { title: project.title })}
                 className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 hover:border-primary/50 hover:bg-primary/10 min-h-[44px] px-3 text-xs font-medium transition-colors"
               >
                 <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                Code
+                {t.code}
               </a>
             ) : (
               project.sourcePrivate && (
                 <span
-                  title="Source code is not publicly available"
+                  title={t.privateTitle}
                   className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/60 min-h-[38px] px-3 text-xs text-muted-foreground"
                 >
                   <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                  Private
+                  {t.private}
                 </span>
               )
             )}

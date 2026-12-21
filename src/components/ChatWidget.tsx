@@ -1,8 +1,9 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import ResponsiveImage from "./ResponsiveImage";
 import { chatUi, initialChatLocale } from "@/data/chatUi";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 const loadChat = () => import("./IbrahimChatbot");
 const Chat = lazy(loadChat);
@@ -12,12 +13,15 @@ const ChatWidget = () => {
   const [opened, setOpened] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [ready, setReady] = useState(false);
-  const [locale, setLocale] = useState(initialChatLocale);
+  const { locale: pageLocale } = useLocale();
+  const [locale, setLocale] = useState(() => initialChatLocale(pageLocale));
+  // Until a conversation starts, the launcher follows the page language.
+  useEffect(() => { if (!opened) setLocale(initialChatLocale(pageLocale)); }, [pageLocale, opened]);
   const ui = chatUi[locale];
   const preload = () => { void loadChat().then(() => setReady(true)); };
   const open = () => { setOpened(true); setIsOpen(true); preload(); };
   return <>
-    {(!isOpen || !ready) && <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 pb-safe">
+    {(!isOpen || !ready) && <div className="fixed bottom-4 end-4 sm:bottom-6 sm:end-6 z-50 pb-safe">
       <motion.button type="button" onClick={open} onPointerEnter={preload} onFocus={preload}
         aria-label={ui.launcher} aria-controls="portfolio-chat" aria-expanded={isOpen} aria-busy={isOpen && !ready}
         whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}

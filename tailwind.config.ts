@@ -15,9 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Poppins', 'Amiri', 'system-ui', 'sans-serif'],
+        sans: ['Poppins', 'IBM Plex Sans Arabic', 'system-ui', 'sans-serif'],
         poppins: ['Poppins', 'sans-serif'],
-        amiri: ['Amiri', 'serif'],
+        arabic: ['IBM Plex Sans Arabic', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {

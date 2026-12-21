@@ -1,19 +1,21 @@
 import { ClipboardList, Network, Code2, TestTube2, Rocket, ShieldCheck, Bot, Cpu, User, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SkillBadge from "@/components/SkillBadge";
-import { ibrahimProfile } from "@/data/profile";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { useProfile } from "@/i18n/content";
 
 /** One icon per SDLC phase, in the order the phases appear in the profile data. */
 export const sdlcIcons: LucideIcon[] = [ClipboardList, Network, Code2, TestTube2, Rocket, ShieldCheck];
 
-const { engineering } = ibrahimProfile;
-
 /** About-page section: how Ibrahim runs the whole SDLC with AI models and agents. */
-const EngineeringSDLC = () => (
+const EngineeringSDLC = () => {
+  const { m } = useLocale();
+  const { engineering } = useProfile();
+  return (
   <section className="mb-12 sm:mb-20" aria-labelledby="sdlc-heading">
     <Reveal className="text-center mb-8 sm:mb-12">
       <h2 id="sdlc-heading" className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
-        The Whole <span className="gradient-text">SDLC, Built with AI</span>
+        {m.sdlc.titleLead} <span className="gradient-text">{m.sdlc.titleAccent}</span>
       </h2>
       <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">{engineering.summary}</p>
     </Reveal>
@@ -30,7 +32,7 @@ const EngineeringSDLC = () => (
                     <Icon className="w-5 h-5 text-primary" />
                   </div>
                   <h3 className="font-semibold text-foreground text-base sm:text-lg leading-snug">
-                    <span className="text-primary mr-1">{index + 1}.</span>
+                    <span className="text-primary me-1">{index + 1}.</span>
                     {step.phase}
                   </h3>
                 </div>
@@ -47,7 +49,7 @@ const EngineeringSDLC = () => (
         <div className="card-surface h-full rounded-2xl">
           <div className="glass-card rounded-2xl p-5 sm:p-6 h-full">
             <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-              <Cpu className="w-5 h-5 text-primary" /> AI Models I Work With
+              <Cpu className="w-5 h-5 text-primary" /> {m.sdlc.aiModels}
             </h3>
             <div className="flex flex-wrap gap-2">
               {engineering.aiModels.map((model, index) => (
@@ -62,7 +64,7 @@ const EngineeringSDLC = () => (
         <div className="card-surface h-full rounded-2xl">
           <div className="glass-card rounded-2xl p-5 sm:p-6 h-full">
             <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-              <Bot className="w-5 h-5 text-primary" /> Agents I Work With
+              <Bot className="w-5 h-5 text-primary" /> {m.sdlc.agents}
             </h3>
             <ul className="space-y-3 text-sm">
               {engineering.agents.map((agent) => (
@@ -79,7 +81,7 @@ const EngineeringSDLC = () => (
         <div className="card-surface h-full rounded-2xl">
           <div className="glass-card rounded-2xl p-5 sm:p-6 h-full">
             <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-              <User className="w-5 h-5 text-primary" /> What I Ship Without a Team
+              <User className="w-5 h-5 text-primary" /> {m.sdlc.solo}
             </h3>
             <ul className="space-y-3 text-sm">
               {engineering.soloDelivery.map((item) => (
@@ -94,6 +96,7 @@ const EngineeringSDLC = () => (
       </Reveal>
     </div>
   </section>
-);
+  );
+};
 
 export default EngineeringSDLC;

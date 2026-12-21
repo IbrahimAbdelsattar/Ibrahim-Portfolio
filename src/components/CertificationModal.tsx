@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Calendar, Building2 } from "lucide-react";
 import ResponsiveImage from "@/components/ResponsiveImage";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 interface Certification {
   title: string;
@@ -18,6 +19,7 @@ interface CertificationModalProps {
 }
 
 const CertificationModal = ({ certification, isOpen, onClose }: CertificationModalProps) => {
+  const { m, dir } = useLocale();
   useEffect(() => {
     if (!isOpen) return;
     const prev = document.body.style.overflow;
@@ -37,7 +39,7 @@ const CertificationModal = ({ certification, isOpen, onClose }: CertificationMod
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6">
+        <div dir={dir} className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -58,8 +60,8 @@ const CertificationModal = ({ certification, isOpen, onClose }: CertificationMod
             {/* Close Button */}
             <button
               onClick={onClose}
-              aria-label="Close certification"
-              className="absolute top-3 right-3 z-20 p-2.5 sm:p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground bg-card/80 backdrop-blur-xl border border-white/10 dark:border-white/10 rounded-full transition-all hover:scale-105 shadow-lg"
+              aria-label={m.certifications.close}
+              className="absolute top-3 end-3 z-20 p-2.5 sm:p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground bg-card/80 backdrop-blur-xl border border-white/10 dark:border-white/10 rounded-full transition-all hover:scale-105 shadow-lg"
             >
               <X className="w-5 h-5" />
             </button>

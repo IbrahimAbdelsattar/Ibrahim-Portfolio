@@ -1,4 +1,3 @@
-import { ibrahimProfile } from "@/data/profile";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
 
 import { useRef } from "react";
@@ -18,11 +17,17 @@ import {
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import ProjectCard from "@/components/ProjectCard";
-import { projects, projectStats } from "@/data/projects";
+import { projectStats } from "@/data/projects";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { useProfile, useProjects } from "@/i18n/content";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { sdlcIcons } from "@/components/EngineeringSDLC";
 
 const Home = () => {
+  const { m, to } = useLocale();
+  const t = m.home;
+  const ibrahimProfile = useProfile();
+  const projects = useProjects();
 
   // Subtle hero parallax (background drifts slower than scroll)
   const heroRef = useRef<HTMLElement>(null);
@@ -46,9 +51,9 @@ const Home = () => {
   const featuredProjects = projects.filter((p) => p.tier === "flagship").slice(0, 3);
 
   const stats = [
-    { label: "Repositories explored", value: String(projectStats.total) },
-    { label: "Public repositories", value: String(projectStats.publicRepos) },
-    { label: "Technologies used", value: String(projectStats.technologies) },
+    { label: t.stats.explored, value: String(projectStats.total) },
+    { label: t.stats.public, value: String(projectStats.publicRepos) },
+    { label: t.stats.technologies, value: String(projectStats.technologies) },
   ];
 
   // The expertise grid mirrors the SDLC phases kept in the profile data.
@@ -86,31 +91,31 @@ const Home = () => {
               initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="text-center lg:text-left"
+              className="text-center lg:text-start"
             >
               <h2 className="text-lg sm:text-xl lg:text-2xl font-medium text-primary mb-3 sm:mb-4">
-                Hi, I'm Ibrahim Abdelsattar
+                {t.greeting}
               </h2>
               <div className="inline-block px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium mb-4 sm:mb-6 text-sm sm:text-base">
                   {ibrahimProfile.title}
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 leading-[1.15] sm:leading-tight text-balance">
-                From Idea to <br className="hidden sm:block" />
-                <span className="gradient-text">Production Software</span>
+                {t.heroTitleLead} <br className="hidden sm:block" />
+                <span className="gradient-text">{t.heroTitleAccent}</span>
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 sm:mb-8 max-w-lg mx-auto lg:mx-0">
-                I'm a software engineer, not a single-stack developer. I run the whole software development life cycle with AI models and agents: requirements, architecture, code, tests, deployment, security and operations, often on my own.
+                {t.heroIntro}
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">
-                <Link to="/projects" className="w-full sm:w-auto">
+                <Link to={to("/projects")} className="w-full sm:w-auto">
                   <Button size="lg" className="rounded-full h-12 px-8 text-base w-full sm:w-auto min-h-[48px]">
-                    View Work <ArrowRight className="ml-2 w-4 h-4" />
+                    {t.viewWork} <ArrowRight className="ms-2 w-4 h-4 rtl:-scale-x-100" />
                   </Button>
                 </Link>
                 <a href="/Ibrahim Abdelsattar Data Scientist resume.pdf" download="Ibrahim Abdelsattar Data Scientist resume" className="w-full sm:w-auto">
                   <Button variant="outline" size="lg" className="rounded-full h-12 px-8 text-base w-full sm:w-auto min-h-[48px]">
-                    Download CV <Download className="ml-2 w-4 h-4" />
+                    {t.downloadCv} <Download className="ms-2 w-4 h-4" />
                   </Button>
                 </a>
               </div>
@@ -123,7 +128,7 @@ const Home = () => {
                   <a href="https://linkedin.com/in/ibrahim-abdelsattar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-3 min-w-[48px] min-h-[48px] flex items-center justify-center hover:bg-primary/10 rounded-full transition-colors">
                      <Linkedin className="w-6 h-6" />
                   </a>
-                  <a href="mailto:ibrahimabdelsattar042@gmail.com" aria-label="Email" className="p-3 min-w-[48px] min-h-[48px] flex items-center justify-center hover:bg-primary/10 rounded-full transition-colors">
+                  <a href="mailto:ibrahimabdelsattar042@gmail.com" aria-label={m.footer.email} className="p-3 min-w-[48px] min-h-[48px] flex items-center justify-center hover:bg-primary/10 rounded-full transition-colors">
                      <Mail className="w-6 h-6" />
                   </a>
               </div>
@@ -143,7 +148,7 @@ const Home = () => {
                       src="/assets/profile-main.jpg"
                       sizes="(min-width: 1024px) 420px, (min-width: 640px) 208px, 160px"
                       fetchPriority="high"
-                      alt="Ibrahim Abdelsattar"
+                      alt={t.portraitAlt}
                       loading="eager"
                       decoding="async"
                       className="relative z-10 w-full aspect-square object-cover rounded-full border-2 border-primary/30 shadow-2xl "
@@ -154,15 +159,15 @@ const Home = () => {
 
                         animate={heroMotion ? { y: [0, -10, 0] } : { y: 0 }}
                         transition={{ duration: heroMotion ? 4 : 0, repeat: heroMotion ? Infinity : 0, ease: "easeInOut" }}
-                        className="hidden lg:block absolute -left-14 top-10 glass-card p-4 rounded-2xl z-30  shadow-2xl"
+                        className="hidden lg:block absolute -start-14 top-10 glass-card p-4 rounded-2xl z-30  shadow-2xl"
                     >
                         <div className="flex items-center gap-3">
                             <div className="p-2 bg-primary/15 border border-primary/25 rounded-xl text-primary backdrop-blur-md">
                                 <Brain className="w-6 h-6" />
                             </div>
                             <div>
-                                <p className="text-sm font-semibold text-foreground">Full SDLC</p>
-                                <p className="text-xs text-muted-foreground">Idea to production</p>
+                                <p className="text-sm font-semibold text-foreground">{t.floatingSdlcTitle}</p>
+                                <p className="text-xs text-muted-foreground">{t.floatingSdlcText}</p>
                             </div>
                         </div>
                     </motion.div>
@@ -171,15 +176,15 @@ const Home = () => {
 
                         animate={heroMotion ? { y: [0, 10, 0] } : { y: 0 }}
                         transition={{ duration: heroMotion ? 5 : 0, repeat: heroMotion ? Infinity : 0, ease: "easeInOut", delay: 1 }}
-                        className="hidden lg:block absolute -right-14 bottom-12 glass-card p-4 rounded-2xl z-30  shadow-2xl"
+                        className="hidden lg:block absolute -end-14 bottom-12 glass-card p-4 rounded-2xl z-30  shadow-2xl"
                     >
                         <div className="flex items-center gap-3">
                             <div className="p-2 bg-secondary/20 border border-secondary/30 rounded-xl text-primary backdrop-blur-md">
                                 <BarChart className="w-6 h-6" />
                             </div>
                             <div>
-                                <p className="text-sm font-semibold text-foreground">AI-Native</p>
-                                <p className="text-xs text-muted-foreground">Models & agents</p>
+                                <p className="text-sm font-semibold text-foreground">{t.floatingAiTitle}</p>
+                                <p className="text-xs text-muted-foreground">{t.floatingAiText}</p>
                             </div>
                         </div>
                     </motion.div>
@@ -192,9 +197,9 @@ const Home = () => {
       </section>
 
       {/* Equal-width copies keep the marquee seamless at the loop boundary. */}
-      <section ref={techRef} className="py-8 sm:py-10 border-y border-border/40 bg-card/20 overflow-x-clip">
+      <section ref={techRef} dir="ltr" className="py-8 sm:py-10 border-y border-border/40 bg-card/20 overflow-x-clip">
         <div className={`tech-marquee flex relative w-full ${enhancedEffects ? "overflow-hidden" : "overflow-x-auto"}`}
-          tabIndex={0} role="region" aria-label="Technology stack" >
+          tabIndex={0} role="region" aria-label={t.techStackLabel} >
           <div className={`flex items-center w-max ${enhancedEffects ? "tech-marquee-track" : ""}`}
             style={{ animationPlayState: marqueeMotion ? "running" : "paused" }}>
             {(enhancedEffects ? [0, 1] : [0]).map(copy => <div key={copy} aria-hidden={copy === 1 ? true : undefined}
@@ -211,13 +216,13 @@ const Home = () => {
       <section className="py-12 sm:py-20 bg-background relative">
           <div className="container mx-auto px-4 lg:px-8">
               <Reveal className="max-w-3xl mx-auto text-center">
-                  <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">Who I Am</h2>
+                  <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">{t.whoIAm}</h2>
                   <p className="text-base sm:text-lg text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
-                      I am a <span className="text-primary font-semibold">Software Engineer</span>, working as a Full Stack AI Engineer at EFS (Soliman Group) and studying Computer Science & AI at MTI University. I don't define myself by one stack: I take products through the whole software development life cycle with AI models and agents, from adaptive learning with Wajehni and speech analysis with VoxMind to supply-chain intelligence with SupplyMind AI, across web, mobile, cloud and security. I also teach AI workshops and mentor students on hands-on projects.
+                      {t.whoIAmLead} <span className="text-primary font-semibold">{t.whoIAmRole}</span>{t.whoIAmBody}
                   </p>
-                  <Link to="/about">
+                  <Link to={to("/about")}>
                       <Button variant="secondary" className="rounded-full">
-                          Read More About Me <ArrowRight className="ml-2 w-4 h-4" />
+                          {t.readMore} <ArrowRight className="ms-2 w-4 h-4 rtl:-scale-x-100" />
                       </Button>
                   </Link>
               </Reveal>
@@ -228,8 +233,8 @@ const Home = () => {
       <section className="py-12 sm:py-20 bg-secondary/5 overflow-x-clip">
         <div className="container mx-auto px-4 lg:px-8">
           <Reveal className="text-center mb-10 sm:mb-16">
-             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">How I <span className="gradient-text">Build Software</span></h2>
-             <p className="text-sm sm:text-base text-muted-foreground">The whole software development life cycle, run with AI models and agents</p>
+             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">{t.howIBuildLead} <span className="gradient-text">{t.howIBuildAccent}</span></h2>
+             <p className="text-sm sm:text-base text-muted-foreground">{t.howIBuildText}</p>
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
@@ -264,12 +269,12 @@ const Home = () => {
         <div className="container mx-auto px-4 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-8 sm:mb-12">
                 <Reveal>
-                    <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-2 sm:mb-4">Featured <span className="gradient-text">Projects</span></h2>
-                    <p className="text-sm sm:text-base text-muted-foreground">Products I designed, built and shipped end to end</p>
+                    <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-2 sm:mb-4">{t.featuredLead} <span className="gradient-text">{t.featuredAccent}</span></h2>
+                    <p className="text-sm sm:text-base text-muted-foreground">{t.featuredText}</p>
                 </Reveal>
-                <Link to="/projects" className="hidden md:block shrink-0">
+                <Link to={to("/projects")} className="hidden md:block shrink-0">
                     <Button variant="ghost" className="group min-h-[44px]">
-                        View All Projects <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        {t.viewAllProjects} <ArrowRight className="ms-2 w-4 h-4 rtl:-scale-x-100 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
                     </Button>
                 </Link>
             </div>
@@ -281,8 +286,8 @@ const Home = () => {
             </div>
 
             <div className="mt-8 sm:mt-12 text-center md:hidden">
-                <Link to="/projects" className="block">
-                    <Button variant="outline" className="w-full min-h-[48px]">View All Projects</Button>
+                <Link to={to("/projects")} className="block">
+                    <Button variant="outline" className="w-full min-h-[48px]">{t.viewAllProjects}</Button>
                 </Link>
             </div>
         </div>
@@ -291,7 +296,7 @@ const Home = () => {
       {/* Achievements / Impact */}
       <section className="py-12 sm:py-20 border-y border-white/10 dark:border-white/10 bg-card/30 backdrop-blur-xl">
           <div className="container mx-auto px-4">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center sm:divide-x divide-primary/20 divide-y sm:divide-y-0">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center sm:divide-x rtl:divide-x-reverse divide-primary/20 divide-y sm:divide-y-0">
                   {stats.map((stat, index) => (
                       <motion.div
                         key={index}
@@ -312,32 +317,10 @@ const Home = () => {
       <section className="py-12 sm:py-20 bg-background overflow-x-clip">
           <div className="container mx-auto px-4 lg:px-8">
               <Reveal className="text-center mb-10 sm:mb-16">
-                  <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">What People Say</h2>
+                  <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">{t.testimonialsTitle}</h2>
               </Reveal>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
-                  {[
-                    {
-                      name: "Abdullah Wagih",
-                      role: "Data Scientist",
-                      text: "Ibrahim was a student in my AI and Machine Learning course, and his dedication and passion for the subject were evident from the start. He consistently went above and beyond the course requirements, demonstrating a strong grasp of complex concepts. Ibrahim's final project was a great example of his skills... I'm confident that his talent and work ethic will make him a valuable asset to any team.",
-                      initials: "AW",
-                      color: "from-primary to-primary-dark"
-                    },
-                    {
-                      name: "Mohamed Osama",
-                      role: "Co-Founder & CTO | PoC Solutions",
-                      text: "I had the privilege of being Ibrahim’s instructor during the NLP scholarship. He showed excellent knowledge of NLP, strong commitment, and great teamwork skills. Ibrahim was always reliable, proactive, and added real value to the project. I highly recommend him for any opportunity in AI and NLP.",
-                      initials: "MO",
-                      color: "from-primary to-primary-dark"
-                    },
-                    {
-                      name: "Ali Ehab",
-                      role: "Data Scientist | ML Engineer",
-                      text: "I spent the better part of a year working with Ibrahim Abdelsattar on various Projects, starting from Data Analysis to LLMs projects. A hardworking Data scientist who seeks innovation and always eager to learn and adapt to new techniques of AI.",
-                      initials: "AE",
-                      color: "from-primary to-primary-dark"
-                    }
-                  ].map((testimonial, index) => (
+                  {t.testimonials.map((testimonial) => ({ ...testimonial, color: "from-primary to-primary-dark" })).map((testimonial, index) => (
                     <motion.div
                       key={index}
                       initial={{ opacity: 0, y: 20 }}
@@ -348,7 +331,7 @@ const Home = () => {
                     >
                       <div className="card-surface h-full rounded-3xl">
                         <div className="p-6 sm:p-8 h-full rounded-3xl glass-card hover-glow relative flex flex-col justify-between ">
-                          <div className="text-4xl text-primary/20 absolute top-4 left-4 pointer-events-none">"</div>
+                          <div className="text-4xl text-primary/20 absolute top-4 start-4 pointer-events-none">"</div>
                           <p className="text-sm sm:text-base italic mb-6 relative z-10 text-muted-foreground flex-grow  leading-relaxed">
                             "{testimonial.text}"
                           </p>
@@ -366,6 +349,7 @@ const Home = () => {
                     </motion.div>
                   ))}
               </div>
+              {t.testimonialsNote && <p className="mt-6 text-center text-xs text-muted-foreground">{t.testimonialsNote}</p>}
           </div>
       </section>
 
@@ -379,13 +363,13 @@ const Home = () => {
               >
                   <div className="absolute inset-0 bg-grid-white/[0.02] [mask-image:linear-gradient(0deg,white,transparent)]" />
                   <div className="relative z-10">
-                      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 text-balance">Ready to bring your ideas to life?</h2>
+                      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 text-balance">{t.ctaTitle}</h2>
                       <p className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-6 sm:mb-8 max-w-2xl mx-auto">
-                          Whether it's a full product, an AI feature or the cloud and security work around it, I can take it from idea to production.
+                          {t.ctaText}
                       </p>
-                      <Link to="/contact" className="inline-block w-full sm:w-auto">
+                      <Link to={to("/contact")} className="inline-block w-full sm:w-auto">
                           <Button size="lg" className="rounded-full px-8 sm:px-12 h-12 sm:h-14 text-base sm:text-lg w-full sm:w-auto min-h-[48px] shadow-xl shadow-primary/20 hover:shadow-primary/40 transition-shadow">
-                              Let's Work Together <Mail className="ml-2 w-5 h-5" />
+                              {t.ctaButton} <Mail className="ms-2 w-5 h-5" />
                           </Button>
                       </Link>
                   </div>

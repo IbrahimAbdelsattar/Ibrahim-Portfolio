@@ -27,7 +27,9 @@ export const chatUi = {
   },
 } as const;
 
-export function initialChatLocale(): ChatLocale {
+/** Arabic pages open the chat in Arabic; elsewhere the browser language decides. */
+export function initialChatLocale(pageLocale: ChatLocale = "en"): ChatLocale {
+  if (pageLocale === "ar") return "ar";
   return typeof navigator !== "undefined" && navigator.language.startsWith("ar") ? "ar" : "en";
 }
 

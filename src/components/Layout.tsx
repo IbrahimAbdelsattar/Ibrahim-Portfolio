@@ -8,6 +8,7 @@ import Interactive3DScene from "./3d/Interactive3DScene";
 import ChatWidget from "./ChatWidget";
 import ScrollProgress from "./ScrollProgress";
 import BackToTop from "./BackToTop";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 interface LayoutProps {
   children: ReactNode;
@@ -15,6 +16,7 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps) => {
   const enhancedEffects = useEnhancedEffects();
+  const { m } = useLocale();
   useLayoutEffect(() => {
     document.documentElement.dataset.effects = enhancedEffects ? "full" : "reduced";
     return () => { delete document.documentElement.dataset.effects; };
@@ -25,7 +27,7 @@ const Layout = ({ children }: LayoutProps) => {
       <FloatingShapes />
       {enhancedEffects && <Interactive3DScene />}
       <Navbar />
-      <a href="#main-content" className="skip-link">Skip to content</a>
+      <a href="#main-content" className="skip-link">{m.layout.skipToContent}</a>
       <main id="main-content" tabIndex={-1} className="relative z-10 pt-16 lg:pt-20 overflow-x-clip outline-none">
         {children}
       </main>

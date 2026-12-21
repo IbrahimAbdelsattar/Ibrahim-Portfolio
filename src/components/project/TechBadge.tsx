@@ -1,3 +1,6 @@
+import { useLocale } from "@/i18n/LocaleProvider";
+import { isolateLatin } from "@/i18n/bidi";
+
 interface TechBadgeProps {
   tech: string;
   /** Renders the compact variant used inside dense card footers. */
@@ -11,6 +14,9 @@ interface TechBadgeProps {
  * the tech-stack section all render technology names identically.
  */
 export const TechBadge = ({ tech, compact = false, onClick, active = false }: TechBadgeProps) => {
+  const { locale } = useLocale();
+  // Names like "C++" or "Node.js" would lose their punctuation order in RTL.
+  const label = locale === "ar" ? isolateLatin(tech) : tech;
   const base = compact
     ? "px-2.5 py-0.5 text-xs rounded-lg"
     : "px-3 py-1 text-xs rounded-full";
@@ -29,12 +35,12 @@ export const TechBadge = ({ tech, compact = false, onClick, active = false }: Te
         aria-pressed={active}
         className={`${className} cursor-pointer hover:bg-primary/20`}
       >
-        {tech}
+        {label}
       </button>
     );
   }
 
-  return <span className={className}>{tech}</span>;
+  return <span className={className}>{label}</span>;
 };
 
 export default TechBadge;
