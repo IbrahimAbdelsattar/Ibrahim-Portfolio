@@ -1,8 +1,9 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import ResponsiveImage from "./ResponsiveImage";
 import { chatUi, initialChatLocale } from "@/data/chatUi";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 const loadChat = () => import("./IbrahimChatbot");
 const Chat = lazy(loadChat);
@@ -12,7 +13,10 @@ const ChatWidget = () => {
   const [opened, setOpened] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [ready, setReady] = useState(false);
-  const [locale, setLocale] = useState(initialChatLocale);
+  const { locale: pageLocale } = useLocale();
+  const [locale, setLocale] = useState(() => initialChatLocale(pageLocale));
+  // Until a conversation starts, the launcher follows the page language.
+  useEffect(() => { if (!opened) setLocale(initialChatLocale(pageLocale)); }, [pageLocale, opened]);
   const ui = chatUi[locale];
   const preload = () => { void loadChat().then(() => setReady(true)); };
   const open = () => { setOpened(true); setIsOpen(true); preload(); };

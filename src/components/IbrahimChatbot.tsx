@@ -15,10 +15,10 @@ const timestamp = (locale: string) => new Date().toLocaleTimeString(locale, { ho
 
 interface ChatProps { isOpen: boolean; onClose: () => void; onLocaleChange?: (locale: ChatLocale) => void }
 const IbrahimChatbot = ({ isOpen, onClose, onLocaleChange }: ChatProps) => {
-  const [locale, setLocale] = useState(initialChatLocale);
-  const reducedMotion = useReducedMotionPreference();
   // The panel opens on the same side as its launcher, which mirrors with the page.
-  const { dir: pageDir } = useLocale();
+  const { dir: pageDir, locale: pageLocale } = useLocale();
+  const [locale, setLocale] = useState(() => initialChatLocale(pageLocale));
+  const reducedMotion = useReducedMotionPreference();
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [replyStarted, setReplyStarted] = useState(false);
