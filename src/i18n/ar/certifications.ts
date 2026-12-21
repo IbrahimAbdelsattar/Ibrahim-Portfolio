@@ -4,11 +4,11 @@
  * with an established Arabic name are translated.
  */
 export const certificationTitlesAr: Record<string, string> = {
-  "Workshop Instructor Appreciation (Season '26)": "شهادة تقدير كمحاضر ورش عمل (موسم '26)",
+  "Workshop Instructor Appreciation (Season '26)": "شهادة تقدير كـ Workshop Instructor (موسم '26)",
   "AI Hackathons (40 hrs, Score 95.5)": "AI Hackathons (40 ساعة، الدرجة 95.5)",
   "AI For Business (Score 94%)": "AI For Business (الدرجة 94%)",
-  "Participating Huawei iTB": "المشاركة في Huawei iTB",
-  "Attending Developing AI in Egypt": "حضور فعالية Developing AI in Egypt",
+  "Participating Huawei iTB": "مشاركة في Huawei iTB",
+  "Attending Developing AI in Egypt": "حضور Developing AI in Egypt",
 };
 
 export const certificationIssuersAr: Record<string, string> = {
