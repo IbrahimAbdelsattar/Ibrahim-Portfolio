@@ -2,8 +2,8 @@
 export const ibrahimProfile = {
   "name": "Ibrahim Abdelsattar",
   "fullName": "Ibrahim Abdelsattar",
-  "title": "Full Stack AI Engineer",
-  "subtitle": "Specializing in Generative AI, RAG Systems, Dialectal Arabic NLP, Audio AI, and Production MLOps",
+  "title": "Software Engineer",
+  "subtitle": "AI-native Software Engineer: I take a product through the whole software development life cycle, from requirements to production, working with AI models and coding agents at every stage.",
   "location": "Cairo, Egypt",
   "email": "ibrahimabdelsattar042@gmail.com",
   "github": "https://github.com/IbrahimAbdelsattar",

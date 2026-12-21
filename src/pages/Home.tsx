@@ -101,11 +101,11 @@ const Home = () => {
                   {ibrahimProfile.title}
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 leading-[1.15] sm:leading-tight text-balance">
-                Turning Data into <br className="hidden sm:block" />
-                <span className="gradient-text">Intelligent Solutions</span>
+                From Idea to <br className="hidden sm:block" />
+                <span className="gradient-text">Production Software</span>
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 sm:mb-8 max-w-lg mx-auto lg:mx-0">
-                I build advanced AI systems, from predictive models to LLM-powered applications, helping businesses unlock the true potential of their data.
+                I'm a software engineer, not a single-stack developer. I run the whole software development life cycle with AI models and agents: requirements, architecture, code, tests, deployment, security and operations, often on my own.
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">
@@ -167,8 +167,8 @@ const Home = () => {
                                 <Brain className="w-6 h-6" />
                             </div>
                             <div>
-                                <p className="text-sm font-semibold text-foreground">AI Solutions</p>
-                                <p className="text-xs text-muted-foreground">Models & agents</p>
+                                <p className="text-sm font-semibold text-foreground">Full SDLC</p>
+                                <p className="text-xs text-muted-foreground">Idea to production</p>
                             </div>
                         </div>
                     </motion.div>
@@ -184,8 +184,8 @@ const Home = () => {
                                 <BarChart className="w-6 h-6" />
                             </div>
                             <div>
-                                <p className="text-sm font-semibold text-foreground">Data Driven</p>
-                                <p className="text-xs text-muted-foreground">Detailed Analysis</p>
+                                <p className="text-sm font-semibold text-foreground">AI-Native</p>
+                                <p className="text-xs text-muted-foreground">Models & agents</p>
                             </div>
                         </div>
                     </motion.div>

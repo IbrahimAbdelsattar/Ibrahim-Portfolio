@@ -140,8 +140,8 @@ export function getAssistantResponse(query: string, history: ConversationTurn[] 
       `My catalog contains ${projectStats.total} repositories, including ${projectStats.forks} upstream forks, private-source summaries, research notebooks, and applications.`) +
       "\n\n" + projects.filter(p => p.tier === "flagship").map((p, i) => `${i + 1}. ${linkTo(p)}: ${p.tagline}`).join("\n\n");
   if (/^(hi|hello|hey)\b|who are you|who is ibrahim|introduce|what do you do|انت مين|مين انت|عرفني|اهلا|ازيك|السلام|مرحبا/.test(q))
-    return choose(`أهلاً! أنا إبراهيم عبد الستار، Full Stack AI Engineer في EFS من يونيو 2026، ومقيم في القاهرة. بشتغل في AI وعلوم البيانات، وبدرس في MTI. اسألني عن خبراتي، مشاريعي، التقنيات أو شهاداتي.`,
-      `Hi! I'm Ibrahim Abdelsattar, a Full Stack AI Engineer at EFS since June 2026, based in Cairo. I work in AI and data science and study at MTI University. Ask about my experience, projects, skills, or certifications.`);
+    return choose(`أهلاً! أنا إبراهيم عبد الستار، Software Engineer وشغال Full Stack AI Engineer في EFS من يونيو 2026، ومقيم في القاهرة. ببني منتجات كاملة من الفكرة للـ production بالـ AI والـ agents، وبدرس في MTI. اسألني عن خبراتي، مشاريعي، التقنيات أو شهاداتي.`,
+      `Hi! I'm Ibrahim Abdelsattar, a Software Engineer working as a Full Stack AI Engineer at EFS since June 2026, based in Cairo. I build complete products from idea to production with AI models and agents, and I study at MTI University. Ask about my experience, projects, skills, or certifications.`);
   if (/thank|شكرا|تسلم/.test(q)) return choose("تسلم! لو عندك سؤال تاني عن شغلي أو مشاريعي، أنا معاك.", "You're welcome! Happy to help with another question about my work or projects.");
   return choose(`التفصيلة دي مش موثّقة في بروفايلي، فمش هخمنها. اسألني عن EFS أو خبراتي أو مشروع بالاسم، أو تواصل معايا على ${email}.`,
     `I don't have that detail documented in my public profile, so I won't guess. Ask about EFS, my experience, or a project by name, or contact me at ${email}.`);
