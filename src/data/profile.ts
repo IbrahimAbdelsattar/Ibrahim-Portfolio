@@ -147,6 +147,38 @@ export const ibrahimProfile = {
       "Infrastructure: CI/CD, containers, self-hosted and cloud deployments"
     ]
   },
+  "crossDomain": [
+    {
+      "area": "Cloud",
+      "summary": "I pick where each part runs and deploy it myself, from a self-hosted VPS to managed and serverless platforms.",
+      "evidence": [
+        "Self-hosted deployments with Dokploy and Traefik for Wajehni, Dawrly, VoxMind and OpenWA",
+        "Vercel for web frontends, including this portfolio",
+        "Google Cloud: a GKE (Kubernetes) deploy workflow, and a Cloud Run path I later retired",
+        "Managed and serverless services: Supabase, Modal for sandboxed code execution, Cloudflare Workers and Bunny video delivery"
+      ]
+    },
+    {
+      "area": "DevOps",
+      "summary": "I treat delivery as part of the product: automated pipelines, reproducible containers and changes small enough to review and roll back.",
+      "evidence": [
+        "GitHub Actions CI/CD across projects such as Dawrly, Trio C-SaT and Eva AI",
+        "Docker containers, environment-based configuration and launch switches for unfinished features",
+        "Small pull requests with one commit per finished change, and quick reverts when a change misbehaves",
+        "Performance and cost work: database egress optimization, duplicate-request removal and page-load (LCP/CLS) tuning"
+      ]
+    },
+    {
+      "area": "Cyber Security",
+      "summary": "I review and harden what I ship, so security is part of the lifecycle rather than an afterthought.",
+      "evidence": [
+        "Security reviews on Wajehni and VoxMind: Supabase row-level security lock-down, access gates, rate limits and patched dependency advisories",
+        "Secrets hygiene: removed deployment credentials from a repository and made the backend refuse to start on a default JWT signing key outside development",
+        "Signed service-to-service calls with shared nonces for the code runner",
+        "Auth and abuse resistance: Clerk sessions, uniform password-reset answers, hardened browser policy and safer uploads and content access"
+      ]
+    }
+  ],
   "skills": {
     "languages": [
       "Python",
@@ -182,6 +214,28 @@ export const ibrahimProfile = {
       "SMOTE (Imbalanced Data)",
       "Clustering (K-Means)",
       "Time Series Forecasting"
+    ],
+    "cloudAndDevOps": [
+      "Docker",
+      "Dokploy",
+      "Traefik",
+      "GitHub Actions CI/CD",
+      "Vercel",
+      "Google Cloud (GKE, Cloud Run)",
+      "Kubernetes",
+      "Supabase",
+      "Modal",
+      "Cloudflare Workers",
+      "Linux / VPS"
+    ],
+    "security": [
+      "Security reviews",
+      "Row-level security (RLS)",
+      "Rate limiting",
+      "Secrets management",
+      "Dependency advisories",
+      "Clerk / JWT auth",
+      "Signed service calls"
     ],
     "dataAndOps": [
       "Pandas",

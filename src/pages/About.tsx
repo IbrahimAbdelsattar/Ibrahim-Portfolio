@@ -1,17 +1,21 @@
 import { ibrahimProfile } from "@/data/profile";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Briefcase, GraduationCap, Target, Code2, Sparkles, Cpu, Layers, Terminal } from "lucide-react";
+import { Briefcase, GraduationCap, Target, Code2, Sparkles, Cpu, Layers, Terminal, Cloud, ShieldCheck } from "lucide-react";
 import SkillBadge from "@/components/SkillBadge";
 import AnimatedTabs, { AnimatedTabPanel } from "@/components/AnimatedTabs";
 import Reveal from "@/components/Reveal";
 import EngineeringSDLC from "@/components/EngineeringSDLC";
+import CrossDomain from "@/components/CrossDomain";
 
+// Engineering areas lead; programming languages are listed last on purpose.
 const skillGroups = [
-  { value: "languages", label: "Languages", icon: Code2, items: ["Python", "SQL", "TypeScript", "JavaScript", "C++", "Java", "R"] },
-  { value: "genai", label: "GenAI & NLP", icon: Sparkles, items: ["Generative AI", "LLMs", "RAG Systems", "LangChain", "Vector DBs (FAISS/Chroma)", "Hugging Face", "BERT", "Transformers", "Librosa (Audio AI)"] },
+  { value: "cloud", label: "Cloud & DevOps", icon: Cloud, items: ["Docker", "Dokploy", "Traefik", "GitHub Actions CI/CD", "Vercel", "Google Cloud (GKE, Cloud Run)", "Kubernetes", "Supabase", "Modal", "Cloudflare Workers", "Linux / VPS"] },
+  { value: "security", label: "Security", icon: ShieldCheck, items: ["Security reviews", "Row-level security (RLS)", "Rate limiting", "Secrets management", "Dependency advisories", "Clerk / JWT auth", "Signed service calls"] },
+  { value: "genai", label: "GenAI & Agents", icon: Sparkles, items: ["Generative AI", "LLMs", "RAG Systems", "LangChain", "Vector DBs (FAISS/Chroma)", "Hugging Face", "BERT", "Transformers", "Librosa (Audio AI)", "LangGraph", "Claude Code", "Codex", "MCP"] },
   { value: "ml", label: "Machine Learning", icon: Layers, items: ["Deep Learning", "Machine Learning", "PyTorch", "TensorFlow", "Scikit-Learn", "XGBoost", "LightGBM", "Computer Vision", "OpenCV"] },
-  { value: "dataops", label: "Data & MLOps", icon: Terminal, items: ["Pandas", "NumPy", "Power BI", "Matplotlib", "Seaborn", "Docker", "Dokploy", "FastAPI", "Flask", "Streamlit", "Git/GitHub", "PostgreSQL"] },
+  { value: "dataops", label: "Data & MLOps", icon: Terminal, items: ["Pandas", "NumPy", "Power BI", "Matplotlib", "Seaborn", "FastAPI", "Flask", "Streamlit", "Git/GitHub", "PostgreSQL"] },
+  { value: "languages", label: "Languages", icon: Code2, items: ["Python", "SQL", "TypeScript", "JavaScript", "Kotlin", "Dart", "C++", "Java", "R"] },
 ];
 
 const About = () => {
@@ -163,6 +167,9 @@ const About = () => {
 
           {/* SDLC with AI */}
           <EngineeringSDLC />
+
+          {/* Cloud, DevOps and Security */}
+          <CrossDomain />
 
           {/* Education Section */}
           <motion.div
