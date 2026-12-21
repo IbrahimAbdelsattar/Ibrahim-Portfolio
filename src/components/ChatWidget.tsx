@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { lazyWithReload } from "@/lib/chunkReload";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import ResponsiveImage from "./ResponsiveImage";
@@ -6,7 +7,7 @@ import { chatUi, initialChatLocale } from "@/data/chatUi";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 const loadChat = () => import("./IbrahimChatbot");
-const Chat = lazy(loadChat);
+const Chat = lazyWithReload(loadChat);
 
 /** Load the conversation UI only when wanted; preserve its state after closing. */
 const ChatWidget = () => {
@@ -18,7 +19,8 @@ const ChatWidget = () => {
   // Until a conversation starts, the launcher follows the page language.
   useEffect(() => { if (!opened) setLocale(initialChatLocale(pageLocale)); }, [pageLocale, opened]);
   const ui = chatUi[locale];
-  const preload = () => { void loadChat().then(() => setReady(true)); };
+  // A failed preload is retried (with the reload fallback) when the chat actually renders.
+  const preload = () => { loadChat().then(() => setReady(true), () => setReady(true)); };
   const open = () => { setOpened(true); setIsOpen(true); preload(); };
   return <>
     {(!isOpen || !ready) && <div className="fixed bottom-4 end-4 sm:bottom-6 sm:end-6 z-50 pb-safe">
