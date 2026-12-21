@@ -174,7 +174,9 @@ export async function fetchChat(request: Request, env: ChatEnvironment = process
       console.warn("portfolio_chat_provider_unavailable", { provider: provider.name, reason: "empty_reply" });
       return json({ error: "The AI provider returned no usable answer." }, 502);
     }
-    const reason = await providerFailureReason(response);
+    // OpenRouter answers 404 when the configured model id has no endpoint any
+    // more (retired, renamed or blocked by the account's privacy settings).
+    const reason = await providerFailureReason(response) ?? (response.status === 404 ? "model_unavailable" : undefined);
     console.warn("portfolio_chat_provider_unavailable", {
       provider: provider.name, status: response.status, ...(reason ? { reason } : {}),
     });

@@ -147,6 +147,12 @@ test('provider diagnostics distinguish account failures without logging upstream
       await call({ message: 'private conversation' }, 'POST', DIAG_CONFIG);
       assert.deepEqual(warnings.at(-1), ['portfolio_chat_provider_unavailable', { provider: 'diagnostics.example', status: 401 }]);
     }
+    globalThis.fetch = async () => Response.json({ error: { code: 404, message: 'No endpoints found for test-secret.' } }, { status: 404 });
+    const missing = await call({ message: 'private conversation' }, 'POST', DIAG_CONFIG);
+    assert.equal(missing.status, 502);
+    assert.deepEqual(warnings.at(-1), ['portfolio_chat_provider_unavailable', {
+      provider: 'diagnostics.example', status: 404, reason: 'model_unavailable',
+    }]);
     assert.doesNotMatch(JSON.stringify(warnings), /test-secret|private conversation|message/);
   } finally { console.warn = originalWarn; }
 });
