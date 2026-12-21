@@ -85,8 +85,8 @@ const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
               </div>
 
               <p className="text-xs font-medium text-primary/80 mb-2">{categoryLabel(project.category, locale)}</p>
-              <p dir="ltr" className="font-mono text-[10px] text-muted-foreground break-all mb-3 text-start" title={project.repository}>
-                {project.repository}
+              <p className="font-mono text-[10px] text-muted-foreground break-all mb-3" title={project.repository}>
+                <bdi dir="ltr">{project.repository}</bdi>
               </p>
               <p className="text-muted-foreground text-sm mb-4 line-clamp-2 leading-relaxed">
                 {project.tagline}
@@ -97,7 +97,7 @@ const ProjectCard = ({ index, ...project }: ProjectCardProps) => {
                   <TechBadge key={tech} tech={tech} compact />
                 ))}
                 {overflow > 0 && (
-                  <span className="px-2 py-0.5 text-xs font-medium rounded-lg text-muted-foreground bg-muted/30">
+                  <span dir="ltr" className="px-2 py-0.5 text-xs font-medium rounded-lg text-muted-foreground bg-muted/30">
                     +{overflow}
                   </span>
                 )}

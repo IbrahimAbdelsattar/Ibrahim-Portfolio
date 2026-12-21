@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { LucideIcon } from "lucide-react";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { isolateLatin } from "@/i18n/bidi";
 
 interface SkillBadgeProps {
   name: string;
@@ -8,6 +10,7 @@ interface SkillBadgeProps {
 }
 
 const SkillBadge = ({ name, icon: Icon, index }: SkillBadgeProps) => {
+  const { locale } = useLocale();
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -18,7 +21,7 @@ const SkillBadge = ({ name, icon: Icon, index }: SkillBadgeProps) => {
       className="skill-badge flex items-center gap-2 cursor-default text-xs sm:text-sm break-words min-h-[36px]"
     >
       {Icon && <Icon className="w-4 h-4 text-primary" />}
-      <span>{name}</span>
+      <span>{locale === "ar" ? isolateLatin(name) : name}</span>
     </motion.div>
   );
 };

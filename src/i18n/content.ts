@@ -5,6 +5,7 @@ import { certifications } from "@/data/certifications";
 import type { Project, ProjectCategory, ProjectStatus } from "@/data/types";
 import type { Locale } from "./locale";
 import { useLocale } from "./LocaleProvider";
+import { isolateDeep, isolateLatin } from "./bidi";
 import { profileAr } from "./ar/profile";
 import { architectureLabelsAr, categoryLabelsAr, projectsAr, roleLabelsAr, statusLabelsAr } from "./ar/projects";
 import { certificationIssuersAr, certificationTitlesAr } from "./ar/certifications";
@@ -26,7 +27,10 @@ type Widen<T> = T extends string
 export type Profile = Widen<typeof ibrahimProfile>;
 export type Certification = (typeof certifications)[number];
 
-export const profileFor = (locale: Locale): Profile => (locale === "ar" ? profileAr : ibrahimProfile);
+// Links and addresses are used as hrefs, so they must stay free of bidi marks.
+const arabicProfile = isolateDeep(profileAr, ["email", "github", "linkedin", "kaggle", "portfolio"]);
+
+export const profileFor = (locale: Locale): Profile => (locale === "ar" ? arabicProfile : ibrahimProfile);
 
 /** Overlays the Arabic text of one project; missing translations fall back to English. */
 const localizeProject = (project: Project): Project => {
@@ -34,7 +38,7 @@ const localizeProject = (project: Project): Project => {
   if (!text) return project;
   const pick = <T,>(translated: T[] | undefined, original: T[] | undefined) =>
     translated && original && translated.length === original.length ? translated : original;
-  return {
+  return isolateDeep({
     ...project,
     tagline: text.tagline,
     description: text.description ?? (project.description === project.tagline ? text.tagline : project.description),
@@ -43,10 +47,15 @@ const localizeProject = (project: Project): Project => {
     notes: pick(text.notes, project.notes),
     relatedRepos: project.relatedRepos?.map((repo, index) => ({
       ...repo,
-      role: text.relatedRepos?.[index] ?? repo.role,
+      // "role" is skipped by isolateDeep below (it is the project's job title), so isolate here.
+      role: isolateLatin(text.relatedRepos?.[index] ?? repo.role),
     })),
-  };
+  }, URL_FIELDS);
 };
+
+/** Project fields that hold machine-readable values rather than display text. */
+const URL_FIELDS = ["id", "repository", "sourceKind", "upstreamUrl", "category", "status", "tier", "year",
+  "githubUrl", "liveUrl", "image", "images", "slug", "url", "technologies", "architecture", "role"];
 
 const arabicProjects = projects.map(localizeProject);
 
@@ -54,24 +63,24 @@ export const projectsFor = (locale: Locale): Project[] => (locale === "ar" ? ara
 
 const arabicCertifications: Certification[] = certifications.map((certification) => ({
   ...certification,
-  title: certificationTitlesAr[certification.title] ?? certification.title,
-  issuer: certificationIssuersAr[certification.issuer] ?? certification.issuer,
+  title: isolateLatin(certificationTitlesAr[certification.title] ?? certification.title),
+  issuer: isolateLatin(certificationIssuersAr[certification.issuer] ?? certification.issuer),
 }));
 
 export const certificationsFor = (locale: Locale): Certification[] =>
   locale === "ar" ? arabicCertifications : certifications;
 
 export const categoryLabel = (category: ProjectCategory, locale: Locale): string =>
-  locale === "ar" ? categoryLabelsAr[category] ?? category : category;
+  locale === "ar" ? isolateLatin(categoryLabelsAr[category] ?? category) : category;
 
 export const statusLabel = (status: ProjectStatus, locale: Locale): string =>
-  locale === "ar" ? statusLabelsAr[status] ?? status : status;
+  locale === "ar" ? isolateLatin(statusLabelsAr[status] ?? status) : status;
 
 export const projectRoleLabel = (role: string, locale: Locale): string =>
-  locale === "ar" ? roleLabelsAr[role] ?? role : role;
+  locale === "ar" ? isolateLatin(roleLabelsAr[role] ?? role) : role;
 
 export const architectureLabel = (item: string, locale: Locale): string =>
-  locale === "ar" ? architectureLabelsAr[item] ?? item : item;
+  locale === "ar" ? isolateLatin(architectureLabelsAr[item] ?? item) : item;
 
 export const useProfile = (): Profile => profileFor(useLocale().locale);
 

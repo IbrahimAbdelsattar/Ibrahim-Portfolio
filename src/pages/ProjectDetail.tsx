@@ -99,7 +99,7 @@ const ProjectDetail = () => {
             <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed">
               {project.tagline}
             </p>
-            <p dir="ltr" className="font-mono text-xs text-muted-foreground mt-4 break-all text-start">{project.repository}</p>
+            <p className="font-mono text-xs text-muted-foreground mt-4 break-all"><bdi dir="ltr">{project.repository}</bdi></p>
 
             <div className="flex flex-wrap gap-3 mt-6">
               {project.liveUrl && (
@@ -256,8 +256,8 @@ const ProjectDetail = () => {
                       className="glass-card rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <p dir="ltr" className="text-sm font-medium text-foreground break-words text-start">
-                          {repo.slug}
+                        <p className="text-sm font-medium text-foreground break-words">
+                          <bdi dir="ltr">{repo.slug}</bdi>
                         </p>
                         <p className="text-xs text-muted-foreground">{repo.role}</p>
                       </div>

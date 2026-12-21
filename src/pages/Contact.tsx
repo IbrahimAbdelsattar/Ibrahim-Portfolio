@@ -138,6 +138,7 @@ const Contact = () => {
                       <Input
                         id="email"
                         type="email"
+                        dir="ltr"
                         placeholder={t.emailPlaceholder}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -209,7 +210,7 @@ const Contact = () => {
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="text-sm text-muted-foreground">{item.label}</div>
-                          <div className="font-medium text-foreground text-sm sm:text-base truncate">{item.value}</div>
+                          <div className="font-medium text-foreground text-sm sm:text-base truncate"><bdi dir="ltr">{item.value}</bdi></div>
                         </div>
                       </motion.a>
                     ))}
