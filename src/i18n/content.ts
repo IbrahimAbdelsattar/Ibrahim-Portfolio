@@ -5,6 +5,9 @@ import { certifications } from "@/data/certifications";
 import type { Project, ProjectCategory, ProjectStatus } from "@/data/types";
 import type { Locale } from "./locale";
 import { useLocale } from "./LocaleProvider";
+import { profileAr } from "./ar/profile";
+import { architectureLabelsAr, categoryLabelsAr, projectsAr, roleLabelsAr, statusLabelsAr } from "./ar/projects";
+import { certificationIssuersAr, certificationTitlesAr } from "./ar/certifications";
 
 /**
  * Locale-aware access to the site's data files. English data stays the single
@@ -23,19 +26,52 @@ type Widen<T> = T extends string
 export type Profile = Widen<typeof ibrahimProfile>;
 export type Certification = (typeof certifications)[number];
 
-export const profileFor = (_locale: Locale): Profile => ibrahimProfile;
+export const profileFor = (locale: Locale): Profile => (locale === "ar" ? profileAr : ibrahimProfile);
 
-export const projectsFor = (_locale: Locale): Project[] => projects;
+/** Overlays the Arabic text of one project; missing translations fall back to English. */
+const localizeProject = (project: Project): Project => {
+  const text = projectsAr[project.id];
+  if (!text) return project;
+  const pick = <T,>(translated: T[] | undefined, original: T[] | undefined) =>
+    translated && original && translated.length === original.length ? translated : original;
+  return {
+    ...project,
+    tagline: text.tagline,
+    description: text.description ?? (project.description === project.tagline ? text.tagline : project.description),
+    problem: text.problem ?? project.problem,
+    highlights: pick(text.highlights, project.highlights) ?? [],
+    notes: pick(text.notes, project.notes),
+    relatedRepos: project.relatedRepos?.map((repo, index) => ({
+      ...repo,
+      role: text.relatedRepos?.[index] ?? repo.role,
+    })),
+  };
+};
 
-export const certificationsFor = (_locale: Locale): Certification[] => certifications;
+const arabicProjects = projects.map(localizeProject);
 
-export const categoryLabel = (category: ProjectCategory, _locale: Locale): string => category;
+export const projectsFor = (locale: Locale): Project[] => (locale === "ar" ? arabicProjects : projects);
 
-export const statusLabel = (status: ProjectStatus, _locale: Locale): string => status;
+const arabicCertifications: Certification[] = certifications.map((certification) => ({
+  ...certification,
+  title: certificationTitlesAr[certification.title] ?? certification.title,
+  issuer: certificationIssuersAr[certification.issuer] ?? certification.issuer,
+}));
 
-export const projectRoleLabel = (role: string, _locale: Locale): string => role;
+export const certificationsFor = (locale: Locale): Certification[] =>
+  locale === "ar" ? arabicCertifications : certifications;
 
-export const architectureLabel = (item: string, _locale: Locale): string => item;
+export const categoryLabel = (category: ProjectCategory, locale: Locale): string =>
+  locale === "ar" ? categoryLabelsAr[category] ?? category : category;
+
+export const statusLabel = (status: ProjectStatus, locale: Locale): string =>
+  locale === "ar" ? statusLabelsAr[status] ?? status : status;
+
+export const projectRoleLabel = (role: string, locale: Locale): string =>
+  locale === "ar" ? roleLabelsAr[role] ?? role : role;
+
+export const architectureLabel = (item: string, locale: Locale): string =>
+  locale === "ar" ? architectureLabelsAr[item] ?? item : item;
 
 export const useProfile = (): Profile => profileFor(useLocale().locale);
 
