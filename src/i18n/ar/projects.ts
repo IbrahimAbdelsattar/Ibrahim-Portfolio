@@ -1,7 +1,8 @@
 import type { ProjectCategory, ProjectStatus } from "@/data/types";
 
 /**
- * Arabic overlay for src/data/projects.ts, keyed by project id.
+ * Arabic overlay for src/data/projects.ts, keyed by project id, in Egyptian
+ * colloquial Arabic with technical terms in English.
  *
  * Only human-readable text is translated. Arrays follow the English order
  * (highlights, notes, related repositories) and must keep the same length.
@@ -20,789 +21,779 @@ export interface ProjectTextAr {
 
 export const projectsAr: Record<string, ProjectTextAr> = {
   "dawrly": {
-    "tagline": "منصة AI لمطابقة الوظائف وذكاء المسار المهني لسوق مصر ومنطقة الشرق الأوسط وشمال أفريقيا.",
-    "description": "Dawrly منصة مؤسسية لمطابقة الوظائف، تستقبل إعلانات الوظائف وتنظّمها في فهرس قابل للبحث، ثم تقيّمها مقارنةً بالملف المهني للمستخدم لتعرض توصيات مرتّبة. الـ Backend خدمة FastAPI متعددة الطبقات تعمل مع PostgreSQL و pgvector، بينما تتولى Celery workers المدعومة بـ Redis عمليات الـ Scraping والإثراء بعيدًا عن مسار الطلب. أما الـ Frontend فهو SPA مبني بـ React 19 و TypeScript. ويضم المستودع توثيقًا كاملًا للـ Architecture بنموذج C4، ونموذج ER لقاعدة البيانات، ومخططات Sequence للمصادقة وتوصيات الوظائف، و Pipeline لـ CI/CD ينشر عبر Dokploy و Traefik.",
-    "problem": "البحث عن الوظائف في مصر ومنطقة الشرق الأوسط وشمال أفريقيا مشتّت بين إعلانات غير موحّدة الصياغة، ولا يستطيع المرشحون الحكم بثقة على الوظائف التي تناسب ملفهم فعلًا.",
+    "tagline": "منصة AI لمطابقة الوظايف وفهم سوق الشغل في مصر والشرق الأوسط وشمال أفريقيا.",
+    "description": "Dawrly منصة Enterprise لمطابقة الوظايف: بتسحب إعلانات الشغل، وبتنظمها في Index تقدر تدوّر فيه، وبتقيّمها على البروفايل بتاع المستخدم عشان تطلعله ترشيحات مترتبة. الـ Backend عبارة عن Service بـ FastAPI متقسمة Layers وشغالة على PostgreSQL مع pgvector، و Celery workers على Redis بتعمل الـ Scraping والـ Enrichment بعيد عن مسار الـ Request. الـ Frontend عبارة عن SPA بـ React 19 و TypeScript. والـ Repository فيه Documentation كاملة للـ Architecture بـ C4، و ER model للـ Database، و Sequence diagrams للـ Auth وترشيح الوظايف، و CI/CD pipeline بيعمل Deploy عن طريق Dokploy و Traefik.",
+    "problem": "التدوير على شغل في مصر والمنطقة مشتت بين إعلانات مش متوحدة، والناس مش بتعرف تحكم بثقة إيه الوظايف اللي فعلًا مناسبة لبروفايلها.",
     "highlights": [
-      "Backend مبني بـ FastAPI متعدد الطبقات مع تخزين يعتمد على PostgreSQL و pgvector",
-      "Async workers بـ Redis و Celery للـ Scraping والإثراء بعيدًا عن مسار الطلب",
-      "Frontend بـ React 19 و TypeScript مع إدارة الحالة عبر Zustand",
-      "طبقة AI gateway لتوجيه استدعاءات النماذج (OmniRoute mesh)",
-      "مجموعة شاملة من مخططات C4 و ER و Sequence و Activity داخل المستودع",
-      "CI/CD عبر GitHub Actions ينشر إلى Dokploy خلف Traefik",
-      "مصادقة مبنية على Clerk مع Auth-bridge sequence إلى Wajehni"
+      "Backend بـ FastAPI متقسم Layers مع Storage على PostgreSQL و pgvector",
+      "Async workers بـ Redis و Celery للـ Scraping والـ Enrichment بعيد عن مسار الـ Request",
+      "Frontend بـ React 19 و TypeScript مع State management بـ Zustand",
+      "AI gateway routing layer لـ Calls الموديلات (OmniRoute mesh)",
+      "مجموعة كاملة من Diagrams الـ C4 والـ ER والـ Sequence والـ Activity جوه الـ Repository",
+      "CI/CD بـ GitHub Actions بيعمل Deploy على Dokploy ورا Traefik",
+      "Authentication بـ Clerk مع Auth-bridge sequence لـ Wajehni"
     ],
     "notes": [
-      "غير متاح حاليًا؛ لا يوجد Deployment عام."
+      "مش Live دلوقتي؛ مفيش Deployment عام."
     ],
     "relatedRepos": [
-      "منظومة حسابات ومصادقة مشتركة"
+      "Account/auth ecosystem مشترك"
     ]
   },
   "wajehni": {
-    "tagline": "تعلّم تكيّفي يبدأ من تقييم استكشافي وينتهي بخارطة طريق شخصية ومتابعة للتقدّم.",
-    "description": "Wajehni منصة تعلّم تكيّفية تعمل بالـ AI، تضم تقييمًا استكشافيًا، وخرائط طريق شخصية، ومصادر تعليمية، واختبارات، ومتابعة للتقدّم، ومساحة عمل للمسؤولين. يتصل الـ Frontend المبني بـ React و Vite بـ Backend مبني بـ FastAPI يحتوي على مسارات للـ Agents والمناهج والتقييمات والإتقان (Mastery).",
-    "problem": "كتالوجات الدورات الثابتة لا تتكيّف مع نقاط القوة الفعلية لدى المتعلّم، فيُنهي الطلاب برامجهم دون مسار واضح من التقييم إلى سوق العمل.",
+    "tagline": "تعلّم بيتكيّف معاك، من Discovery assessment لحد Roadmap شخصية ومتابعة لتقدّمك.",
+    "description": "Wajehni منصة تعلّم Adaptive بالـ AI، فيها Discovery assessment، و Roadmaps شخصية، ومصادر تعليمية، وامتحانات، ومتابعة للتقدّم، و Workspace للـ Admins. الـ Frontend بـ React و Vite متوصل بـ Backend بـ FastAPI فيه Routes للـ Agents والمنهج والتقييم والـ Mastery.",
+    "problem": "كتالوجات الكورسات الثابتة مش بتتكيّف مع نقط قوة المتعلّم الحقيقية، فالطلبة بيخلّصوا البرامج من غير طريق واضح من التقييم لحد الشغل.",
     "highlights": [
-      "تقييم استكشافي وخرائط طريق شخصية",
-      "لوحة تعلّم، ومصادر، واختبارات، وتقارير",
-      "مسارات للإتقان (Mastery) والتحفيز باللعب (Gamification)",
-      "تسجيل دخول عبر Clerk وغرفة تحكّم للمسؤولين"
+      "Discovery assessment و Roadmaps شخصية",
+      "Learning dashboard ومصادر وامتحانات وتقارير",
+      "Routes للـ Mastery والـ Gamification",
+      "Sign-in بـ Clerk و Control room للـ Admin"
     ]
   },
   "supplymind-ai": {
-    "tagline": "التنبؤ بالطلب وذكاء المخزون لعمليات سلاسل الإمداد.",
-    "description": "SupplyMind AI منصة مؤسسية لسلاسل الإمداد تغطي التنبؤ، وتحسين المخزون، وقابلية التفسير (Explainability)، و MLOps مع تنبيهات فورية. تجمع بين التنبؤ بالطلب عبر نماذج Gradient-boosted وبين Retrieval-augmented generation وتنسيق Multi-agent، وتُخرج إجراءات مخزون محددة، مثل كمية الطلب الاقتصادية (EOQ) ومخزون الأمان ونقطة إعادة الطلب، بدلًا من تنبؤات خام. وتشمل التقنيات FastAPI و React و PostgreSQL و LangGraph و ChromaDB ونماذج LLM مستضافة عبر OpenRouter.",
-    "problem": "تُتخذ قرارات المخزون بالحدس وجداول البيانات، فإما أن تطلب الفرق أكثر من اللازم فتُجمّد رأس المال، أو أقل من اللازم فتنخفض مستويات الخدمة.",
+    "tagline": "Demand forecasting وذكاء المخزون لعمليات الـ Supply chain.",
+    "description": "SupplyMind AI منصة Enterprise للـ Supply chain بتغطي الـ Forecasting، و Inventory optimization، والـ Explainability، و MLOps مع Real-time alerting. بتجمع بين Demand forecasting بموديلات Gradient-boosted و Retrieval-augmented generation و Multi-agent orchestration، وبتطلّع قرارات مخزون واضحة، زي الـ EOQ والـ Safety stock والـ Reorder point، بدل Forecasts خام. والـ Stack فيه FastAPI و React و PostgreSQL و LangGraph و ChromaDB و LLMs على OpenRouter.",
+    "problem": "قرارات المخزون بتتاخد بالإحساس والـ Spreadsheets، فالتيمز يا إما بتطلب زيادة وتحبس فلوس، يا إما بتطلب ناقص ومستوى الخدمة يقع.",
     "highlights": [
-      "نماذج XGBoost للتنبؤ بالطلب تغذّي مخرجات سياسة المخزون",
-      "توصيات آلية لـ EOQ ومخزون الأمان ونقطة إعادة الطلب",
-      "طبقة RAG فوق ChromaDB مع مخرجات Explainable AI لكل توصية",
-      "تنسيق Multi-agent عبر LangGraph مع ملخّصات رؤى للإدارة العليا",
-      "دعم قرار حواري فوق البيانات التشغيلية",
-      "خدمة FastAPI و Frontend بـ React وتخزين في PostgreSQL"
+      "موديلات XGBoost للـ Demand forecasting بتغذّي الـ Inventory policy",
+      "ترشيحات أوتوماتيك للـ EOQ والـ Safety stock والـ Reorder point",
+      "RAG layer على ChromaDB مع Explainable AI لكل ترشيح",
+      "Multi-agent orchestration بـ LangGraph مع ملخصات Insights للإدارة",
+      "Decision support بالشات على الداتا التشغيلية",
+      "Service بـ FastAPI و Frontend بـ React و Persistence على PostgreSQL"
     ]
   },
   "mesdaq-ai": {
-    "tagline": "كشف المعلومات المضلِّلة باللغة العربية مع تقييم للمصداقية وتفسيرات مولَّدة.",
-    "description": "نموذج أولي لتحليل مصداقية الأخبار العربية، يجمع بين نموذج محلي من عائلة BERT، وإشارات لغوية، وتوليد للتفسيرات، وواجهة مبنية بـ React.",
+    "tagline": "كشف الأخبار المضللة بالعربي مع Credibility score وتفسيرات متولّدة.",
+    "description": "Prototype لتحليل مصداقية الأخبار العربي، بيجمع بين موديل Local من عيلة BERT، وإشارات لغوية، وتوليد تفسيرات، وواجهة بـ React.",
     "highlights": [
-      "يستقبل نص الخبر العربي ويُعيد التصنيف ونسبة الثقة ودرجة المصداقية",
-      "يستخرج المشاعر (Sentiment)، ومؤشرات Clickbait المعتمدة على الكلمات المفتاحية، وعدد الكلمات، وعدد الكيانات المسمّاة اختياريًا",
-      "يولّد التفسيرات عبر OpenRouter، مع مسار تفسير محلي احتياطي",
-      "يحفظ سجل التحليلات وبيانات التنبؤ الوصفية والإحصاءات اليومية"
+      "بياخد نص الخبر بالعربي ويرجّع التصنيف والـ Confidence والـ Credibility score",
+      "بيطلّع الـ Sentiment، ومؤشرات Clickbait من الكلمات المفتاحية، وعدد الكلمات، وعدد الـ Named entities لو حبيت",
+      "بيولّد التفسيرات عن طريق OpenRouter، ومعاه مسار تفسير Local احتياطي",
+      "بيحفظ تاريخ التحليلات والـ Metadata بتاعة التنبؤ وإحصائيات يومية"
     ],
     "notes": [
-      "أوزان المصنِّف غير موجودة في المستودع. يتطلب التحليل النموذج المحلي المطابق، ولا يحلّ توليد التفسيرات محلّه.",
-      "درجات التصنيف والتفسيرات المولَّدة مخرجات نماذج، وليست تحققًا مستقلًا من صحة الخبر."
+      "الـ Weights بتاعة الـ Classifier مش موجودة في الـ Repository. التحليل محتاج الموديل الـ Local المطابق، وتوليد التفسيرات مش بديل عنه.",
+      "درجات التصنيف والتفسيرات المتولّدة مخرجات موديل، مش تحقق مستقل من صحة الخبر."
     ]
   },
   "eva-ai": {
-    "tagline": "دعم قرار سريري معزَّز بالاسترجاع (RAG) لحالات قصور الغدة الكظرية.",
-    "description": "Eva AI نظام لدعم القرار السريري في حالات قصور الغدة الكظرية. يسترجع السياق السريري ذي الصلة ويقدّم دعمًا للقرار للأطباء بدلًا من الإجابة من أوزان النموذج وحدها، مما يُبقي المخرجات مستندة إلى مصادر يمكن الرجوع إليها. ويتضمن المستودع Pipeline لـ CI/CD عبر GitHub Actions، فتُختبر التغييرات تلقائيًا.",
-    "problem": "التعامل مع قصور الغدة الكظرية يعتمد بشدة على السياق، ويحتاج الأطباء إلى دعم قرار يستشهد بأدلة يمكن استرجاعها بدلًا من توليد حر.",
+    "tagline": "Clinical decision support بالـ Retrieval-augmented generation لحالات قصور الغدة الكظرية.",
+    "description": "Eva AI سيستم Clinical decision support لحالات قصور الغدة الكظرية. بيسترجع السياق الطبي المناسب وبيقدّم دعم للقرار للدكاترة بدل ما يجاوب من الـ Weights بتاعة الموديل لوحدها، فالمخرجات بتفضل مربوطة بمصادر تقدر ترجعلها. والـ Repository فيه CI/CD pipeline بـ GitHub Actions، فالتغييرات بتتعمل لها Validation أوتوماتيك.",
+    "problem": "التعامل مع قصور الغدة الكظرية معتمد جدًا على السياق، والدكاترة محتاجين Decision support بيستشهد بأدلة تقدر ترجعلها مش كلام متولّد وخلاص.",
     "highlights": [
-      "Retrieval-augmented generation يربط المخرجات بالسياق السريري",
-      "مصمَّم خصيصًا لدعم القرار في حالات قصور الغدة الكظرية",
-      "Pipeline لـ CI/CD عبر GitHub Actions داخل المستودع"
+      "Retrieval-augmented generation بيربط المخرجات بالسياق الطبي",
+      "معمول مخصوص لدعم القرار في حالات قصور الغدة الكظرية",
+      "CI/CD pipeline بـ GitHub Actions في الـ Repository"
     ],
     "notes": [
-      "بحث في دعم القرار السريري لحالات قصور الغدة الكظرية؛ ولا يُغني عن الحكم السريري المتخصص."
+      "بحث في الـ Clinical decision support لقصور الغدة الكظرية؛ ومش بديل عن رأي الدكتور المتخصص."
     ]
   },
   "vox-mind": {
-    "tagline": "منصة بحثية ثنائية اللغة لتحليل الكلام بهدف الفحص المبدئي للصحة الإدراكية.",
-    "description": "يحوّل VoxMind الكلام المسجّل بموافقة صاحبه، بالإنجليزية والعربية المصرية، إلى أدلة منظّمة صوتية ولغوية وأخرى على هيئة Embeddings، مع استدلال بحثي منفصل وتقارير مرتبطة بالأدلة عبر مساحات عمل للمريض والطبيب والمستشفى والمطوّر. يتولى تطبيق Next.js الهوية والموافقة والتنسيق، بينما يجري استخراج الخصائص في محرّك Python خاص (Uvicorn محلي أثناء التطوير، وخدمة Modal مصادَق عليها بـ Token في Production). ويستخدم مسار V2 محرّك قرار بحثي ثلاثي الفئات (سليم، وضعف إدراكي بسيط MCI، وخَرَف) ومولّد تقارير منفصل ثنائي اللغة. وهو أداة بحثية، وليس تشخيصًا سريريًا.",
-    "problem": "قد يظهر التراجع الإدراكي المبكر في الكلام، لكن الأطباء يفتقرون إلى أدوات تحوّل التسجيلات إلى أدلة قابلة للتتبّع في ظل موافقة وحوكمة سليمتين.",
+    "tagline": "منصة Research بلغتين لتحليل الكلام عشان الـ Screening المبدئي للصحة الإدراكية.",
+    "description": "VoxMind بياخد كلام متسجّل بموافقة صاحبه، بالإنجليزي والعامية المصرية، ويحوّله لأدلة منظمة: Acoustic و Linguistic و Embeddings، ومعاها Research inference منفصل وتقارير مربوطة بالأدلة في Workspaces للمريض والدكتور والمستشفى والـ Developer. تطبيق Next.js ماسك الـ Identity والـ Consent والـ Orchestration، والـ Feature extraction بيتعمل في Python engine خاص (Uvicorn Local في الـ Development، و Service على Modal محمية بـ Token في Production). ومسار V2 بيستخدم Research decision engine بتلات فئات (سليم، و MCI، و Dementia) و Report writer منفصل بلغتين. وهو أداة Research، مش تشخيص طبي.",
+    "problem": "التدهور الإدراكي المبكر ممكن يبان في الكلام، بس الدكاترة معندهمش أدوات بتحوّل التسجيلات لأدلة تقدر تتتبعها مع Consent و Governance مظبوطين.",
     "highlights": [
-      "حزمة أدلة من 799 موضعًا: 16 قيمة صوتية وزمنية، و15 قيمة لغوية، و768 إحداثيًا من HuBERT المجمَّد",
-      "استدلال بحثي ثلاثي الفئات مع مقارنات Extra Trees و Linear SVM و MLP، مشروط بجودة الصوت واكتمال المهمة",
-      "تقارير ثنائية اللغة للأطباء مرتبطة بالأدلة، وملخّصات للمرضى مع تصدير إلى PDF و Word",
-      "بوابات موافقة منفصلة للتسجيل، ولنقل القياسات خارجيًا، ولتوليد التقارير",
-      "أربع مساحات عمل حسب الدور، مع هوية ونطاق سريري يديرهما الخادم",
-      "فحص مبدئي مرحلي لكلام المريض عبر GPT-Live فوق WebRTC",
+      "Evidence bundle من 799 خانة: 16 قيمة Acoustic/Timing، و15 قيمة Linguistic، و768 إحداثي من HuBERT متجمّد",
+      "Research inference بتلات فئات مع مقارنات Extra Trees و Linear SVM و MLP، ومشروط بجودة الصوت واكتمال المهمة",
+      "تقارير بلغتين للدكاترة مربوطة بالأدلة، وملخصات للمرضى مع Export لـ PDF و Word",
+      "Consent gates منفصلة للتسجيل، ولنقل القياسات برّه، ولتوليد التقارير",
+      "أربع Workspaces حسب الدور، والـ Identity والـ Clinical scope على السيرفر",
+      "Screening مرحلي لكلام المريض بـ GPT-Live على WebRTC",
       "تطبيقات مصاحبة: Android Native (Kotlin و Jetpack Compose) و Flutter"
     ],
     "notes": [
-      "النطاق بحثي فقط: المكالمات العربية تجمع القياسات وتمتنع عن التصنيف، والتحقق السريري خارج نطاق الأدلة الحالية."
+      "الـ Scope بحثي بس: المكالمات العربي بتجمع القياسات ومش بتعمل تصنيف، والـ Clinical validation برّه الأدلة الحالية."
     ]
   },
   "trio-lms": {
-    "tagline": "نظام مؤسسي لإدارة التعلّم (LMS) مبني لمؤسسة تعمل في الإعاشة.",
-    "description": "منصة مؤسسية لإدارة التعلّم لصالح Trio Catering، تجمع بين تعلّم الموظفين والإدارة والتقييمات والشهادات والتقارير، مع مساعدة اختيارية بالـ AI.",
+    "tagline": "LMS للشركات معمول لمؤسسة شغالة في الإعاشة.",
+    "description": "منصة Learning management للشركات معمولة لـ Trio Catering، بتجمع تعلّم الموظفين والإدارة والتقييمات والشهادات والتقارير، ومعاها مساعدة بالـ AI لو حبيت.",
     "highlights": [
-      "إدارة الموظفين والأقسام والمسميات الوظيفية والتصنيفات والدورات والوحدات والمواد التعليمية",
-      "متابعة التسجيلات وتقدّم مشاهدة الفيديو والاختبارات القصيرة والامتحانات المجدولة وتقييمات المهارات العملية",
-      "إصدار الشهادات والتحقق منها، وإتاحة مسارات التقارير والتصدير",
-      "واجهات بالعربية والإنجليزية وصلاحيات وصول حسب دور الموظف أو المسؤول",
-      "دعم اختياري لمسارات التوجيه المهني والـ Copilot والرؤى والمراقبة (Proctoring) عبر خدمة AI منفصلة"
+      "إدارة الموظفين والأقسام والمسميات الوظيفية والـ Categories والكورسات والـ Modules والمواد التعليمية",
+      "متابعة التسجيلات وتقدّم الفيديوهات والـ Quizzes والامتحانات المتجدولة وتقييم المهارات العملية",
+      "إصدار الشهادات والتحقق منها، و Reporting و Export",
+      "واجهات عربي وإنجليزي وصلاحيات حسب دور الموظف أو الـ Admin",
+      "Routes اختيارية للـ Career والـ Copilot والـ Insights والـ Proctoring عن طريق AI service منفصلة"
     ],
     "relatedRepos": [
-      "نموذج أولي سابق للواجهة ببيانات تجريبية"
+      "Prototype قديم للـ UI بداتا تجريبية"
     ]
   },
   "tea-tec": {
-    "tagline": "منصة SaaS للتعلّم الإلكتروني ثنائية اللغة تبدأ بالعربية، قائمة على جلسات مكثّفة وعملية.",
-    "description": "TeaTec منصة SaaS للتعلّم الإلكتروني ثنائية اللغة تضع العربية أولًا، وتقوم على فلسفة التعلّم المكثّف: يُختصر كل مجال في جلسات مركّزة مدتها ساعتان، مصحوبة بتقييمات تفاعلية وشهادات تُصدر تلقائيًا. ويجمع المنتج بين واجهة ويب وتطبيق Android Native، ليتنقّل المتعلّم بين الدراسة على الكمبيوتر والموبايل دون أن يفقد تقدّمه.",
-    "problem": "يترك المتعلّمون الدورات الطويلة قبل إكمالها، والمحتوى التقني باللغة العربية لا تخدمه جيدًا منصات مصمَّمة لجمهور يتحدث الإنجليزية أولًا.",
+    "tagline": "منصة E-learning SaaS بلغتين والعربي الأول، مبنية على جلسات مركّزة وعملية.",
+    "description": "TeaTec منصة E-learning SaaS بلغتين وحاطة العربي الأول، ومبنية على فكرة التعلّم المركّز: كل مجال بيتلخّص في جلسات مركّزة مدتها ساعتين، معاها Assessments تفاعلية وشهادات بتطلع أوتوماتيك. والمنتج فيه Web client وتطبيق Android Native، عشان المتعلّم يتنقل بين الكمبيوتر والموبايل من غير ما يضيّع تقدّمه.",
+    "problem": "الناس بتسيب الكورسات الطويلة قبل ما تخلّصها، والمحتوى التقني بالعربي مش واخد حقه على منصات معمولة للإنجليزي الأول.",
     "highlights": [
-      "جلسات مكثّفة مدتها ساعتان لكل موضوع بدلًا من مسارات دورات طويلة",
-      "تقييمات تفاعلية مصاحبة لكل جلسة",
-      "إصدار تلقائي للشهادة عند الإتمام",
-      "واجهة ثنائية اللغة تبدأ بالعربية",
-      "تطبيق Android Native مطابق للدراسة على الموبايل"
+      "جلسات مركّزة ساعتين لكل موضوع بدل Tracks طويلة",
+      "Assessments تفاعلية مع كل جلسة",
+      "شهادة بتطلع أوتوماتيك لما تخلّص",
+      "واجهة بلغتين والعربي الأول",
+      "تطبيق Android Native مطابق للمذاكرة على الموبايل"
     ],
     "relatedRepos": [
       "تطبيق Android Native"
     ]
   },
   "c-sat": {
-    "tagline": "منصة لقياس رضا العملاء في عمليات الإعاشة للشركات والمصانع.",
-    "description": "C-SaT منصة مؤسسية لقياس رضا العملاء، مبنية لعمليات الإعاشة في الشركات والمصانع. تجمع بين Frontend بـ React 19 و TypeScript منسَّق بـ Tailwind CSS 4 على Vite 6، و API بـ Express 4، و PostgreSQL 16 للتخزين، بينما يوفّر OmniRoute طبقة الـ AI. ويعمل الـ CI/CD عبر GitHub Actions.",
-    "problem": "تجمع عمليات الإعاشة التي تخدم المصانع ومواقع الشركات آراء العملاء عبر قنوات منفصلة، دون رؤية موحّدة يمكن التصرف بناءً عليها.",
+    "tagline": "منصة Customer satisfaction لعمليات الإعاشة في الشركات والمصانع.",
+    "description": "C-SaT منصة Enterprise لقياس رضا العملاء، معمولة لعمليات الإعاشة في الشركات والمصانع. فيها Frontend بـ React 19 و TypeScript ومتظبط بـ Tailwind CSS 4 على Vite 6، و API بـ Express 4، و PostgreSQL 16 للـ Persistence، و OmniRoute بيوفّر طبقة الـ AI. والـ CI/CD شغال على GitHub Actions.",
+    "problem": "عمليات الإعاشة اللي بتخدم مصانع وشركات بتجمع آراء العملاء من قنوات منفصلة، ومفيش صورة واحدة تقدر تتصرف على أساسها.",
     "highlights": [
       "React 19 و TypeScript و Tailwind CSS 4 على Vite 6",
-      "API بـ Express 4 مع تخزين في PostgreSQL 16",
-      "طبقة AI عبر OmniRoute لتحليل الآراء",
-      "CI/CD عبر GitHub Actions"
+      "API بـ Express 4 مع Persistence على PostgreSQL 16",
+      "AI layer بـ OmniRoute لتحليل الآراء",
+      "CI/CD بـ GitHub Actions"
     ]
   },
   "jarvis": {
-    "tagline": "مدير مكتب افتراضي بالـ AI، هولوغرافي ويعمل دون استخدام اليدين، لعمليات الإدارة التنفيذية.",
-    "description": "مساحة عمل شخصية بالـ AI تجمع بين Dashboard مبنية بـ React و Backend بـ FastAPI، للمحادثة مع الـ Agents والتقارير والتفاعل الصوتي والبيانات الحية والموسيقى واستكشاف Code graph.",
+    "tagline": "Chief of staff بالـ AI، هولوجرامي وشغال من غير إيدين، للإدارة التنفيذية.",
+    "description": "Workspace شخصي بالـ AI بيجمع Dashboard بـ React و Backend بـ FastAPI للشات مع الـ Agents، والتقارير، والتعامل بالصوت، والداتا الـ Live، والمزيكا، واستكشاف الـ Code graph.",
     "highlights": [
-      "تنظيم Widgets لـ AI Agent والصوت والمشاريع والتقويم والتركيز والمدرّب",
-      "توجيه طلبات AI في الـ Backend عبر OmniRoute gateway المهيّأ",
-      "مسارات للأوامر الصوتية و TTS، و Endpoints للمعلومات الحية، ومسارات لقياس أداء النماذج (Benchmark) والتقارير",
-      "واجهات تفاعلية ثلاثية الأبعاد وتتبّع لحركة اليد باستخدام Three.js و MediaPipe",
-      "تقديم الـ Frontend المبني والموسيقى المحلية ومخرجات Graphify الاختيارية من FastAPI"
+      "تنظيم Widgets للـ AI agent والصوت والمشاريع والكاليندر والتركيز والـ Instructor",
+      "توجيه AI requests في الـ Backend عن طريق OmniRoute gateway",
+      "Routes للأوامر الصوتية والـ TTS، و Endpoints للمعلومات الـ Live، و Workflows للـ Benchmark والتقارير",
+      "واجهات 3D تفاعلية و Hand-tracking بـ Three.js و MediaPipe",
+      "تقديم الـ Frontend المتبني والمزيكا المحلية ومخرجات Graphify الاختيارية من FastAPI"
     ]
   },
   "neuronix": {
-    "tagline": "المظلة التي تجمع منتجات Dawrly و Wajehni و Eva AI و VoxMind و Mesdaq AI.",
-    "description": "الموقع الرسمي لمنظومة منتجات Neuronix AI، يعرض منتجات متخصصة تحت علامة أم واحدة مع الحفاظ على هوية كل منتج.",
+    "tagline": "المظلة اللي تحتها Dawrly و Wajehni و Eva AI و VoxMind و Mesdaq AI.",
+    "description": "الموقع الرسمي لمنظومة منتجات Neuronix AI، بيعرض منتجات متخصصة تحت براند واحد وفي نفس الوقت محافظ على هوية كل منتج.",
     "highlights": [
-      "عرض Dawrly و Wajehni و EVA AI و Mesdaq AI و VoxMind عبر سجلّ منتجات مشترك",
-      "عرض قوائم المنتجات وصفحة لكل منتج من محتوى منظَّم",
-      "صفحات من نحن والحلول والأبحاث والتواصل",
-      "توليد بيانات الموقع الوصفية (Metadata) و Sitemap و Robots",
-      "توحيد ألوان العلامة وخطوطها في Stylesheet خاص بنظام التصميم"
+      "عرض Dawrly و Wajehni و EVA AI و Mesdaq AI و VoxMind من Product registry مشترك",
+      "قوايم المنتجات وصفحة لكل منتج من Content منظم",
+      "صفحات About و Solutions و Research و Contact",
+      "توليد الـ Metadata والـ Sitemap والـ Robots للموقع",
+      "ألوان وخطوط البراند في Design system stylesheet واحد"
     ]
   },
   "numerix": {
-    "tagline": "منصة تفاعلية للتحليل العددي مع حلول خوارزمية خطوة بخطوة.",
-    "description": "تطبيق تفاعلي لتعلّم التحليل العددي، يضم أدوات حل (Solvers) ومقارنة بين الطرق ورسومًا توضيحية للأخطاء ومعامل رياضية إضافية.",
+    "tagline": "منصة تفاعلية للـ Numerical analysis مع Solvers بتشرح خطوة بخطوة.",
+    "description": "تطبيق تفاعلي لتعلّم الـ Numerical analysis، فيه Solvers، ومقارنة بين الطرق، و Visualizations للـ Errors، ومعامل رياضة إضافية.",
     "highlights": [
-      "استكشاف خمس طرق لإيجاد الجذور وأربع طرق لحل الأنظمة الخطية",
-      "فحص جداول التكرار، وإعادة تشغيل الخطوات، وعرض التقارب، والتصدير إلى PDF",
-      "مقارنة طرق إيجاد الجذور في معمل المقارنة",
-      "دراسة صفحات الطرق، وهندسة الخطأ، وساحة لتجربة المعادلات",
-      "صفحات للاختبارات القصيرة والسبورة و Newton fractal"
+      "استكشف خمس طرق Root-finding وأربع طرق للـ Linear systems",
+      "شوف جداول الـ Iterations، و Step playback، وعرض الـ Convergence، و Export لـ PDF",
+      "قارن طرق الـ Root-finding في معمل المقارنة",
+      "ذاكر صفحات الطرق، و Error geometry، و Equation playground",
+      "صفحات Quiz و Whiteboard و Newton fractal"
     ],
     "relatedRepos": [
-      "معمل عددي لسطح المكتب",
-      "معمل عددي على المتصفح",
-      "نموذج أولي لمعلّم بالـ AI"
+      "Numerical lab للديسكتوب",
+      "Numerical lab على البراوزر",
+      "Prototype لـ AI tutor"
     ]
   },
   "mr-nlp-rag": {
-    "tagline": "RAG متعدد الوسائط للصوت والمستندات مع تبديل تكيّفي لنماذج الـ Embedding عند الفشل.",
-    "description": "مساعد مستندات مبني بـ Streamlit بشكل معياري، يجمع بين توليد لغوي محلي، و Embeddings قابلة للتهيئة للاسترجاع، وإدخال وإخراج صوتي.",
+    "tagline": "RAG بالصوت والمستندات مع Embedding failover بيتكيّف.",
+    "description": "Document assistant معمول بـ Streamlit بشكل Modular، بيجمع بين Local language generation، و Retrieval embeddings تقدر تظبطها، و Speech input/output.",
     "highlights": [
-      "الإجابة عن أسئلة المستندات بالاعتماد على السياق المسترجَع",
-      "تجربة Sentence Transformers، أو بديل احتياطي مبني على Transformers، أو TF-IDF embeddings",
-      "استخدام Whisper لتفريغ الصوت و gTTS للردود المنطوقة",
-      "ضبط معاملات الاسترجاع والتوليد من الواجهة",
-      "فصل تحميل النماذج وفهرسة المستندات والاسترجاع والواجهة في وحدات مستقلة"
+      "بيجاوب على أسئلة المستندات من الـ Context اللي اتسحب",
+      "جرّب Sentence Transformers، أو Fallback مبني على Transformers، أو TF-IDF embeddings",
+      "Whisper لتفريغ الصوت و gTTS للردود المنطوقة",
+      "ظبّط بارامترات الـ Retrieval والـ Generation من الواجهة",
+      "تحميل الموديل، و Indexing المستندات، والـ Retrieval، والـ UI كل واحد في Module لوحده"
     ]
   },
   "moderation-system": {
-    "tagline": "تصنيف متعدد التسميات (Multi-label) للتعليقات المسيئة مع تقييم دفعي وفوري.",
-    "description": "مشروع تصنيف نصوص متعدد التسميات لرصد ست فئات من التعليقات التي قد تكون مؤذية، مع استدلال لتعليق واحد أو لملف CSV دفعةً واحدة.",
+    "tagline": "Multi-label classification للكومنتات المسيئة مع Scoring بالـ Batch و Real-time.",
+    "description": "مشروع Multi-label text classification بيعلّم على ست فئات من الكومنتات اللي ممكن تكون مؤذية، مع Inference لكومنت واحد أو لملف CSV كامل.",
     "highlights": [
-      "التنبؤ بتسميات toxic و severe_toxic و obscene و threat و insult و identity_hate",
-      "تنظيف النص بالمعالجة المسبقة المبنية على NLTK والمنفَّذة في app.py",
-      "تحميل TF-IDF vectorizer ونموذج Naive Bayes مدرّبين من ملفات محلية أو روابط مهيّأة",
-      "رفع ملف CSV يحتوي على id و comment_text، وفحص التنبؤات، وتصدير النتائج"
+      "بيتنبأ بـ Labels: toxic و severe_toxic و obscene و threat و insult و identity_hate",
+      "تنضيف النص بالـ Preprocessing المبني على NLTK في app.py",
+      "تحميل TF-IDF vectorizer وموديل Naive Bayes متدربين من ملفات Local أو URLs",
+      "ارفع CSV فيه id و comment_text، وشوف الـ Predictions، واعمل Export للنتايج"
     ]
   },
   "arabic-sentiment": {
-    "tagline": "تحليل مشاعر لنصوص اللهجات العربية بأسلوبين: ML كلاسيكي و Deep Learning.",
-    "description": "مشروع تصنيف نصوص لمراجعات مكتوبة بالعربية واللهجة المصرية، يجمع بين تجارب في Notebooks وواجهة Streamlit عربية.",
+    "tagline": "Sentiment analysis للهجات العربي بطريقتين: Classical ML و Deep learning.",
+    "description": "مشروع Text classification لمراجعات بالعربي والعامية المصرية، بيجمع بين تجارب في Notebooks وواجهة Streamlit بالعربي.",
     "highlights": [
-      "تصنيف النص المُدخَل إلى سلبي أو محايد أو إيجابي باستخدام TF-IDF و Logistic Regression في تطبيق الويب",
-      "مقارنة مصنِّفات كلاسيكية وشبكة Keras قائمة على الـ Embeddings في Notebook التدريب",
-      "الاحتفاظ بنسخ تصدير منفصلة بصيغتي Keras و TensorFlow Lite للتجارب العصبية"
+      "تصنيف النص لسلبي أو محايد أو إيجابي بـ TF-IDF و Logistic Regression في الـ Web app",
+      "مقارنة Classical classifiers وشبكة Keras مبنية على Embeddings في الـ Training notebook",
+      "Exports منفصلة بـ Keras و TensorFlow Lite للتجارب العصبية"
     ],
     "notes": [
-      "نقطة دخول Streamlit تحتاج إلى logistic_model.pkl و TF-IDF vectorizer المطابق؛ وهذه الملفات غير موجودة في المستودع."
+      "الـ Streamlit app محتاج logistic_model.pkl والـ TF-IDF vectorizer المطابق، وهما مش موجودين في الـ Repository."
     ]
   },
   "audio-gender-classification": {
-    "tagline": "تصنيف جنس المتحدث من الصوت عبر Deep Learning باستخدام الخصائص الطيفية.",
-    "description": "تجربة لتصنيف الصوت مع عرض توضيحي بـ Streamlit يستخرج الخصائص الصوتية ويتنبأ بالتسميتين الثنائيتين المستخدمتين في بيانات التدريب.",
+    "tagline": "تصنيف جنس المتكلم من الصوت بالـ Deep learning من الـ Spectral features.",
+    "description": "تجربة Audio classification مع Demo بـ Streamlit بتطلّع الـ Acoustic features وتتنبأ بالـ Binary labels اللي في داتا التدريب.",
     "highlights": [
-      "رفع تسجيلات WAV أو MP3 أو OGG للاستدلال",
-      "استخراج متوسطات 13 MFCC و40 Mel-band، و Spectral centroid و Rolloff و Zero-crossing rate و RMS: أي 57 خاصية لكل تسجيل",
-      "تحجيم الخصائص بملف المعالجة المسبقة المحفوظ وتشغيل الـ DNN",
-      "عرض الصوت المرفوع ورسوم صوتية توضيحية، ومقارنة تجارب SVM و XGBoost والشبكات العصبية في الـ Notebook"
+      "ارفع تسجيلات WAV أو MP3 أو OGG للـ Inference",
+      "استخراج متوسطات 13 MFCC و40 Mel-band، و Spectral centroid و Rolloff و Zero-crossing rate و RMS: يعني 57 Feature لكل تسجيل",
+      "Scaling للـ Features بالـ Preprocessing artifact المحفوظ وتشغيل الـ DNN",
+      "عرض الصوت المرفوع و Visualizations صوتية، ومقارنة SVM و XGBoost والتجارب العصبية في الـ Notebook"
     ]
   },
   "road-accident-severity": {
-    "tagline": "Pipeline مبني على XGBoost لتصنيف شدة الحوادث المرورية من بيانات جغرافية ومناخية.",
-    "description": "واجهة Streamlit تتنبأ بمستوى شدة الحادث من بين أربعة مستويات باستخدام حزمة XGBoost محفوظة.",
+    "tagline": "XGBoost pipeline بيصنّف شدة الحوادث من داتا جغرافية وجوية.",
+    "description": "واجهة Streamlit بتتنبأ بشدة الحادثة من أربع مستويات باستخدام XGBoost bundle محفوظ.",
     "highlights": [
-      "بناء مدخلات رقمية وفئوية ومنطقية (Boolean) من Schema التدريب المحفوظ",
-      "جمع الظروف الجغرافية وحالة الطريق والطقس وضوء النهار",
-      "تشغيل النموذج المحفوظ وفك ترميز الشدة المتوقَّعة عبر Label encoder الخاص بالحزمة"
+      "بناء Inputs رقمية و Categorical و Boolean من الـ Training schema المحفوظ",
+      "جمع ظروف المكان والطريق والجو والإضاءة",
+      "تشغيل الموديل المحفوظ وفك الـ Severity المتوقعة بالـ Label encoder بتاع الـ Bundle"
     ]
   },
   "hr-performance": {
-    "tagline": "التنبؤ بتقييم أداء الموظفين لتحليلات الموارد البشرية باستخدام نماذج Gradient-boosted.",
-    "description": "تجربة Machine Learning في مجال الموارد البشرية مع تطبيق Streamlit يتنبأ بتقييم أداء الموظف من بيانات التوظيف.",
+    "tagline": "التنبؤ بتقييم أداء الموظفين للـ HR analytics بموديلات Gradient-boosted.",
+    "description": "تجربة Machine learning في الـ HR مع تطبيق Streamlit بيتنبأ بتقييم أداء الموظف من بيانات شغله.",
     "highlights": [
-      "جمع القسم والمسمى الوظيفي والموقع والخبرة وحالة التوظيف ونمط العمل والراتب بالروبية الهندية (INR)",
-      "تطبيق المدخلات المرمَّزة يدويًا على نموذج XGBoost المحفوظ وعرض التقييم",
-      "مقارنة نماذج كلاسيكية وشبكات عصبية كثيفة (Dense) في الـ Notebook"
+      "جمع القسم والمسمى الوظيفي والمكان والخبرة ونوع التعاقد ونظام الشغل والمرتب بالـ INR",
+      "تطبيق Inputs متشفّرة يدوي على موديل XGBoost المحفوظ وعرض التقييم",
+      "مقارنة Classical models و Dense neural networks في الـ Notebook"
     ],
     "notes": [
-      "يستخدم الاستدلال تعيينات يدوية للفئات وخاصية لطول اسم الموقع، ويجب أن تطابق هذه التحويلات ما استُخدم في التدريب."
+      "الـ Inference بيستخدم Category mappings يدوية و Feature لطول اسم المكان، ولازم التحويلات دي تطابق اللي اتعمل في التدريب."
     ]
   },
   "credit-card-fraud": {
-    "tagline": "تصنيف الاحتيال في بيانات غير متوازنة الفئات مع تقييم دقيق.",
-    "description": "مشروع لتصنيف الاحتيال مبني على Notebook، مع واجهة Streamlit لفحص المعاملات كلٌّ على حدة.",
+    "tagline": "Fraud classification على داتا Imbalanced مع تقييم مظبوط.",
+    "description": "مشروع Fraud classification على Notebook، مع واجهة Streamlit لفحص كل Transaction لوحدها.",
     "highlights": [
-      "إدخال خصائص المعاملة الـ 28 المتاحة (V1–V28) والمبلغ (Amount)",
-      "التنبؤ بفئة المعاملة (سليمة أو احتيالية) وعرض احتمالية الفئة من النموذج",
-      "مقارنة عدة مصنِّفات وشبكة عصبية كثيفة (Dense) في الـ Notebook"
+      "دخّل الـ 28 Feature بتوع الـ Transaction (V1–V28) والـ Amount",
+      "توقّع الـ Class (سليمة أو Fraud) واعرض الـ Probability من الموديل",
+      "مقارنة أكتر من Classifier و Dense neural network في الـ Notebook"
     ],
     "notes": [
-      "تطبيق الاستدلال يحتاج إلى credit_card_fraud.pkl، وهو غير موجود في المستودع."
+      "الـ Inference app محتاج credit_card_fraud.pkl، وهو مش موجود في الـ Repository."
     ]
   },
   "customer-churn": {
-    "tagline": "نمذجة الاحتفاظ بالعملاء مع تحليل للمجموعات والتقسيم.",
-    "description": "Notebook يستكشف تسرّب عملاء البنوك ويقارن نماذج تصنيف قابلة للتفسير لهدف الـ Churn.",
+    "tagline": "Retention modelling مع Cohort و Segmentation analysis.",
+    "description": "Notebook بيستكشف تسرّب عملاء البنوك وبيقارن Classification models سهل تفسيرها لهدف الـ Churn.",
     "highlights": [
-      "استكشاف التركيبة السكانية وخصائص الحسابات وتوزيعات الـ Churn",
-      "تجهيز الخصائص الفئوية واستخدام SMOTE على بيانات التدريب",
-      "ضبط مصنِّفات Decision Tree و Random Forest باستخدام GridSearchCV",
-      "فحص مقاييس التصنيف و Confusion matrices ومنحنيات ROC وتفسيرات SHAP"
+      "استكشاف الـ Demographics وبيانات الحسابات وتوزيعات الـ Churn",
+      "تجهيز الـ Categorical features واستخدام SMOTE على داتا التدريب",
+      "Tuning لـ Decision Tree و Random Forest بـ GridSearchCV",
+      "فحص الـ Classification metrics والـ Confusion matrices ومنحنيات ROC وتفسيرات SHAP"
     ]
   },
   "purchase-intention": {
-    "tagline": "التنبؤ بنية الشراء من خصائص الجلسة والتسويق.",
-    "description": "مشروع Machine Learning لتصنيف ما إذا كانت جلسة التصفح على الإنترنت ستنتهي بعملية شراء، مع واجهة Streamlit للاستدلال.",
+    "tagline": "التنبؤ بنية الشراء من بيانات الـ Session والتسويق.",
+    "description": "مشروع Machine learning بيصنّف هل الـ Browsing session هتنتهي بشراء ولا لأ، مع واجهة Streamlit للـ Inference.",
     "highlights": [
-      "جمع عدد زيارات الصفحات ومدتها، ومعدلات الارتداد والخروج، وقيمة الصفحة، والشهر، ونوع الزائر، وخصائص أخرى للجلسة",
-      "تطبيق الـ Encoders والـ Scaler المحفوظة ومصنِّف Gradient Boosting",
-      "مقارنة عدة مصنِّفات، وتجارب مبنية على SMOTE، ونموذج عصبي كثيف (Dense) في الـ Notebook"
+      "جمع عدد زيارات الصفحات ومدتها، والـ Bounce/Exit rates، والـ Page value، والشهر، ونوع الزائر، وبيانات تانية عن الـ Session",
+      "تطبيق الـ Encoders والـ Scaler المحفوظين و Gradient Boosting classifier",
+      "مقارنة أكتر من Classifier، وتجارب بـ SMOTE، وموديل Dense neural في الـ Notebook"
     ]
   },
   "mall-segmentation": {
-    "tagline": "تجميع العملاء دون إشراف (Unsupervised) لحملات تسويق موجَّهة في قطاع التجزئة.",
-    "description": "Notebook للتعلّم غير الخاضع للإشراف، يستكشف التركيبة السكانية للعملاء وسلوكهم الشرائي، ثم يجمّعهم باستخدام K-Means.",
+    "tagline": "تقسيم العملاء Unsupervised لحملات تسويق موجهة في الـ Retail.",
+    "description": "Notebook للـ Unsupervised learning بيستكشف الـ Demographics وسلوك الشراء عند العملاء، وبعدين يقسّمهم بـ K-Means.",
     "highlights": [
-      "استكشاف توزيعات العمر والدخل والجنس ودرجة الإنفاق",
-      "تحجيم الخصائص قبل التجميع",
-      "مقارنة أعداد المجموعات عبر تحليلَي Elbow و Silhouette",
-      "تعيين تسميات المجموعات وعرض شرائح العملاء بصريًا"
+      "استكشاف توزيعات السن والدخل والجنس والـ Spending score",
+      "Scaling للـ Features قبل الـ Clustering",
+      "مقارنة عدد الـ Clusters بـ Elbow و Silhouette analysis",
+      "تعيين الـ Cluster labels وعرض شرايح العملاء"
     ]
   },
   "heart-attack-risk": {
-    "tagline": "تصنيف مخاطر أمراض القلب والأوعية الدموية من المؤشرات السريرية.",
-    "description": "واجهة Streamlit تحمّل Pipeline محفوظًا لنموذج MLP وتصنّف إجابات استبيان صحي. ويضم المستودع أيضًا Notebook منفصلًا لتحليل بيانات السكري.",
+    "tagline": "تصنيف مخاطر أمراض القلب من المؤشرات الطبية.",
+    "description": "واجهة Streamlit بتحمّل MLP pipeline محفوظ وبتصنّف إجابات استبيان صحي. والـ Repository فيه كمان Notebook منفصل لتحليل السكر.",
     "highlights": [
-      "جمع مدخلات ديموغرافية ومتعلقة بنمط الحياة والتاريخ الصحي وسهولة الوصول",
-      "تمرير DataFrame الاستبيان إلى الـ Pipeline المحفوظ",
-      "عرض الفئة المتوقَّعة التي يُعيدها النموذج"
+      "جمع Inputs عن الـ Demographics ونمط الحياة والتاريخ الصحي وسهولة الوصول",
+      "تمرير الـ DataFrame بتاع الاستبيان للـ Pipeline المحفوظ",
+      "عرض الـ Class اللي الموديل بيتنبأ بيها"
     ],
     "notes": [
-      "لم يثبت أن Notebook السكري المرفق هو مصدر تدريب نموذج مخاطر القلب. هذا مصنِّف تعليمي وليس تشخيصًا طبيًا."
+      "مش مؤكد إن Notebook السكر المرفق هو مصدر تدريب موديل القلب. ده Classifier تعليمي، مش تشخيص."
     ]
   },
   "diabetes-risk": {
-    "tagline": "تصنيف مخاطر الإصابة بالسكري سريريًا مع تحليل استكشافي.",
-    "description": "عرض توضيحي بـ Streamlit يطبّق مصنِّفًا محفوظًا على مدخلات صحية ونمط الحياة، إلى جانب Notebook للتحليل الاستكشافي ومقارنة النماذج.",
+    "tagline": "تصنيف مخاطر السكر طبيًا مع Exploratory analysis.",
+    "description": "Demo بـ Streamlit بيطبّق Classifier محفوظ على بيانات صحية ونمط حياة، ومعاه Notebook للـ Exploratory analysis ومقارنة الموديلات.",
     "highlights": [
-      "جمع مدخلات الجنس والعمر وضغط الدم المرتفع وأمراض القلب وتاريخ التدخين و BMI و HbA1c وسكر الدم",
-      "تشغيل النموذج المحفوظ وعرض الفئة المتوقَّعة والاحتمالية المتاحة",
+      "جمع الجنس والسن والضغط وأمراض القلب وتاريخ التدخين والـ BMI والـ HbA1c وسكر الدم",
+      "تشغيل الموديل المحفوظ وعرض الـ Class المتوقعة والـ Probability المتاحة",
       "تجربة SMOTE ومقارنة Logistic Regression و Random Forest و Gradient Boosting في الـ Notebook"
     ],
     "notes": [
-      "لا ينبغي تفسير مخرجات هذا النموذج التعليمي على أنها تشخيص طبي."
+      "مخرجات الموديل التعليمي ده متتفهمش على إنها تشخيص طبي."
     ]
   },
   "retail-sales": {
-    "tagline": "تحليل أداء المبيعات مقسّمًا حسب التركيبة السكانية للعملاء.",
-    "description": "Notebook استكشافي لتحليلات التجزئة مع Dashboard مبنية بـ Gradio لفحص المبيعات والتركيبة السكانية للعملاء وأنماط فئات المنتجات.",
+    "tagline": "تحليل أداء المبيعات مقسّم حسب الـ Demographics بتاعة العملاء.",
+    "description": "Notebook استكشافي لتحليلات الـ Retail مع Dashboard بـ Gradio لفحص المبيعات والـ Demographics وأنماط فئات المنتجات.",
     "highlights": [
-      "حساب مؤشرات الأداء (KPIs) للتجزئة وتلخيص قيم المعاملات",
-      "رسم المبيعات عبر الزمن والإيرادات حسب فئة المنتج",
-      "استكشاف توزيع الجنس، والعلاقة بين العمر والإنفاق، والكميات، والارتباطات",
-      "تشغيل واجهة Gradio الخاصة بالـ Notebook لعرض نتائج التحليل"
+      "حساب الـ KPIs بتاعة الـ Retail وتلخيص قيم الـ Transactions",
+      "رسم المبيعات على مدار الوقت والإيرادات حسب فئة المنتج",
+      "استكشاف توزيع الجنس، وعلاقة السن بالصرف، والكميات، والـ Correlations",
+      "تشغيل واجهة Gradio بتاعة الـ Notebook لعرض نتايج التحليل"
     ]
   },
   "student-grade-prediction": {
-    "tagline": "التنبؤ بأداء الطلاب من الخصائص الأكاديمية وبيانات الحضور.",
-    "description": "Notebook لنمذجة أداء الطلاب بالانحدار (Regression)، يقارن نماذج للتنبؤ بالدرجة النهائية `G3` ويتضمن مثالًا تفاعليًا بـ Gradio.",
+    "tagline": "التنبؤ بأداء الطلبة من بياناتهم الدراسية والحضور.",
+    "description": "Regression notebook لأداء الطلبة بيقارن موديلات للتنبؤ بالدرجة النهائية `G3`، وفيه مثال تفاعلي بـ Gradio.",
     "highlights": [
-      "تحليل التركيبة السكانية للطلاب وعادات المذاكرة والدرجات السابقة وعلاقتها بالدرجة النهائية",
+      "تحليل الـ Demographics بتاعة الطلبة وعادات المذاكرة والدرجات اللي قبل كده وعلاقتها بالدرجة النهائية",
       "مقارنة Linear Regression و Ridge و Lasso و Random Forest و Gradient Boosting و XGBoost",
-      "تقييم تنبؤات الانحدار بمقاييس الخطأ و R²",
-      "نموذج إدخال بـ Gradio يستخدم نموذج Lasso محفوظًا"
+      "تقييم الـ Predictions بـ Error metrics و R²",
+      "Form بـ Gradio بيستخدم موديل Lasso محفوظ"
     ]
   },
   "traffic-accident-prediction": {
-    "tagline": "التنبؤ بأعداد الحوادث باستخدام XGBoost مع تقارير عبر Streamlit.",
-    "description": "عرض توضيحي بـ Streamlit لشدة الحوادث، يعيد بناء Schema الخصائص بترميز One-hot من مجموعة بيانات مرجعية موجودة في المستودع، ثم يشغّل مصنِّف XGBoost محفوظًا.",
+    "tagline": "Forecasting لعدد الحوادث بـ XGBoost مع تقارير على Streamlit.",
+    "description": "Demo بـ Streamlit لشدة الحوادث، بيعيد بناء الـ One-hot feature schema من Dataset مرجعية في الـ Repository وبيشغّل XGBoost classifier محفوظ.",
     "highlights": [
-      "جمع 14 مدخلًا تخص السائق والمركبة والتصادم والطريق والبيئة",
-      "اشتقاق أعمدة الـ Dummy المتوقَّعة من cleaned.csv باستخدام get_dummies(drop_first=True)",
-      "مواءمة مدخلات المستخدم المرمَّزة مع هذا الـ Schema قبل التصنيف"
+      "جمع 14 Input عن السواق والعربية والتصادم والطريق والجو",
+      "اشتقاق الـ Dummy columns المتوقعة من cleaned.csv بـ get_dummies(drop_first=True)",
+      "مطابقة الـ Inputs المتشفّرة مع الـ Schema ده قبل التصنيف"
     ],
     "relatedRepos": [
       "تطبيق منفصل لشدة الحوادث مبني على Encoders"
     ]
   },
   "flight-reservation": {
-    "tagline": "تطبيق حجز لسطح المكتب مبني بـ Python.",
-    "description": "مشروع صغير لسطح المكتب مبني بـ Tkinter لإنشاء سجلات حجز الطيران المحلية وعرضها وتعديلها وحذفها.",
+    "tagline": "تطبيق حجز Desktop معمول بـ Python.",
+    "description": "مشروع Desktop صغير بـ Tkinter لإنشاء وعرض وتعديل ومسح حجوزات طيران Local.",
     "highlights": [
-      "إنشاء حجوزات تتضمن اسم المسافر ورقم الرحلة والمسار والتاريخ والمقعد",
-      "عرض الحجوزات المحفوظة وفتح أي سجل لتعديله أو حذفه",
-      "حفظ السجلات في قاعدة بيانات SQLite محلية باسم flights.db يهيّئها database.py"
+      "إنشاء حجوزات فيها اسم المسافر ورقم الرحلة والمسار والتاريخ والكرسي",
+      "عرض الحجوزات المحفوظة وفتح أي حجز لتعديله أو مسحه",
+      "حفظ الداتا في SQLite database Local اسمها flights.db وبيجهّزها database.py"
     ],
     "notes": [
-      "الاستيرادات الدائرية (Circular imports) بين وحدات الصفحات تمنع حاليًا التشغيل بالطريقة الموثّقة."
+      "في Circular imports بين Modules الصفحات بتمنع التشغيل بالطريقة الموثّقة دلوقتي."
     ]
   },
   "email-intelligence-agent": {
-    "tagline": "جمع آلي لرسائل البريد يحوّل البريد المتناثر إلى تقارير Excel منظَّمة.",
-    "description": "مستودع Python يحتوي على أداتين منفصلتين مبنيتين بـ Streamlit: عرض توضيحي لمحادثة بالبث المباشر (Streaming)، وتطبيق لاستخراج الرسائل وتصديرها.",
+    "tagline": "سحب الإيميلات أوتوماتيك وتحويلها لتقارير Excel منظمة.",
+    "description": "Repository بـ Python فيه أداتين منفصلين بـ Streamlit: Demo لشات بالـ Streaming، وتطبيق لاستخراج الإيميلات وعمل Export.",
     "highlights": [
-      "تشغيل العرض التوضيحي الحواري الأصلي بمفتاح API يُدخَل من الواجهة",
-      "الاتصال بصندوق البريد عبر IMAP أو Gmail API لاستخراج الرسائل",
-      "تصفية الرسائل المسترجَعة وفحصها وتصدير ملف Excel منسَّق",
-      "إبقاء أداتَي المحادثة والبريد كنقطتَي دخول مستقلتين"
+      "تشغيل الـ Demo الحواري الأصلي بـ API key بيتدخّل من الواجهة",
+      "الاتصال بالـ Inbox عن طريق IMAP أو Gmail API لاستخراج الإيميلات",
+      "فلترة الإيميلات وفحصها وعمل Export لملف Excel منسّق",
+      "أداة الشات وأداة الإيميل كل واحدة Entry point لوحدها"
     ]
   },
   "gtc-ml-labs": {
-    "tagline": "معامل Machine Learning من برنامج تدريبي تحت إشراف.",
-    "description": "مشروع تدريب Machine Learning في GTC يستكشف بيانات المساكن في كاليفورنيا، ويقدّم واجهة Streamlit لتقدير متوسط قيمة المنزل.",
+    "tagline": "Machine learning labs من برنامج تدريب تحت إشراف.",
+    "description": "مشروع من تدريب Machine learning في GTC بيستكشف داتا البيوت في كاليفورنيا، وفيه واجهة Streamlit لتقدير متوسط سعر البيت.",
     "highlights": [
-      "جمع الموقع وعمر المسكن وعدد الغرف وغرف النوم والسكان والأسر والدخل والقرب من المحيط",
-      "تحميل نموذج LightGBM المحفوظ وعرض تقدير لمتوسط قيمة المنزل",
-      "مقارنة نماذج انحدار خطية وشجرية وتجميعية (Ensemble) وعصبية في الـ Notebook"
+      "جمع المكان وعمر البيت وعدد الأوض وأوض النوم والسكان والأسر والدخل والقرب من المحيط",
+      "تحميل موديل LightGBM المحفوظ وعرض تقدير لمتوسط سعر البيت",
+      "مقارنة Regression models خطية وشجرية و Ensemble وعصبية في الـ Notebook"
     ],
     "relatedRepos": [
-      "معمل انحدار لأسعار المنازل",
-      "معمل تصنيف السكري",
-      "معمل إلغاء حجوزات الفنادق",
-      "معمل كشف الاحتيال"
+      "Lab لـ Regression أسعار البيوت",
+      "Lab لتصنيف السكر",
+      "Lab لإلغاء حجوزات الفنادق",
+      "Lab لكشف الـ Fraud"
     ]
   },
   "depi-data-science": {
-    "tagline": "مشاريع Data Science الدراسية من مبادرة رواد مصر الرقمية.",
-    "description": "مشروع لتسرّب الموظفين (Attrition) يجمع بين التحليل الاستكشافي وتجارب التصنيف وواجهة تنبؤ بـ Streamlit وتقارير و Dashboards بـ Power BI.",
+    "tagline": "شغل Data science من مبادرة رواد مصر الرقمية.",
+    "description": "مشروع Employee attrition بيجمع بين Exploratory analysis وتجارب Classification وواجهة تنبؤ بـ Streamlit وتقارير و Dashboards بـ Power BI.",
     "highlights": [
-      "تحليل خصائص الموظفين وعلاقتها بالتسرّب",
-      "مقارنة المصنِّفات واستراتيجيات إعادة المعاينة (Resampling) و Feature engineering والبحث عن الـ Hyperparameters",
-      "نموذج إدخال بـ Streamlit للبيانات الديموغرافية والوظيفية للموظف",
-      "Dashboards منفصلة بـ Power BI للتحليل أحادي وثنائي المتغير، وتقارير مكتوبة للمشروع"
+      "تحليل بيانات الموظفين وعلاقتها بالـ Attrition",
+      "مقارنة Classifiers و Resampling strategies و Feature engineering و Hyperparameter search",
+      "Form بـ Streamlit للبيانات الديموغرافية والوظيفية للموظف",
+      "Dashboards منفصلة بـ Power BI للتحليل Univariate و Bivariate، وتقارير مكتوبة للمشروع"
     ],
     "notes": [
-      "تطبيق التنبؤ بـ Streamlit يحتاج إلى ملف final_model.pkl غير الموجود."
+      "الـ Prediction app بتاع Streamlit محتاج final_model.pkl وهو مش موجود."
     ],
     "relatedRepos": [
-      "مشاريع مسار المشروع",
-      "مشاريع مسار التكليفات"
+      "شغل Track المشروع",
+      "شغل Track الـ Assignments"
     ]
   },
   "bank-term-deposit": {
-    "tagline": "نمذجة احتمالية اشتراك العملاء في الودائع البنكية لأجل.",
-    "description": "Notebook لتحليل التسويق المصرفي يقارن مصنِّفات للتنبؤ بما إذا كان العميل سيشترك في وديعة لأجل.",
+    "tagline": "نمذجة احتمال اشتراك العملاء في الودايع البنكية.",
+    "description": "Notebook لتحليل التسويق البنكي بيقارن Classifiers للتنبؤ هل العميل هيشترك في وديعة ولا لأ.",
     "highlights": [
-      "استكشاف خصائص العملاء ومتغيرات الحملات",
-      "ترميز الخصائص الفئوية وتطبيق MinMax scaling",
+      "استكشاف بيانات العملاء ومتغيرات الحملات",
+      "Encoding للـ Categorical features و MinMax scaling",
       "مقارنة Logistic Regression و SVC و K-Nearest Neighbors و Random Forest"
     ]
   },
   "depi-python-assignments": {
-    "tagline": "مجموعة من تمارين Python التمهيدية وبرامج تفاعلية صغيرة أُنجزت خلال مبادرة رواد مصر الرقمية.",
+    "tagline": "مجموعة تمارين Python مبتدئين وبرامج تفاعلية صغيرة اتعملت في مبادرة رواد مصر الرقمية.",
     "highlights": [
-      "التدرّب على الدوال والشروط والحلقات والنصوص والقوائم و Tuples والقواميس",
-      "تنفيذ عدّ الحروف المتحركة واختيار القيمة العظمى وجمع الـ Tuples ولعبة تخمين الأرقام",
-      "بناء آلة حاسبة تفاعلية مع معالجة القسمة على صفر",
-      "استكشاف الـ Comprehensions والمضروب وعدّ الحروف والتقطيع (Slicing) وأنماط بسيطة"
+      "تمرين على الـ Functions والـ Conditionals والـ Loops والـ Strings والـ Lists والـ Tuples والـ Dictionaries",
+      "عدّ الحروف المتحركة، واختيار أكبر قيمة، وجمع الـ Tuples، ولعبة تخمين أرقام",
+      "Calculator تفاعلي بيتعامل مع القسمة على صفر",
+      "استكشاف الـ Comprehensions والـ Factorial وعدّ الحروف والـ Slicing وأنماط بسيطة"
     ]
   },
   "twitter-sentiment-analysis": {
-    "tagline": "Notebook لتحليل النصوص وعمل Fine-tuning لنموذج BERT لتصنيف المشاعر إلى ثلاث فئات، مع أمثلة نشر بـ Streamlit و Gradio داخل خلايا الـ Notebook.",
+    "tagline": "Notebook لتحليل النصوص و Fine-tuning لـ BERT لتصنيف الـ Sentiment لتلات فئات، مع أمثلة Deployment بـ Streamlit و Gradio جوه خلايا الـ Notebook.",
     "highlights": [
-      "استكشاف نصوص التغريدات وتسميات المشاعر وتنظيفها",
-      "تقسيم البيانات إلى Tokens وعمل Fine-tuning لمصنِّف BERT للتسلسلات",
-      "فحص مقاييس التصنيف و Confusion matrices",
-      "تجربة الاستدلال التفاعلي عبر أمثلة Streamlit و Gradio داخل الـ Notebook"
+      "استكشاف وتنضيف نصوص التويتات والـ Sentiment labels",
+      "Tokenization للداتا و Fine-tuning لـ BERT sequence classifier",
+      "فحص الـ Classification metrics والـ Confusion matrices",
+      "تجربة Inference تفاعلي بأمثلة Streamlit و Gradio جوه الـ Notebook"
     ],
     "notes": [
-      "لا يوجد في المستودع Checkpoint جاهز للتحميل للمصنِّف بعد الـ Fine-tuning."
+      "مفيش Checkpoint جاهز للتحميل للـ Classifier بعد الـ Fine-tuning في الـ Repository."
     ]
   },
   "calorie-expenditure": {
-    "tagline": "مشروع للتنبؤ بالسعرات الحرارية المحروقة، مُقدَّم في صورة أرشيف RAR.",
+    "tagline": "مشروع للتنبؤ بالسعرات المحروقة، متسلّم كـ RAR archive.",
     "highlights": [
-      "توفير مواد المشروع في أرشيف واحد قابل للتنزيل",
-      "الإبقاء على التسليم الأصلي المضغوط متاحًا للاستخراج والفحص"
+      "مواد المشروع كلها في Archive واحد تنزّله",
+      "التسليم الأصلي متاح زي ما هو تفكّه وتشوفه"
     ],
     "notes": [
-      "التسليم عبارة عن أرشيف RAR، ولم يُتحقَّق من بنية النموذج الداخلية أو نقطة التشغيل."
+      "التسليم RAR archive، ولسه متأكدناش من الـ Model architecture اللي جواه ولا الـ Entry point."
     ]
   },
   "elevvo-ml-internship": {
-    "tagline": "مجموعة من تسليمات مهام Machine Learning مُقدَّمة في صورة أرشيفات ZIP.",
+    "tagline": "مجموعة تسليمات Machine learning tasks على هيئة ZIP archives.",
     "highlights": [
-      "تنظيم تسليمات منفصلة لتقسيم العملاء، والموافقة على القروض، وترشيح الأفلام، وأداء الطلاب، وأرشيف لمهمة GTRSB",
-      "الاحتفاظ بملفات كل مهمة في أرشيف مستقل قابل للتنزيل"
+      "تسليمات منفصلة لـ Customer segmentation و Loan approval و Movie recommendation و Student performance و Archive لـ GTRSB task",
+      "ملفات كل Task في Archive لوحده تنزّله"
     ],
     "notes": [
-      "التسليمات أرشيفات ZIP، ويجب فحص بنية كل نموذج ومقاييسه واعتمادياته بعد الاستخراج."
+      "التسليمات ZIP archives، ولازم تشوف الـ Architecture والـ Metrics والـ Dependencies بتاعة كل موديل بعد ما تفكّها."
     ]
   },
   "hotel-booking-analysis": {
-    "tagline": "Notebook من تدريب GTC يستكشف بيانات حجوزات الفنادق، ويجهّز الخصائص، وينشئ تقسيمًا طبقيًا (Stratified) للتدريب والاختبار لتحليل الإلغاءات.",
+    "tagline": "Notebook من تدريب GTC بيستكشف داتا حجوزات الفنادق، وبيجهّز الـ Features، وبيعمل Stratified train/test split لتحليل الإلغاءات.",
     "highlights": [
-      "فحص توزيعات الحجوزات والقيم المفقودة وخصائص الحجز",
-      "استكشاف الأنماط عبر أنواع الفنادق وشرائح النزلاء وخصائص الحجز",
-      "تجهيز مجموعة البيانات وتقسيم هدف الإلغاء للنمذجة اللاحقة"
+      "فحص توزيعات الحجوزات والـ Missing values وبيانات الحجز",
+      "استكشاف الأنماط حسب نوع الفندق وشرايح النزلاء وخصائص الحجز",
+      "تجهيز الـ Dataset وتقسيم هدف الإلغاء للـ Modeling اللي جاي"
     ],
     "notes": [
-      "سير العمل الموجود يغطي الاستكشاف والتجهيز فقط؛ ولا يوجد مصنِّف إلغاء مدرَّب في المستودع."
+      "الشغل الموجود بيغطي الاستكشاف والتجهيز بس؛ مفيش Cancellation classifier متدرب في الـ Repository."
     ]
   },
   "gtc-diabetes-prediction": {
-    "tagline": "مشروع تصنيف من تدريب GTC مع واجهة Streamlit تستخدم نموذج Logistic Regression و Scaler محفوظين.",
+    "tagline": "مشروع Classification من تدريب GTC مع واجهة Streamlit بتستخدم Logistic Regression و Scaler محفوظين.",
     "highlights": [
-      "إدخال ثماني خصائص: عدد مرات الحمل، والجلوكوز، وضغط الدم، وسُمك الجلد، والإنسولين، و BMI، ودالة الاستعداد الوراثي للسكري، والعمر",
-      "تطبيق الـ Scaler المدرَّب قبل الاستدلال بـ Logistic Regression",
-      "تجربة عدة مصنِّفات باستخدام GridSearchCV في Notebook التدريب"
+      "دخّل تمن Features: مرات الحمل، والجلوكوز، والضغط، وسُمك الجلد، والإنسولين، والـ BMI، والـ Diabetes pedigree function، والسن",
+      "تطبيق الـ Scaler المتدرب قبل الـ Inference بـ Logistic Regression",
+      "تجربة أكتر من Classifier بـ GridSearchCV في الـ Training notebook"
     ],
     "notes": [
-      "لا ينبغي تفسير مخرجات هذا النموذج التعليمي على أنها تشخيص طبي."
+      "مخرجات الموديل التعليمي ده متتفهمش على إنها تشخيص طبي."
     ]
   },
   "gtc-fraud-detection": {
-    "tagline": "مشروع منظَّم لكشف احتيال بطاقات الائتمان، يضم Feature engineering و Stacking ensemble وملفات استدلال محفوظة و Dashboard بـ Streamlit.",
+    "tagline": "مشروع منظم لكشف Fraud الكريدت كارد، فيه Feature engineering و Stacking ensemble و Inference artifacts محفوظة و Dashboard بـ Streamlit.",
     "highlights": [
-      "تدريب Pipeline يتضمن الإكمال بالوسيط (Median imputation) و SMOTE ومصنِّف Stacking",
-      "دمج XGBoost و CatBoost و LightGBM كنماذج أساسية مع Logistic Regression كمقدِّر نهائي",
-      "تحميل ملفات المعالجة المسبقة و Pipeline النموذج المحفوظ وعتبة تشغيل (Threshold) للاستدلال",
-      "استكشاف معاملات فردية ومدخلات دفعية ومراقبة عبر الـ Dashboard؛ والمعاملات المولَّدة كعينات هي للعرض فقط"
+      "تدريب Pipeline فيه Median imputation و SMOTE و Stacking classifier",
+      "دمج XGBoost و CatBoost و LightGBM كـ Base learners مع Logistic Regression كـ Final estimator",
+      "تحميل الـ Preprocessing artifacts والـ Model pipeline المحفوظ و Threshold للـ Inference",
+      "استكشاف Transactions فردية و Batch inputs و Monitoring على الـ Dashboard؛ والـ Transactions المتولّدة كعينات للعرض بس"
     ]
   },
   "profile-readme-generator": {
-    "tagline": "نسخة Fork من مولّد Profile README الذي أنشأه Mauro de Souza: تطبيق Next.js لتجميع محتوى الملف التعريفي للمطوّر وإنتاج ملف README.",
+    "tagline": "Fork من Profile README generator بتاع Mauro de Souza: تطبيق Next.js بيجمّع محتوى بروفايل الـ Developer ويطلّع README.",
     "highlights": [
-      "بناء محتوى الملف التعريفي عبر حقول ومكوّنات Canvas قابلة لإعادة الاستخدام",
-      "عرض صفحة نتيجة لملف README المجمَّع",
-      "صفحات للموارد ومدونة متعددة اللغات إلى جانب المحرّر"
+      "بناء محتوى البروفايل بـ Fields و Canvas components تقدر تعيد استخدامها",
+      "صفحة Result للـ README المتجمّع",
+      "صفحات Resources و Blog بأكتر من لغة جنب الـ Editor"
     ]
   },
   "profile-readme-templates": {
-    "tagline": "نسخة Fork من مجموعة أمثلة Profile README من المجتمع وقوالب Markdown للإلهام والتخصيص.",
+    "tagline": "Fork من مجموعة أمثلة Profile README من الـ Community و Markdown templates للإلهام والتعديل.",
     "highlights": [
-      "تصفّح قوالب قابلة للتعديل وأمثلة متعددة الوسائط",
-      "استخدام فهرس الملفات المصنَّف لاستكشاف أساليب README مختلفة",
-      "نسخ مثال واستبدال بياناته الشخصية وروابطه وصوره وإعدادات الـ Widgets ببياناتك"
+      "تصفّح Templates تتعدّل وأمثلة فيها Multimedia",
+      "استخدم الـ Profile index المتقسم عشان تشوف أساليب README مختلفة",
+      "انسخ مثال وغيّر بياناته الشخصية واللينكات والصور وإعدادات الـ Widgets ببياناتك"
     ]
   },
   "traffic-severity-app": {
-    "tagline": "عرض توضيحي بـ Streamlit لتصنيف شدة الحوادث من فئات تخص السائق والمركبة والطريق والبيئة.",
+    "tagline": "Demo بـ Streamlit لتصنيف شدة الحوادث من فئات السواق والعربية والطريق والجو.",
     "highlights": [
-      "جمع 14 خاصية فئوية للحادث",
-      "استخدام الـ Label encoders المحفوظة لتجهيز مدخلات النموذج",
-      "تشغيل مصنِّف XGBoost محفوظ بصيغة JSON وعرض تسمية الشدة"
+      "جمع 14 Categorical attribute عن الحادثة",
+      "استخدام الـ Label encoders المحفوظين لتجهيز الـ Inputs",
+      "تشغيل XGBoost classifier محفوظ بـ JSON وعرض الـ Severity label"
     ]
   },
   "ibrahim-portfolio": {
-    "tagline": "Portfolio مبني بـ React يعرض مشاريع AI و Data Science والخلفية المهنية والشهادات وبيانات التواصل، مع Backend منفصل لمساعد حواري.",
+    "tagline": "Portfolio بـ React بيعرض مشاريع AI و Data science والخلفية المهنية والشهادات وبيانات التواصل، مع Backend منفصل لـ Conversational assistant.",
     "highlights": [
-      "التنقل بين صفحات الرئيسية ونبذة عني وكتالوج المشاريع وتفاصيل المشاريع والشهادات والتواصل",
-      "عرض بطاقات المشاريع وملفات الـ Portfolio الداعمة",
-      "واجهة Chatbot تفاعلية متصلة بخدمة FastAPI منفصلة",
-      "تضمين مجموعات بيانات و Notebooks مؤرشفة من مشاريع مختارة"
+      "تنقّل بين الرئيسية و About وكتالوج المشاريع وتفاصيلها والشهادات والتواصل",
+      "عرض كروت المشاريع والـ Assets بتاعة الـ Portfolio",
+      "Chatbot UI تفاعلي متوصل بـ FastAPI service منفصلة",
+      "Datasets و Notebooks متأرشفة من مشاريع مختارة"
     ]
   },
   "mini-rag": {
-    "tagline": "مستودع مبدئي لمشروع صغير يعتمد على Retrieval-augmented generation.",
+    "tagline": "Repository بداية لمشروع صغير بـ Retrieval-augmented generation.",
     "highlights": [
-      "توفير README وقواعد Git ignore وإعدادات المحرّر كنقطة بداية"
+      "فيه README و Git ignore rules و Editor settings كنقطة بداية"
     ],
     "notes": [
-      "المستودع يضم التوثيق وقواعد الاستبعاد وإعدادات المحرّر فقط، ولم يُنفَّذ أي تطبيق RAG."
+      "الموجود Documentation و Ignore rules و Editor settings بس؛ مفيش أي RAG app متنفّذ."
     ]
   },
   "teacher-knowledge-assistant": {
-    "tagline": "واجهة Streamlit مصمَّمة للإجابة عن الأسئلة التعليمية من المستندات، والتلخيص، وتوليد الاختبارات، وتقييم الاسترجاع.",
+    "tagline": "واجهة Streamlit معمولة للإجابة على أسئلة تعليمية من المستندات، والتلخيص، وتوليد Quizzes، وتقييم الـ Retrieval.",
     "highlights": [
-      "شاشات لرفع المستندات والإجابة عن الأسئلة",
-      "أدوات تحكّم لتلخيص المستندات وتوليد الاختبارات",
-      "عرض إعدادات الاسترجاع والبيانات الوصفية للـ Pipeline ورسوم التقييم"
+      "شاشات لرفع المستندات والإجابة على الأسئلة",
+      "أدوات للتلخيص وتوليد الـ Quizzes",
+      "عرض إعدادات الـ Retrieval والـ Pipeline metadata ورسومات التقييم"
     ],
     "notes": [
-      "تطبيق Streamlit يستورد حزمة src غير موجودة في هذه النسخة من المستودع."
+      "الـ Streamlit app بيعمل Import لـ Package اسمها src مش موجودة في النسخة دي."
     ]
   },
   "aliens-venture": {
-    "tagline": "منصة للمواهب والتوظيف بتجربتين منفصلتين للمرشحين ولمسؤولي التوظيف، مع أدوات للمسار المهني ومسارات للتهيئة (Onboarding) وخدمة مصادقة مبنية بـ Express.",
+    "tagline": "منصة مواهب و Recruiting بتجربتين منفصلين للمرشحين والـ Recruiters، وفيها أدوات للمسار المهني و Onboarding و Auth service بـ Express.",
     "highlights": [
-      "مسارات تهيئة ومساحات عمل منفصلة للمواهب ولصائدي المواهب",
-      "واجهات للوحة الوظائف والسيرة الذاتية والتدرّب على المقابلات والإرشاد والـ Portfolio ومسؤولي التوظيف",
-      "طبقة بيانات مدعومة بـ Supabase ومسارات مصادقة على الخادم",
-      "Endpoint بـ Express لفحص الحالة على /health و Endpoints للمصادقة تحت /api/auth"
+      "Onboarding و Workspace routes منفصلة للمواهب والـ Hunters",
+      "واجهات لـ Career board والـ CV والتمرين على الانترفيوهات والـ Mentors والـ Portfolio والـ Recruiters",
+      "Data layer على Supabase و Auth routes على السيرفر",
+      "Health endpoint بـ Express على /health و Auth endpoints تحت /api/auth"
     ]
   },
   "bodyiq": {
-    "tagline": "تطبيق ويب لمتابعة اللياقة البدنية مع Backend بـ FastAPI و Frontend بـ HTML و CSS و JavaScript، ومحادثة وتوصيات بمساعدة AI.",
+    "tagline": "Web app لمتابعة اللياقة بـ Backend على FastAPI و Frontend بـ HTML و CSS و JavaScript، وفيه شات وترشيحات بالـ AI.",
     "highlights": [
-      "دعم التسجيل وتسجيل الدخول وتعديل الملف الشخصي وإعادة تعيين كلمة المرور",
-      "تسجيل تاريخ الوزن والسجلات اليومية وإعدادات المستخدم",
-      "صفحات لحاسبة اللياقة والتقدّم ولوحة المتابعة والتوصيات",
-      "استدعاء OpenRouter لمحادثات اللياقة وتوليد التوصيات"
+      "Signup و Signin وتعديل البروفايل و Password reset",
+      "تسجيل تاريخ الوزن والـ Daily logs وإعدادات المستخدم",
+      "صفحات Fitness calculator والتقدّم والـ Dashboard والترشيحات",
+      "استدعاء OpenRouter لشات اللياقة وتوليد الترشيحات"
     ]
   },
   "numerix-ai-tutor": {
-    "tagline": "نموذج أولي لتعلّم التحليل العددي مع معلّم AI يرد بالبث المباشر (Streaming) ومحرّك حسابات عددية موجود مسبقًا بـ TypeScript.",
+    "tagline": "Prototype لتعلّم الـ Numerical methods مع AI tutor بيرد بالـ Streaming و Numerical engine بـ TypeScript موجود قبل كده.",
     "highlights": [
-      "أوضاع محادثة للتعليم، وشرح الحلول، وتصحيح الأخطاء، والمناقشة الشفهية",
-      "بث الردود من دالة محادثة على Supabase مدعومة بـ Lovable AI gateway",
-      "حفظ سجل المحادثات في localStorage بالمتصفح",
-      "تضمين دوال لإيجاد الجذور وحل الأنظمة الخطية لتطوير الواجهة لاحقًا"
+      "أوضاع للشات: Tutor، وشرح الـ Solver، والـ Debugging، والـ Viva",
+      "Streaming للردود من Supabase chat function شغالة على Lovable AI gateway",
+      "حفظ تاريخ الشات في localStorage في البراوزر",
+      "Routines للـ Root-finding والـ Linear systems للتطوير اللي جاي"
     ],
     "notes": [
-      "المعلّم مُنفَّذ بالفعل؛ أما مسارات الحل والتعلّم والمقارنة والمعمل والاختبارات فتعرض حاليًا محتوى مؤقتًا."
+      "الـ Tutor متنفّذ؛ لكن Routes الـ Solver والتعلّم والمقارنة والـ Lab والـ Quiz بتعرض Placeholders دلوقتي."
     ]
   },
   "numerical-desktop-lab": {
-    "tagline": "تطبيق Tkinter لتجربة خوارزميات إيجاد الجذور والأنظمة الخطية الصغيرة، مع تتبّع التكرارات ورسوم للتقارب.",
+    "tagline": "تطبيق Tkinter لتجربة خوارزميات الـ Root-finding والـ Linear systems الصغيرة، مع تتبّع الـ Iterations ورسومات الـ Convergence.",
     "highlights": [
-      "إيجاد الجذور بطرق Bisection و False Position و Newton-Raphson و Secant و Fixed Point iteration",
-      "حل الأنظمة الخطية عبر Gaussian elimination أو Gauss-Jordan أو LU decomposition أو قاعدة Cramer",
-      "فحص خطوات التقارب وعرض مسار التكرار بصريًا في واجهة سطح المكتب"
+      "حل الجذور بـ Bisection و False Position و Newton-Raphson و Secant و Fixed Point iteration",
+      "حل الـ Linear systems بـ Gaussian elimination أو Gauss-Jordan أو LU decomposition أو Cramer's rule",
+      "فحص خطوات الـ Convergence ورسم مسار الـ Iterations في الواجهة"
     ]
   },
   "numerical-web-lab": {
-    "tagline": "واجهة على المتصفح للطرق العددية لإيجاد الجذور وحل الأنظمة الخطية، مبنية بمحرّك حسابات محلي بـ TypeScript.",
+    "tagline": "واجهة على البراوزر للـ Numerical methods، للـ Root finding والـ Linear systems، مبنية بـ Calculation engine محلي بـ TypeScript.",
     "highlights": [
-      "التنقل بين الصفحة الرئيسية وصفحة الحل",
-      "الاختيار بين خمس طرق لإيجاد الجذور وأربع طرق للأنظمة الخطية",
-      "إدخال معاملات المسألة وفحص الجذور أو الحلول الخطية المحسوبة",
-      "فصل دوال الحساب عن صفحة الحل"
+      "تنقّل بين الـ Landing page وصفحة الـ Solver",
+      "اختار من خمس طرق Root-finding وأربع طرق Linear systems",
+      "دخّل بارامترات المسألة وشوف الجذور أو الحلول المحسوبة",
+      "الـ Calculation routines منفصلة عن صفحة الـ Solver"
     ]
   },
   "trio-ui-prototype": {
-    "tagline": "نموذج أولي بـ React لمركز تعلّم مؤسسي، يضم صفحات الدورات للموظفين ومساحة عمل للمسؤول.",
+    "tagline": "Prototype بـ React لـ Learning hub للشركات، فيه صفحات كورسات للموظفين و Workspace للـ Admin.",
     "highlights": [
-      "عرض لوحات الموظفين وقوائم الدورات وتفاصيلها والشهادات",
-      "صفحات للمسؤول لإدارة الموظفين والتصنيفات والدورات والتحليلات",
-      "استخدام Layouts مشتركة و Route guards وحركات انتقالية وسجلات تعلّم تجريبية"
+      "عرض Dashboards الموظفين وقوايم الكورسات وتفاصيلها والشهادات",
+      "صفحات Admin للموظفين والـ Categories والكورسات والـ Analytics",
+      "Shared layouts و Route guards و Animation و Learning records تجريبية"
     ],
     "notes": [
-      "المستخدمون والمصادقة وسجلات التعلّم كلها بيانات تجريبية داخل المتصفح، وهذا المستودع منفصل عن مستودع Trio Academy المبني على API."
+      "المستخدمين والـ Auth والـ Learning records كلها Mock جوه البراوزر، والـ Repository ده منفصل عن Trio Academy اللي شغال على API."
     ]
   },
   "teatec-android": {
-    "tagline": "تطبيق Android Native للتعلّم الإلكتروني لمنصة TeaTec، مبني بـ Kotlin و Jetpack Compose ومتصل بـ REST APIs مبنية بـ ASP.NET Core.",
+    "tagline": "تطبيق Android Native للـ E-learning بتاع TeaTec، معمول بـ Kotlin و Jetpack Compose ومتوصل بـ REST APIs على ASP.NET Core.",
     "highlights": [
-      "تصفّح الدورات والمحتوى التعليمي على Android",
-      "شاشات للاختبارات والشهادات وحساب الطالب",
-      "تنظيم التطبيق بنمط MVVM مع Hilt وطبقة بيانات REST",
-      "دعم العربية والتخطيط من اليمين إلى اليسار (RTL)"
+      "تصفّح الكورسات والمحتوى على Android",
+      "شاشات للـ Quizzes والشهادات وحساب الطالب",
+      "Architecture بـ MVVM و Hilt و REST data layer",
+      "دعم العربي والـ RTL layouts"
     ]
   },
   "codex-skills": {
-    "tagline": "نسخة Fork من كتالوج Skills الخاص بـ OpenAI، يضم تعليمات المهام والمراجع والملفات والسكربتات المساعدة لسير عمل Codex.",
+    "tagline": "Fork من Skills catalog بتاع OpenAI، فيه تعليمات Tasks و References و Assets و Helper scripts لـ Codex workflows.",
     "highlights": [
-      "تنظيم Skills المهام داخل مجلدات الكتالوج",
-      "توفير تعليمات SKILL.md لكل Skill مع المراجع والسكربتات والملفات الاختيارية",
-      "سير عمل يغطي التطوير والتصميم والمستندات والبحث ومهام أخرى"
+      "تنظيم الـ Task skills جوه فولدرات الكتالوج",
+      "كل Skill فيها SKILL.md ومعاها References و Scripts/Assets اختيارية",
+      "Workflows للـ Development والـ Design والمستندات والـ Research وحاجات تانية"
     ]
   },
   "soliman-group": {
-    "tagline": "موقع رسمي يعرض Soliman Group وشركاتها، ومنها EFS و Proc و SSC.",
-    "description": "موقع رسمي يعرض Soliman Group وشركاتها، ومنها EFS و Proc و SSC. توفّر مسارات Next.js صفحات للشركات والخدمات، مع سير عمل للنشر عبر Static export.",
+    "tagline": "الموقع الرسمي لـ Soliman Group وشركاتها، ومنها EFS و Proc و SSC.",
+    "description": "الموقع الرسمي لـ Soliman Group وشركاتها، ومنها EFS و Proc و SSC. الـ Routes بـ Next.js بتوفّر صفحات للشركات والخدمات، مع Deployment workflow بـ Static export.",
     "highlights": [
-      "هيكل الشركات وصفحات خاصة بكل نشاط",
+      "هيكل الشركات وصفحة لكل Business",
       "صفحات التواصل والصفحات القانونية",
-      "فصل المحتوى عن مكوّنات الصفحات",
-      "Static export بـ Next.js مع فحوصات للمسارات وسهولة الوصول (Accessibility) و SEO"
+      "الـ Content منفصل عن الـ Page components",
+      "Static export بـ Next.js مع Checks للـ Routes والـ Accessibility والـ SEO"
     ]
   },
   "searxng": {
-    "tagline": "نسخة Fork من SearXNG، محرّك البحث الوصفي (Metasearch) مفتوح المصدر الذي يجمع النتائج من عدة خدمات بحث.",
+    "tagline": "Fork من SearXNG، الـ Metasearch engine الـ Open-source اللي بيجمع النتايج من أكتر من Search service.",
     "highlights": [
-      "الاستعلام في محركات البحث المهيّأة عبر واجهة موحّدة",
-      "فئات للبحث وتفضيلات وصيغ إخراج اختيارية",
-      "خدمة بحث مستضافة ذاتيًا وقابلة للتهيئة"
+      "البحث في Search engines متظبطة من واجهة واحدة",
+      "Search categories و Preferences و Output formats اختيارية",
+      "Search service Self-hosted تقدر تظبطها"
     ]
   },
   "hermes-agent": {
-    "tagline": "نسخة Fork من Hermes Agent التابع لـ Nous Research، وهو مساعد AI بواجهة CLI تفاعلية وتنفيذ للأدوات و Gateway للرسائل وأوامر للمهام المجدولة.",
-    "description": "نسخة Fork من Hermes Agent التابع لـ Nous Research، وهو مساعد AI بواجهة CLI تفاعلية وتنفيذ للأدوات و Gateway للرسائل وأوامر للمهام المجدولة. حقوق التأليف الأصلية لـ Nous Research والمساهمين فيه.",
+    "tagline": "Fork من Hermes Agent بتاع Nous Research، وهو AI assistant بـ CLI تفاعلي و Tool execution و Messaging gateway وأوامر للـ Scheduled tasks.",
+    "description": "Fork من Hermes Agent بتاع Nous Research، وهو AI assistant بـ CLI تفاعلي و Tool execution و Messaging gateway وأوامر للـ Scheduled tasks. حق التأليف الأصلي لـ Nous Research والمساهمين فيه.",
     "highlights": [
-      "واجهة CLI تفاعلية للـ Agent",
-      "أوامر للـ Gateway وللمهام المجدولة",
-      "سير عمل للمساعد قائم على الأدوات والـ Skills"
+      "CLI تفاعلي للـ Agent",
+      "أوامر للـ Gateway والـ Scheduled tasks",
+      "Assistant workflows مبنية على Tools و Skills"
     ]
   },
   "omniroute": {
-    "tagline": "نسخة Fork من OmniRoute AI gateway.",
-    "description": "نسخة Fork من OmniRoute AI gateway، توفّر Endpoint موحّدًا لتوجيه الطلبات بين مزوّدي النماذج، وسياسات Fallback، وإعدادات عبر Dashboard. حقوق التأليف الأصلية للمشروع الأصلي والمساهمين فيه.",
+    "tagline": "Fork من OmniRoute AI gateway.",
+    "description": "Fork من OmniRoute AI gateway، بيوفّر Endpoint واحد للـ Routing بين Model providers، و Fallback policies، وإعدادات من Dashboard. حق التأليف الأصلي للمشروع الأصلي والمساهمين فيه.",
     "highlights": [
-      "Gateway موحّد لمزوّدي النماذج",
-      "إعدادات التوجيه بين المزوّدين والـ Fallback",
-      "Dashboard إدارية"
+      "Gateway واحد لكل الـ Model providers",
+      "إعدادات الـ Provider routing والـ Fallback",
+      "Admin dashboard"
     ]
   },
   "openclaw": {
-    "tagline": "نسخة Fork من OpenClaw، مساعد AI شخصي مفتوح المصدر يضم Gateway وتكاملات مع تطبيقات الرسائل وتطبيقات Native.",
-    "description": "نسخة Fork من OpenClaw، مساعد AI شخصي مفتوح المصدر يضم Gateway وتكاملات مع تطبيقات الرسائل وتطبيقات Native. يطوّر المساعدَ الأصلي مشروعُ OpenClaw والمساهمون فيه.",
+    "tagline": "Fork من OpenClaw، Personal AI assistant مفتوح المصدر فيه Gateway و Integrations مع تطبيقات الرسايل و Native clients.",
+    "description": "Fork من OpenClaw، Personal AI assistant مفتوح المصدر فيه Gateway و Integrations مع تطبيقات الرسايل و Native clients. الـ Assistant الأصلي بيطوّره مشروع OpenClaw والمساهمين فيه.",
     "highlights": [
-      "Gateway لمساعد شخصي أو مشترك",
-      "تكاملات مع قنوات الرسائل",
-      "مزوّدو نماذج و Agents قابلون للتهيئة",
+      "Gateway لـ Assistant شخصي أو مشترك",
+      "Integrations مع قنوات الرسايل",
+      "Model و Agent providers تقدر تظبطهم",
       "تطبيقات Native مصاحبة"
     ]
   },
   "github-profile": {
-    "tagline": "مستودع الملف التعريفي الذي يقف خلف صفحة حساب GitHub، ويعرض مشاريع مختارة واهتمامات تقنية وروابط للـ Portfolio.",
+    "tagline": "الـ Profile repository اللي ورا صفحة حساب GitHub، بيعرض مشاريع مختارة واهتمامات تقنية ولينكات للـ Portfolio.",
     "highlights": [
-      "مقدمة تعريفية ونظرة عامة على التقنيات",
-      "روابط لمستودعات مميّزة",
-      "روابط للـ Portfolio ووسائل التواصل المهني"
+      "مقدمة عن البروفايل ونظرة على التقنيات",
+      "لينكات لـ Repositories مميزة",
+      "لينكات للـ Portfolio والتواصل المهني"
     ]
   },
   "personal-memory-website": {
-    "tagline": "موقع ثابت صغير لإهداء شخصي ومعرض ذكريات بالوسائط.",
+    "tagline": "Static website صغير لإهداء شخصي ومعرض ذكريات بالصور والفيديو.",
     "highlights": [
-      "صفحة رئيسية وصفحة إهداء ومعرض للذكريات",
-      "عرض الصور ومقاطع الفيديو والصوت المرفقة بالموقع",
-      "تنسيق مخصّص للصفحات دون أي إطار بناء (Build framework)"
+      "Landing page وصفحة إهداء ومعرض ذكريات",
+      "عرض الصور والفيديوهات والصوت اللي مع الموقع",
+      "Styling مخصوص للصفحات من غير Build framework"
     ]
   },
   "mizan": {
-    "tagline": "تطبيق Android لإدارة الأموال الشخصية يعمل دون إنترنت أولًا (Offline-first) مع AI Copilot.",
-    "description": "MIZAN (ميزان) تطبيق Android Native لإدارة الأموال الشخصية، مبني بـ Jetpack Compose و Room. يتابع الدخل والمصروفات والحسابات متعددة العملات والميزانيات والفواتير والديون وأهداف الادخار دون إنترنت بالكامل، ويخزّن المبالغ كأعداد صحيحة بأصغر وحدة للعملة لتجنّب أخطاء التقريب، ويمرّر كل رقم عبر محرّك محاسبي مركزي واحد. ويحوّل محلّل لغة طبيعية ثنائي اللغة جملًا مثل \"صرفت 150 جنيه على الغدا النهارده\" أو ما يقابلها بالإنجليزية إلى معاملات، بينما يقدّم AI Copilot نصائح مبنية على السجل الفعلي عبر أي Gateway متوافق مع OpenAI، ويعود إلى حسابات محدَّدة مسبقًا عند انقطاع الإنترنت.",
-    "problem": "معظم تطبيقات إدارة الأموال تحتاج إلى حساب على الـ Cloud، وتخطئ في التعامل مع التحويلات والمبالغ المستردة وسداد البطاقات، فلا يحصل المستخدم أبدًا على صورة موثوقة لتدفّقه النقدي.",
+    "tagline": "تطبيق Android لإدارة الفلوس الشخصية Offline-first مع AI copilot.",
+    "description": "MIZAN (ميزان) تطبيق Android Native لإدارة الفلوس الشخصية معمول بـ Jetpack Compose و Room. بيتابع الدخل والمصاريف والحسابات بأكتر من عملة والميزانيات والفواتير والديون وأهداف التوفير وهو Offline بالكامل، وبيخزّن المبالغ كـ Integers بأصغر وحدة للعملة عشان مفيش Rounding errors، وكل رقم بيعدّي على Accounting engine مركزي واحد. وفيه Natural-language parser بلغتين بيحوّل جمل زي \"صرفت 150 جنيه على الغدا النهارده\" أو اللي زيها بالإنجليزي لـ Transactions، و AI copilot بيدّي نصايح من الـ Ledger الحقيقي عن طريق أي Gateway متوافق مع OpenAI، ولو مفيش نت بيرجع لحسابات ثابتة.",
+    "problem": "أغلب تطبيقات الفلوس محتاجة Cloud account وبتغلط في التحويلات والفلوس المرتجعة وسداد الكريدت كارد، فالناس عمرها ما بتاخد صورة تثق فيها عن الـ Cash flow بتاعها.",
     "highlights": [
-      "قاعدة بيانات Room تعمل دون إنترنت كمصدر وحيد للحقيقة",
-      "حسابات العملة بأعداد صحيحة ومحرّك محاسبي مركزي للتحويلات والمبالغ المستردة وسداد البطاقات",
-      "إدخال المعاملات بلغة طبيعية بالإنجليزية والعربية",
-      "AI Copilot مالي مع مؤشر صحة مالية قابل للتفسير من 0 إلى 100 وكشف للأنماط غير المعتادة في الإنفاق",
-      "رسوم بيانية دائرية للإنفاق، وأعمدة أسبوعية، وخريطة حرارية على التقويم",
-      "واجهة ثنائية اللغة تدعم EGP و USD و EUR و SAR و AED"
+      "Room database Offline-first كمصدر وحيد للحقيقة",
+      "حسابات العملة بـ Integers و Accounting engine مركزي للتحويلات والمرتجعات وسداد الكروت",
+      "إدخال الـ Transactions باللغة الطبيعية بالإنجليزي والعربي",
+      "AI financial copilot مع Health score من 0 لـ 100 تقدر تفهمه وكشف للصرف الغريب",
+      "Donut chart للصرف و Bar chart أسبوعي و Calendar heatmap",
+      "واجهة بلغتين وبتدعم EGP و USD و EUR و SAR و AED"
     ]
   },
   "autonomous-vehicle-object-detection": {
-    "tagline": "كشف الأجسام على الطريق باستخدام YOLO11 مع استدلال ONNX وبوابات MLOps و Benchmarks قابلة لإعادة الإنتاج.",
-    "description": "Pipeline لكشف الأجسام في مشاهد الطريق مبني على YOLO11 مع PyTorch و OpenCV و ONNX Runtime. يدرّب نماذج مرشّحة ويقارن بينها، ويقيس أداء الاستدلال الكامل على الـ CPU، ويسجّل كل تشغيل مع الـ Hashes ونِسب زمن الاستجابة (Latency percentiles)، ولا يرقّي أي نموذج إلا عبر بوابات صريحة للجودة والتطابق والأداء تُتابَع في MLflow. ويعرض الـ README النتائج بأمانة: حزمة YOLO11s المختارة تصل إلى 29.21 FPS على حِمل الـ CPU المسجَّل، لكن الـ Recall على بيانات الـ Holdout يبلغ 22.96%، لذلك تظل نموذجًا مرشّحًا قيد التطوير.",
-    "problem": "كثيرًا ما تعرض نماذج الكشف التوضيحية السرعة دون أن تُظهر مدى موثوقية النموذج فعلًا، فتخفي الفجوة بين النموذج الأولي وما يمكن تركيبه بأمان على كاميرا مركبة.",
+    "tagline": "Object detection على الطريق بـ YOLO11 مع ONNX inference و MLOps gates و Benchmarks تتعاد بنفس النتيجة.",
+    "description": "Pipeline لـ Object detection في مشاهد الطريق مبني على YOLO11 مع PyTorch و OpenCV و ONNX Runtime. بيدرّب موديلات مرشحة ويقارن بينها، وبيعمل Benchmark للـ Inference كامل على الـ CPU، وبيسجّل كل Run بالـ Hashes والـ Latency percentiles، ومبيرقّيش أي موديل غير لما يعدّي Quality و Parity و Runtime gates واضحة متسجلة في MLflow. والـ README بيعرض النتايج بأمانة: الـ YOLO11s package المختار بيوصل لـ 29.21 FPS على الـ CPU workload المتسجل، لكن الـ Holdout recall 22.96%، فلسه Development candidate.",
+    "problem": "Demos الـ Detection كتير بتعرض السرعة من غير ما توضّح الموديل بيعتمد عليه قد إيه، وده بيخبّي الفرق بين Prototype وحاجة آمنة تتركّب على كاميرا عربية.",
     "highlights": [
-      "تدريب YOLO11 ومقارنة النماذج المرشّحة على 96 صورة تضم 1,691 جسمًا موسومًا",
-      "استدلال عبر ONNX Runtime على الـ CPU بسرعة 29.21 FPS على الحِمل المسجَّل",
-      "تتبّع عبر MLflow مع بوابات ترقية للجودة والتطابق والأداء وتراجع ذرّي (Atomic rollback)",
-      "115 اختبارًا آليًا ومعاينة حية عبر كاميرا الويب على Windows",
-      "مقاييس لكل فئة وتحليل للأخطاء منشوران مع النموذج"
+      "تدريب YOLO11 ومقارنة الموديلات على 96 صورة فيها 1,691 Object متعلّم عليه",
+      "ONNX Runtime inference على الـ CPU بسرعة 29.21 FPS على الـ Workload المتسجل",
+      "MLflow tracking مع Quality و Parity و Runtime promotion gates و Atomic rollback",
+      "115 Automated test و Live preview بالـ Webcam على Windows",
+      "Metrics لكل Class و Error analysis منشورين مع الموديل"
     ],
     "notes": [
-      "نموذج مرشّح قيد التطوير فقط: الـ Recall على بيانات الـ Holdout يبلغ 22.96%، ولم يُتحقَّق من أهليته لكاميرات المركبات."
+      "Development candidate بس: الـ Holdout recall 22.96%، ولسه متأكدناش إنه ينفع لكاميرات العربيات."
     ]
   },
   "srcl": {
-    "tagline": "منصة عربية بتخطيط RTL لقوائم الجاهزية قبل الورديات، لمشرفي ومديري مواقع الإعاشة.",
-    "description": "SRCL منصة ويب عربية من اليمين إلى اليسار تستخدمها شركة إعاشة في مواقع عملائها. يُكمل المشرفون قائمة جاهزية من 68 سؤالًا موزّعة على 10 أقسام في بداية كل وردية، بينما يتابع المديرون والمسؤولون الجاهزية، ويعالجون البنود المُبلَّغ عنها، ويديرون الحسابات. ويرسل Worker يعمل في الخلفية تذكيرات مجدولة عبر Telegram والبريد الإلكتروني خلال الورديات المحددة حتى يُرسَل التقرير أو تنتهي الوردية. والمنصة مستضافة ذاتيًا على Dokploy مع PostgreSQL.",
-    "problem": "تسليم الورديات على الورق أو عبر المحادثات يُصعّب على المديرين معرفة المواقع الجاهزة والمشكلات التي لم تُتابَع.",
+    "tagline": "منصة عربي RTL لقوايم الجاهزية قبل الشيفتات، لمشرفين ومديرين مواقع الإعاشة.",
+    "description": "SRCL منصة ويب عربي RTL بتستخدمها شركة إعاشة في مواقع عملائها. المشرفين بيملوا Checklist فيها 68 سؤال في 10 أقسام في أول كل شيفت، والمديرين والـ Admins بيتابعوا الجاهزية ويحلّوا البنود اللي اتعلّم عليها ويديروا الحسابات. وفيه Background worker بيبعت تذكيرات متجدولة على Telegram والإيميل طول الشيفت لحد ما التقرير يتبعت أو الشيفت يخلص. والمنصة Self-hosted على Dokploy مع PostgreSQL.",
+    "problem": "تسليم الشيفتات على الورق أو في الشات بيخلي المديرين مش عارفين أنهي مواقع جاهزة وأنهي مشاكل محدش تابعها.",
     "highlights": [
-      "قائمة من 68 سؤالًا عبر 10 أقسام ببنود قائمة على الحالة",
-      "مسارات عمل حسب الدور للمشرف والمدير والمسؤول",
-      "Worker تذكيرات موثوق يستخدم Telegram و Resend مع تتبّع التسليم عبر Webhooks",
-      "PostgreSQL مع Migrations مرتّبة ومحمية بـ Checksums",
-      "مستضافة ذاتيًا على Dokploy، مع نسخة بديلة على Cloudflare Workers"
+      "Checklist فيها 68 سؤال في 10 أقسام ببنود على حسب الحالة",
+      "Workflows حسب الدور للمشرف والمدير والـ Admin",
+      "Reminder worker موثوق بيستخدم Telegram و Resend مع Webhook delivery tracking",
+      "PostgreSQL مع Migrations مترتبة ومتأمّنة بـ Checksums",
+      "Self-hosted على Dokploy، ومعاه Build بديل على Cloudflare Workers"
     ]
   },
   "nexahr": {
-    "tagline": "نظام HRIS ثنائي اللغة من 14 وحدة، مع صلاحيات حسب الدور ومجموعة تصميم UML كاملة.",
-    "description": "NexaHR نظام Full-stack لإدارة الموظفين (HRIS) بُني كمشروع لمادة Software Engineering II في MTI. يغطي 14 وحدة للموارد البشرية، منها الحضور، والموافقة على الإجازات، والتهيئة، والمهام، والأداء، ومحاكاة الرواتب بالجنيه المصري، مع تحكّم في الوصول حسب الدور وواجهات بالعربية المصرية (RTL) والإنجليزية. ويضم المستودع مجموعة UML كاملة: مخططات Use case و Activity و Sequence و Class و ER و State machine و Component و Deployment، إضافةً إلى مصفوفة تتبّع من المتطلبات إلى الكود.",
+    "tagline": "HRIS بلغتين فيه 14 Module، و Role-based access، ومجموعة UML كاملة.",
+    "description": "NexaHR سيستم Full-stack لإدارة الموظفين (HRIS) معمول كمشروع لمادة Software Engineering II في MTI. بيغطي 14 HR module، منها الحضور، والموافقة على الأجازات، والـ Onboarding، والـ Tasks، والأداء، ومحاكاة المرتبات بالجنيه، مع Role-based access control وواجهات بالعامية المصرية (RTL) والإنجليزي. والـ Repository فيه مجموعة UML كاملة: Use case و Activity و Sequence و Class و ER و State machine و Component و Deployment diagrams، ومعاهم Traceability matrix من الـ Requirements للكود.",
     "highlights": [
-      "14 وحدة HRIS مع مسارات عمل للإجازات والحضور والتهيئة",
-      "تحكّم في الوصول حسب الدور مع صفحات رواتب سرية",
-      "واجهات بالعربية المصرية (RTL) والإنجليزية (LTR)",
-      "Clean architecture من خمس طبقات",
-      "مجموعة تصميم UML و ER كاملة مع مصفوفة تتبّع (Traceability matrix)"
+      "14 HRIS module مع Workflows للأجازات والحضور والـ Onboarding",
+      "Role-based access control مع صفحات مرتبات سرية",
+      "واجهات بالعامية المصرية (RTL) والإنجليزي (LTR)",
+      "Clean architecture من خمس Layers",
+      "مجموعة UML و ER كاملة مع Traceability matrix"
     ]
   },
   "scarfy": {
-    "tagline": "متجر إلكتروني ولوحة إدارة لعلامة فاخرة للأوشحة والحجاب.",
-    "description": "Scarfy (سكارفي) منصة تجارة إلكترونية متكاملة لعلامة فاخرة للأوشحة والحجاب. يتصفّح المتسوّقون المنتجات، ويحتفظون بقائمة أمنيات، ويديرون سلة المشتريات ويُتمّون الشراء، بينما تدير لوحة الإدارة المنتجات والأقمشة والطلبات والأرباح. يعمل الـ Frontend بـ React و Vite مع خادم Express، و PostgreSQL عبر Drizzle ORM، ومصادقة Firebase، وخصائص Gemini على الخادم.",
+    "tagline": "متجر E-commerce و Admin dashboard لبراند Premium للأوشحة والطُرح.",
+    "description": "Scarfy (سكارفي) منصة E-commerce كاملة لبراند Premium للأوشحة والطُرح. الزباين بيتصفحوا المنتجات، ويعملوا Wishlist، ويديروا الـ Cart ويعملوا Checkout، والـ Admin dashboard بيدير المنتجات والأقمشة والأوردرات والأرباح. شغال بـ Frontend على React و Vite مع Express server، و PostgreSQL عن طريق Drizzle ORM، و Firebase authentication، و Features بـ Gemini على السيرفر.",
     "highlights": [
-      "واجهة متجر بقائمة أمنيات وسلة مشتريات وإتمام شراء",
-      "لوحة إدارة للمنتجات والأقمشة والطلبات والأرباح",
-      "حسابات العملاء وصفحات الملف الشخصي",
-      "تكامل مع Gemini على الخادم"
+      "Storefront فيه Wishlist و Cart و Checkout",
+      "Admin dashboard للمنتجات والأقمشة والأوردرات والأرباح",
+      "حسابات للعملاء وصفحات بروفايل",
+      "Gemini integration على السيرفر"
     ]
   },
   "trio-business-card-generator": {
-    "tagline": "مولّد كروت بيزنس مع QR codes بصيغة vCard تعمل دون إنترنت وتصدير بدقة عالية.",
-    "description": "مولّد داخلي لكروت البيزنس لصالح TRIO Catering، إحدى شركات Soliman Group. يبني الكروت من قوالب بالاتجاهين الطولي والعرضي، ويولّد QR codes بصيغة vCard 3.0 دون إنترنت، ويصدّر صورًا وملفات PDF بدقة عالية.",
+    "tagline": "Business card generator مع vCard QR codes شغالة Offline و Export بجودة عالية.",
+    "description": "Business card generator داخلي لـ TRIO Catering، واحدة من شركات Soliman Group. بيعمل الكروت من Templates بالطول والعرض، وبيولّد vCard 3.0 QR codes من غير نت، وبيعمل Export لصور و PDFs بجودة عالية.",
     "highlights": [
-      "توليد QR codes بصيغة vCard 3.0 دون إنترنت",
-      "قوالب كروت طولية وعرضية",
-      "تصدير صور وملفات PDF بدقة عالية"
+      "توليد vCard 3.0 QR codes Offline",
+      "Templates للكروت بالطول والعرض",
+      "Export لصور و PDF بجودة عالية"
     ]
   },
   "openwa": {
-    "tagline": "نسخة Fork من OpenWA، وهو WhatsApp API gateway مجاني ومفتوح المصدر ومستضاف ذاتيًا.",
-    "description": "نسخة Fork من OpenWA، وهو Gateway مستضاف ذاتيًا يتيح إرسال رسائل WhatsApp عبر REST API، مع Dashboard على الويب لإدارة الجلسات والـ Webhooks ومفاتيح الـ API. حقوق التأليف الأصلية لمطوّري OpenWA.",
+    "tagline": "Fork من OpenWA، WhatsApp API gateway مجاني ومفتوح المصدر و Self-hosted.",
+    "description": "Fork من OpenWA، Gateway Self-hosted بيتيح رسايل WhatsApp عن طريق REST API، مع Web dashboard للـ Sessions والـ Webhooks والـ API keys. حق التأليف الأصلي للـ Maintainers بتوع OpenWA.",
     "highlights": [
-      "REST API لرسائل WhatsApp",
-      "Dashboard للجلسات والـ Webhooks ومفاتيح الـ API",
-      "عدة جلسات متزامنة و MCP server للـ AI Agents"
+      "REST API لرسايل WhatsApp",
+      "Dashboard للـ Sessions والـ Webhooks والـ API keys",
+      "أكتر من Session في نفس الوقت و MCP server للـ AI agents"
     ]
   }
 };
 
 export const categoryLabelsAr: Record<ProjectCategory, string> = {
   "AI Products": "منتجات AI",
-  "Generative AI & Agents": "Generative AI والـ Agents",
+  "Generative AI & Agents": "Generative AI و Agents",
   "Machine Learning": "Machine Learning",
-  "NLP & Speech": "NLP ومعالجة الكلام",
+  "NLP & Speech": "NLP والكلام",
   "Data Science": "Data Science",
-  "Full-Stack Systems": "أنظمة Full-Stack",
-  "Developer Tools": "أدوات المطوّرين",
-  "Research & Coursework": "أبحاث ومشاريع دراسية",
+  "Full-Stack Systems": "سيستمز Full-Stack",
+  "Developer Tools": "أدوات للـ Developers",
+  "Research & Coursework": "أبحاث وشغل دراسي",
 };
 
 export const statusLabelsAr: Record<ProjectStatus, string> = {
-  Production: "يعمل في Production",
-  "Active Development": "قيد التطوير",
-  Research: "بحثي",
-  Prototype: "نموذج أولي",
+  Production: "شغال في Production",
+  "Active Development": "شغالين عليه",
+  Research: "Research",
+  Prototype: "Prototype",
   Scaffold: "هيكل مبدئي",
-  "Archived Submission": "تسليم مؤرشف",
-  Completed: "مكتمل",
+  "Archived Submission": "تسليم متأرشف",
+  Completed: "خلص",
 };
 
 /** Project roles; titles that are standard job titles stay in English. */
 export const roleLabelsAr: Record<string, string> = {
-  Founder: "المؤسس",
+  Founder: "Founder",
   Student: "طالب",
-  "Fork owner; upstream authors credited": "صاحب نسخة الـ Fork، مع نسب الفضل لمؤلفي المشروع الأصلي",
+  "Fork owner; upstream authors credited": "صاحب الـ Fork، والفضل لأصحاب المشروع الأصلي",
 };
 
 /** Architecture entries that are descriptions rather than product names. */
 export const architectureLabelsAr: Record<string, string> = {
-  "AI assistant": "مساعد AI",
-  "AI gateway routing": "توجيه عبر AI gateway",
-  "ASP.NET Core API integration": "تكامل مع ASP.NET Core API",
-  "Acoustic and linguistic features": "خصائص صوتية ولغوية",
+  "AI assistant": "AI assistant",
+  "AI gateway routing": "AI gateway routing",
+  "ASP.NET Core API integration": "Integration مع ASP.NET Core API",
+  "Acoustic and linguistic features": "Acoustic و Linguistic features",
   "Android client": "تطبيق Android",
-  "Arabic RTL": "واجهة عربية RTL",
-  "Celery workers": "Celery workers",
+  "Arabic RTL": "واجهة عربي RTL",
   "Cloudflare Workers (alternate)": "Cloudflare Workers (بديل)",
-  "Extra Trees / SVM / MLP research classifiers": "مصنِّفات بحثية Extra Trees / SVM / MLP",
-  "Frozen HuBERT embeddings": "Embeddings مجمَّدة من HuBERT",
-  "Grounded generation": "توليد مستند إلى المصادر",
-  "HostGator deployment scripts": "سكربتات نشر على HostGator",
-  "Hybrid retrieval": "استرجاع هجين (Hybrid retrieval)",
-  "LLM report writer": "كاتب تقارير بالـ LLM",
-  "LLMs via OpenRouter": "نماذج LLM عبر OpenRouter",
-  "MLOps pipelines": "MLOps pipelines",
-  "Natural-language transaction parser": "محلّل معاملات باللغة الطبيعية",
-  "OpenAI-compatible LLM copilot": "LLM Copilot متوافق مع OpenAI",
-  "Python extraction engine": "محرّك استخراج بـ Python",
-  "React SPA": "React SPA",
-  "Reminder worker": "Worker للتذكيرات",
-  "Static export": "Static export",
-  "pgvector embeddings": "Embeddings عبر pgvector",
+  "Extra Trees / SVM / MLP research classifiers": "Research classifiers: Extra Trees / SVM / MLP",
+  "Frozen HuBERT embeddings": "HuBERT embeddings متجمّدة",
+  "HostGator deployment scripts": "Deployment scripts على HostGator",
+  "Natural-language transaction parser": "Parser للـ Transactions باللغة الطبيعية",
+  "Python extraction engine": "Extraction engine بـ Python",
+  "Reminder worker": "Reminder worker",
 };
