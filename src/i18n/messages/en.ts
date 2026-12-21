@@ -6,10 +6,10 @@
 export const en = {
   meta: {
     siteName: "Ibrahim Abdelsattar",
-    homeTitle: "Ibrahim Abdelsattar — Software Engineer",
+    homeTitle: "Ibrahim Abdelsattar — Full Stack AI Engineer",
     titleSuffix: " — Ibrahim Abdelsattar",
     description:
-      "Ibrahim Abdelsattar, Software Engineer. I build and ship complete products across the whole software development life cycle with AI models and agents, from architecture and code to cloud deployment, DevOps and security.",
+      "Ibrahim Abdelsattar, Full Stack AI Engineer. I build and ship complete products across the whole software development life cycle with AI models and agents, from architecture and code to cloud deployment, DevOps and security.",
     pageTitles: {
       about: "About",
       projects: "Projects",
@@ -48,7 +48,7 @@ export const en = {
     heroTitleLead: "From Idea to",
     heroTitleAccent: "Production Software",
     heroIntro:
-      "I'm a software engineer, not a single-stack developer. I run the whole software development life cycle with AI models and agents: requirements, architecture, code, tests, deployment, security and operations, often on my own.",
+      "I'm a Full Stack AI Engineer, not a single-stack developer. I run the whole software development life cycle with AI models and agents: requirements, architecture, code, tests, deployment, security and operations, often on my own.",
     viewWork: "View Work",
     downloadCv: "Download CV",
     portraitAlt: "Ibrahim Abdelsattar",
@@ -59,9 +59,9 @@ export const en = {
     techStackLabel: "Technology stack",
     whoIAm: "Who I Am",
     whoIAmLead: "I am a",
-    whoIAmRole: "Software Engineer",
+    whoIAmRole: "Full Stack AI Engineer",
     whoIAmBody:
-      ", working as a Full Stack AI Engineer at EFS (Soliman Group) and studying Computer Science & AI at MTI University. I don't define myself by one stack: I take products through the whole software development life cycle with AI models and agents, from adaptive learning with Wajehni and speech analysis with VoxMind to supply-chain intelligence with SupplyMind AI, across web, mobile, cloud and security. I also teach AI workshops and mentor students on hands-on projects.",
+      " at EFS (Soliman Group), studying Computer Science & AI at MTI University. I don't define myself by one stack: I take products through the whole software development life cycle with AI models and agents, from adaptive learning with Wajehni and speech analysis with VoxMind to supply-chain intelligence with SupplyMind AI, across web, mobile, cloud and security. I also teach AI workshops and mentor students on hands-on projects.",
     readMore: "Read More About Me",
     howIBuildLead: "How I",
     howIBuildAccent: "Build Software",
@@ -107,12 +107,12 @@ export const en = {
     titleLead: "About",
     titleAccent: "Ibrahim Abdelsattar",
     intro:
-      "A software engineer who owns the whole product: I turn an idea into requirements, architecture, code, tests and a running, secured deployment, with AI models and agents doing a large share of the work under my direction.",
+      "A Full Stack AI Engineer who owns the whole product: I turn an idea into requirements, architecture, code, tests and a running, secured deployment, with AI models and agents doing a large share of the work under my direction.",
     workExperience: "Work Experience",
     howIWork: "How I Work",
     howIWorkTagline: "Software Engineering, not a single stack",
     howIWorkLead1: "I describe myself as a",
-    howIWorkRole: "Software Engineer",
+    howIWorkRole: "Full Stack AI Engineer",
     howIWorkBody1:
       " rather than a framework or language specialist. The language is a detail of the job; what I deliver is a working product: web platforms, mobile apps, AI services and the infrastructure that keeps them running.",
     practiceTitle: "What that looks like in practice:",

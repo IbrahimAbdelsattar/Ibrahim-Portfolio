@@ -2,8 +2,8 @@
 export const ibrahimProfile = {
   "name": "Ibrahim Abdelsattar",
   "fullName": "Ibrahim Abdelsattar",
-  "title": "Software Engineer",
-  "subtitle": "AI-native Software Engineer: I take a product through the whole software development life cycle, from requirements to production, working with AI models and coding agents at every stage.",
+  "title": "Full Stack AI Engineer",
+  "subtitle": "AI-native Full Stack AI Engineer: I take a product through the whole software development life cycle, from requirements to production, working with AI models and coding agents at every stage.",
   "location": "Cairo, Egypt",
   "email": "ibrahimabdelsattar042@gmail.com",
   "github": "https://github.com/IbrahimAbdelsattar",
@@ -87,7 +87,7 @@ export const ibrahimProfile = {
     }
   ],
   "engineering": {
-    "summary": "I work as a software engineer across the whole software development life cycle (SDLC). AI models and coding agents carry a large share of the implementation, while I own the spec, the architecture, the review and what goes to production.",
+    "summary": "I work as a Full Stack AI Engineer across the whole software development life cycle (SDLC). AI models and coding agents carry a large share of the implementation, while I own the spec, the architecture, the review and what goes to production.",
     "sdlc": [
       {
         "phase": "Requirements & specs",
