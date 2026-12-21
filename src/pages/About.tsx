@@ -34,7 +34,7 @@ const About = () => {
               About <span className="gradient-text">Ibrahim Abdelsattar</span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-              Transforming complex data and state-of-the-art AI research into scalable, intelligent production solutions.
+              A software engineer who owns the whole product: I turn an idea into requirements, architecture, code, tests and a running, secured deployment, with AI models and agents doing a large share of the work under my direction.
             </p>
           </motion.div>
 
@@ -100,33 +100,33 @@ const About = () => {
                       <Cpu className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-semibold text-foreground">Core Competencies</h2>
-                      <p className="text-primary text-sm font-medium">Applied AI & Data Science</p>
+                      <h2 className="text-xl font-semibold text-foreground">How I Work</h2>
+                      <p className="text-primary text-sm font-medium">Software Engineering, not a single stack</p>
                     </div>
                   </div>
                   <div className="text-muted-foreground leading-relaxed space-y-4 text-sm md:text-base ">
                     <p>
-                      I specialize in building intelligent software solutions that combine cutting-edge <strong className="text-foreground">Generative AI</strong>, <strong className="text-foreground">RAG Architecture</strong>, <strong className="text-foreground">Dialectal NLP</strong>, and <strong className="text-foreground">Predictive Machine Learning</strong>.
+                      I describe myself as a <strong className="text-foreground">Software Engineer</strong> rather than a framework or language specialist. The language is a detail of the job; what I deliver is a working product: web platforms, mobile apps, AI services and the infrastructure that keeps them running.
                     </p>
 
-                    <h3 className="text-foreground font-semibold text-base mt-4 mb-2">📊 High-Impact Focus Areas:</h3>
+                    <h3 className="text-foreground font-semibold text-base mt-4 mb-2">What that looks like in practice:</h3>
                     <ul className="space-y-2">
                       <li className="flex gap-2">
                         <span className="text-primary font-bold">🔹</span>
                         <div>
-                          <strong className="text-foreground">GenAI & Agentic Systems:</strong> Multi-document RAG, custom vector indexing, LLM fine-tuning, and task automation.
+                          <strong className="text-foreground">Whole lifecycle, often solo:</strong> I write the spec, design the system, build the frontend, backend and data layer, test it, deploy it and keep it secure, without needing a separate team for each step.
                         </div>
                       </li>
                       <li className="flex gap-2">
                         <span className="text-primary font-bold">🔹</span>
                         <div>
-                          <strong className="text-foreground">Dialectal Arabic & Audio Speech AI:</strong> Sentiment analysis tuned for Egyptian Arabic slang, toxicity moderation, and Mel-spectrogram audio classification.
+                          <strong className="text-foreground">AI-native delivery:</strong> I plan and review while coding agents implement, using spec-driven development, small reviewable pull requests and one commit per finished change.
                         </div>
                       </li>
                       <li className="flex gap-2">
                         <span className="text-primary font-bold">🔹</span>
                         <div>
-                          <strong className="text-foreground">Predictive Analytics & MLOps:</strong> Churn prediction, fraud detection, demand forecasting, containerized Docker deployments, and REST API serving.
+                          <strong className="text-foreground">Complex systems, not demos:</strong> Products like Wajehni, VoxMind and SupplyMind AI combine auth, billing, AI agents, sandboxed code execution, mobile clients and multi-service deployments.
                         </div>
                       </li>
                     </ul>
@@ -144,15 +144,15 @@ const About = () => {
                   <div className="space-y-3 text-sm ">
                     <div className="flex gap-3">
                       <span className="text-primary">✔️</span>
-                      <p className="text-muted-foreground"><strong className="text-foreground">Production-Ready Code:</strong> Modular, reproducible, and containerized AI pipelines.</p>
+                      <p className="text-muted-foreground"><strong className="text-foreground">Production, not prototypes:</strong> Containerized services, CI/CD, migrations, monitoring and rollback-friendly commits.</p>
                     </div>
                     <div className="flex gap-3">
                       <span className="text-primary">✔️</span>
-                      <p className="text-muted-foreground"><strong className="text-foreground">Business ROI Focus:</strong> Models engineered to directly impact metrics and user experience.</p>
+                      <p className="text-muted-foreground"><strong className="text-foreground">Speed with AI:</strong> Agents handle the volume of the work, so a full feature, from spec to deployed and reviewed, moves fast without skipping tests or review.</p>
                     </div>
                     <div className="flex gap-3">
                       <span className="text-primary">✔️</span>
-                      <p className="text-muted-foreground"><strong className="text-foreground">End-to-End Delivery:</strong> From raw dataset cleaning to VPS/Cloud deployment and API integration.</p>
+                      <p className="text-muted-foreground"><strong className="text-foreground">One owner, end to end:</strong> Product, architecture, code, cloud, DevOps and security handled by one person who understands how they fit together.</p>
                     </div>
                   </div>
                 </div>

@@ -219,7 +219,7 @@ const Home = () => {
               <Reveal className="max-w-3xl mx-auto text-center">
                   <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">Who I Am</h2>
                   <p className="text-base sm:text-lg text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
-                      I am a <span className="text-primary font-semibold">Full Stack AI Engineer</span> at EFS (Soliman Group) and a Computer Science & AI student at MTI University. I build AI products end to end, from adaptive learning with Wajehni and speech research with VoxMind to supply-chain intelligence with SupplyMind AI, and I ship the web platforms around them. With a strong foundation in machine learning, deep learning, and Arabic NLP, I also teach AI workshops and mentor students on hands-on projects.
+                      I am a <span className="text-primary font-semibold">Software Engineer</span>, working as a Full Stack AI Engineer at EFS (Soliman Group) and studying Computer Science & AI at MTI University. I don't define myself by one stack: I take products through the whole software development life cycle with AI models and agents, from adaptive learning with Wajehni and speech analysis with VoxMind to supply-chain intelligence with SupplyMind AI, across web, mobile, cloud and security. I also teach AI workshops and mentor students on hands-on projects.
                   </p>
                   <Link to="/about">
                       <Button variant="secondary" className="rounded-full">
@@ -271,7 +271,7 @@ const Home = () => {
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-8 sm:mb-12">
                 <Reveal>
                     <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-2 sm:mb-4">Featured <span className="gradient-text">Projects</span></h2>
-                    <p className="text-sm sm:text-base text-muted-foreground">A selection of my recent AI and Data Science work</p>
+                    <p className="text-sm sm:text-base text-muted-foreground">Products I designed, built and shipped end to end</p>
                 </Reveal>
                 <Link to="/projects" className="hidden md:block shrink-0">
                     <Button variant="ghost" className="group min-h-[44px]">
@@ -387,7 +387,7 @@ const Home = () => {
                   <div className="relative z-10">
                       <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 text-balance">Ready to bring your ideas to life?</h2>
                       <p className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-6 sm:mb-8 max-w-2xl mx-auto">
-                          Whether you need a custom AI model, data analysis, or a full-stack automated solution, I'm here to help.
+                          Whether it's a full product, an AI feature or the cloud and security work around it, I can take it from idea to production.
                       </p>
                       <Link to="/contact" className="inline-block w-full sm:w-auto">
                           <Button size="lg" className="rounded-full px-8 sm:px-12 h-12 sm:h-14 text-base sm:text-lg w-full sm:w-auto min-h-[48px] shadow-xl shadow-primary/20 hover:shadow-primary/40 transition-shadow">
