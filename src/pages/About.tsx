@@ -5,6 +5,7 @@ import { Briefcase, GraduationCap, Target, Code2, Sparkles, Cpu, Layers, Termina
 import SkillBadge from "@/components/SkillBadge";
 import AnimatedTabs, { AnimatedTabPanel } from "@/components/AnimatedTabs";
 import Reveal from "@/components/Reveal";
+import EngineeringSDLC from "@/components/EngineeringSDLC";
 
 const skillGroups = [
   { value: "languages", label: "Languages", icon: Code2, items: ["Python", "SQL", "TypeScript", "JavaScript", "C++", "Java", "R"] },
@@ -159,6 +160,9 @@ const About = () => {
               </div>
             </motion.div>
           </div>
+
+          {/* SDLC with AI */}
+          <EngineeringSDLC />
 
           {/* Education Section */}
           <motion.div

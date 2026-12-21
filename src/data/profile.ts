@@ -86,6 +86,67 @@ export const ibrahimProfile = {
       "summary": "Taught core computer science, machine learning algorithms, and AI fundamentals to emerging tech talent."
     }
   ],
+  "engineering": {
+    "summary": "I work as a software engineer across the whole software development life cycle (SDLC). AI models and coding agents carry a large share of the implementation, while I own the spec, the architecture, the review and what goes to production.",
+    "sdlc": [
+      {
+        "phase": "Requirements & specs",
+        "detail": "I turn an idea into written specs, user stories and task lists with AI, using spec-driven development (Spec Kit) before any code is written."
+      },
+      {
+        "phase": "Architecture & design",
+        "detail": "I design services, data models and integrations, and document them with C4, ER and sequence diagrams that both agents and people can follow."
+      },
+      {
+        "phase": "Implementation",
+        "detail": "Coding agents implement against the spec across web, backend, mobile and AI services, and I review every change before it lands."
+      },
+      {
+        "phase": "Testing & review",
+        "detail": "Unit, integration and end-to-end tests, AI-assisted code review, small pull requests and one commit per finished change, so any bug traces to a single commit."
+      },
+      {
+        "phase": "Deployment & CI/CD",
+        "detail": "Containerized services shipped through GitHub Actions to Dokploy, Vercel, Kubernetes on GKE and serverless runners on Modal."
+      },
+      {
+        "phase": "Security & operations",
+        "detail": "Security reviews, performance passes, dependency advisories and database egress and cost tuning after launch."
+      }
+    ],
+    "aiModels": [
+      "Claude (via Claude Code)",
+      "OpenAI GPT models, including realtime voice over WebRTC",
+      "Google Gemini",
+      "Open-weight models via Hugging Face",
+      "Whisper speech-to-text",
+      "Multi-provider routing with fallback models"
+    ],
+    "agents": [
+      {
+        "kind": "Coding agents",
+        "detail": "Claude Code and Codex for implementation, refactors, audits and pull requests."
+      },
+      {
+        "kind": "Product agents",
+        "detail": "LangGraph multi-agent orchestration in SupplyMind AI, and AI mentor agents with a default fallback model in Wajehni."
+      },
+      {
+        "kind": "Automation agents",
+        "detail": "Scheduled agents that research, write weekly briefings and keep repositories, including this portfolio, up to date."
+      },
+      {
+        "kind": "Self-hosted & tool-using agents",
+        "detail": "Running and adapting open agent frameworks such as Hermes Agent, and agents connected to tools through MCP."
+      }
+    ],
+    "soloDelivery": [
+      "Full-stack web platforms with auth, billing, admin dashboards and AI features",
+      "Native Android and Flutter clients sharing one backend",
+      "AI services: RAG, speech analysis, forecasting and multi-agent workflows",
+      "Infrastructure: CI/CD, containers, self-hosted and cloud deployments"
+    ]
+  },
   "skills": {
     "languages": [
       "Python",

@@ -13,17 +13,14 @@ import {
   Mail,
   Download,
   Brain,
-  Cpu,
-  BarChart,
-  Bot,
-  LineChart,
-  MessageSquareText
+  BarChart
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import ProjectCard from "@/components/ProjectCard";
 import { projects, projectStats } from "@/data/projects";
 import ResponsiveImage from "@/components/ResponsiveImage";
+import { sdlcIcons } from "@/components/EngineeringSDLC";
 
 const Home = () => {
 
@@ -54,14 +51,11 @@ const Home = () => {
     { label: "Technologies used", value: String(projectStats.technologies) },
   ];
 
-  const skills = [
-    { name: "Data Analysis", icon: <BarChart className="w-8 h-8 text-primary" />, desc: "Insights & Visualization" },
-    { name: "Data Science", icon: <LineChart className="w-8 h-8 text-primary" />, desc: "Statistical Analysis & Mining" },
-    { name: "Machine Learning", icon: <Brain className="w-8 h-8 text-primary" />, desc: "Predictive Models & Algorithms" },
-    { name: "Deep Learning", icon: <Cpu className="w-8 h-8 text-primary" />, desc: "Neural Networks & TF/PyTorch" },
-    { name: "NLP", icon: <MessageSquareText className="w-8 h-8 text-primary" />, desc: "Text Analysis & LLMs" },
-    { name: "AI System", icon: <Bot className="w-8 h-8 text-primary" />, desc: "End-to-End AI Solutions" },
-  ];
+  // The expertise grid mirrors the SDLC phases kept in the profile data.
+  const skills = ibrahimProfile.engineering.sdlc.map((step, index) => {
+    const Icon = sdlcIcons[index] ?? Brain;
+    return { name: step.phase, icon: <Icon className="w-8 h-8 text-primary" />, desc: step.detail };
+  });
 
   const techStack = [
     { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
@@ -234,8 +228,8 @@ const Home = () => {
       <section className="py-12 sm:py-20 bg-secondary/5 overflow-x-clip">
         <div className="container mx-auto px-4 lg:px-8">
           <Reveal className="text-center mb-10 sm:mb-16">
-             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">My <span className="gradient-text">Expertise</span></h2>
-             <p className="text-sm sm:text-base text-muted-foreground">Core technical skills and areas of specialization</p>
+             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">How I <span className="gradient-text">Build Software</span></h2>
+             <p className="text-sm sm:text-base text-muted-foreground">The whole software development life cycle, run with AI models and agents</p>
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
