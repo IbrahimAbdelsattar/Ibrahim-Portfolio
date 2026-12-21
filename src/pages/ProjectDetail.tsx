@@ -9,6 +9,7 @@ import ProjectCard from "@/components/ProjectCard";
 import type { ProjectArchitecture } from "@/data/types";
 import Reveal from "@/components/Reveal";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { stripIsolates } from "@/i18n/bidi";
 import { architectureLabel, categoryLabel, projectRoleLabel, useProjects } from "@/i18n/content";
 
 const ARCHITECTURE_SECTIONS: {
@@ -38,13 +39,13 @@ const ProjectDetail = () => {
   // discoverable and linkable.
   useEffect(() => {
     if (!project) {
-      document.title = `${t.notFoundTitle}${m.meta.titleSuffix}`;
+      document.title = stripIsolates(`${t.notFoundTitle}${m.meta.titleSuffix}`);
       return;
     }
-    document.title = `${project.title}${m.meta.titleSuffix}`;
+    document.title = stripIsolates(`${project.title}${m.meta.titleSuffix}`);
     const meta = document.querySelector('meta[name="description"]');
     const previous = meta?.getAttribute("content") ?? null;
-    meta?.setAttribute("content", project.tagline);
+    meta?.setAttribute("content", stripIsolates(project.tagline));
     return () => {
       if (previous !== null) meta?.setAttribute("content", previous);
     };

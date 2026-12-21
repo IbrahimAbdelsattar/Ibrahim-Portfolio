@@ -9,7 +9,8 @@ import { MotionConfig, motion } from "framer-motion";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import { LocaleProvider, useLocale } from "./i18n/LocaleProvider";
-import { ARABIC_PREFIX } from "./i18n/locale";
+import { ARABIC_PREFIX, localizePath } from "./i18n/locale";
+import { stripIsolates } from "./i18n/bidi";
 
 const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
@@ -23,21 +24,38 @@ const queryClient = new QueryClient();
 const SITE_URL = "https://www.ibrahim-abdelsattar.cloud";
 const pageTitleKeys = ["about", "projects", "certifications", "contact"] as const;
 
+/** Points search engines at both language versions of the current page. */
+const setAlternateLinks = (neutralPath: string) => {
+  for (const hreflang of ["en", "ar", "x-default"] as const) {
+    let link = document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${hreflang}"]`);
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "alternate";
+      link.hreflang = hreflang;
+      document.head.appendChild(link);
+    }
+    link.href = `${SITE_URL}${localizePath(neutralPath, hreflang === "ar" ? "ar" : "en")}`;
+  }
+};
+
 const PageRoutes = () => {
   const location = useLocation();
-  const { m, neutralPath } = useLocale();
+  const { m, locale, neutralPath } = useLocale();
   const reducedMotion = useReducedMotionPreference();
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.href = `${SITE_URL}${location.pathname}`;
+    setAlternateLinks(neutralPath);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", locale === "ar" ? "ar_EG" : "en_US");
     if (neutralPath.startsWith("/projects/")) return;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", stripIsolates(m.meta.description));
     const section = neutralPath.split("/")[1];
     const key = pageTitleKeys.find((candidate) => candidate === section);
-    document.title = !section
+    document.title = stripIsolates(!section
       ? m.meta.homeTitle
-      : `${key ? m.meta.pageTitles[key] : m.meta.pageTitles.notFound}${m.meta.titleSuffix}`;
-  }, [location.pathname, neutralPath, m]);
+      : `${key ? m.meta.pageTitles[key] : m.meta.pageTitles.notFound}${m.meta.titleSuffix}`);
+  }, [location.pathname, neutralPath, locale, m]);
 
   return <Layout>
       <motion.div key={location.pathname} initial={reducedMotion ? false : { opacity: 0, y: 12 }}
