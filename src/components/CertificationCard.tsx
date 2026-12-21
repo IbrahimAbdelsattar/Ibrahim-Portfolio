@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { Award, Calendar, Building2 } from "lucide-react";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { format } from "@/i18n/messages";
 
 interface CertificationCardProps {
   title: string;
@@ -21,6 +23,7 @@ const CertificationCard = ({
   onClick,
 }: CertificationCardProps) => {
   const reducedMotion = useReducedMotionPreference();
+  const { m } = useLocale();
   return (
     <motion.div
       initial={reducedMotion ? false : { opacity: 0, y: 15 }}
@@ -32,7 +35,7 @@ const CertificationCard = ({
       <button
         type="button"
         onClick={onClick}
-        aria-label={`View ${title} certificate`}
+        aria-label={format(m.certifications.viewCertificate, { title })}
         className="w-full h-full text-left group rounded-3xl cursor-pointer"
       >
         <div className="h-full glass-card rounded-3xl overflow-hidden hover-glow flex flex-col">
@@ -40,7 +43,7 @@ const CertificationCard = ({
           <div className="relative h-36 sm:h-40 overflow-hidden bg-secondary/30">
             <ResponsiveImage
               src={image}
-              alt={`${title} certificate`}
+              alt={format(m.certifications.certificateAlt, { title })}
               sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="absolute inset-0 w-full h-full object-cover opacity-85 transition-all duration-700 group-hover:opacity-100"
             />

@@ -1,4 +1,3 @@
-import { ibrahimProfile } from "@/data/profile";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Briefcase, GraduationCap, Target, Code2, Sparkles, Cpu, Layers, Terminal, Cloud, ShieldCheck } from "lucide-react";
@@ -7,19 +6,26 @@ import AnimatedTabs, { AnimatedTabPanel } from "@/components/AnimatedTabs";
 import Reveal from "@/components/Reveal";
 import EngineeringSDLC from "@/components/EngineeringSDLC";
 import CrossDomain from "@/components/CrossDomain";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { useProfile } from "@/i18n/content";
 
 // Engineering areas lead; programming languages are listed last on purpose.
 const skillGroups = [
-  { value: "cloud", label: "Cloud & DevOps", icon: Cloud, items: ["Docker", "Dokploy", "Traefik", "GitHub Actions CI/CD", "Vercel", "Google Cloud (GKE, Cloud Run)", "Kubernetes", "Supabase", "Modal", "Cloudflare Workers", "Linux / VPS"] },
-  { value: "security", label: "Security", icon: ShieldCheck, items: ["Security reviews", "Row-level security (RLS)", "Rate limiting", "Secrets management", "Dependency advisories", "Clerk / JWT auth", "Signed service calls"] },
-  { value: "genai", label: "GenAI & Agents", icon: Sparkles, items: ["Generative AI", "LLMs", "RAG Systems", "LangChain", "Vector DBs (FAISS/Chroma)", "Hugging Face", "BERT", "Transformers", "Librosa (Audio AI)", "LangGraph", "Claude Code", "Codex", "MCP"] },
-  { value: "ml", label: "Machine Learning", icon: Layers, items: ["Deep Learning", "Machine Learning", "PyTorch", "TensorFlow", "Scikit-Learn", "XGBoost", "LightGBM", "Computer Vision", "OpenCV"] },
-  { value: "dataops", label: "Data & MLOps", icon: Terminal, items: ["Pandas", "NumPy", "Power BI", "Matplotlib", "Seaborn", "FastAPI", "Flask", "Streamlit", "Git/GitHub", "PostgreSQL"] },
-  { value: "languages", label: "Languages", icon: Code2, items: ["Python", "SQL", "TypeScript", "JavaScript", "Kotlin", "Dart", "C++", "Java", "R"] },
-];
+  { value: "cloud", icon: Cloud, items: ["Docker", "Dokploy", "Traefik", "GitHub Actions CI/CD", "Vercel", "Google Cloud (GKE, Cloud Run)", "Kubernetes", "Supabase", "Modal", "Cloudflare Workers", "Linux / VPS"] },
+  { value: "security", icon: ShieldCheck, items: ["Security reviews", "Row-level security (RLS)", "Rate limiting", "Secrets management", "Dependency advisories", "Clerk / JWT auth", "Signed service calls"] },
+  { value: "genai", icon: Sparkles, items: ["Generative AI", "LLMs", "RAG Systems", "LangChain", "Vector DBs (FAISS/Chroma)", "Hugging Face", "BERT", "Transformers", "Librosa (Audio AI)", "LangGraph", "Claude Code", "Codex", "MCP"] },
+  { value: "ml", icon: Layers, items: ["Deep Learning", "Machine Learning", "PyTorch", "TensorFlow", "Scikit-Learn", "XGBoost", "LightGBM", "Computer Vision", "OpenCV"] },
+  { value: "dataops", icon: Terminal, items: ["Pandas", "NumPy", "Power BI", "Matplotlib", "Seaborn", "FastAPI", "Flask", "Streamlit", "Git/GitHub", "PostgreSQL"] },
+  { value: "languages", icon: Code2, items: ["Python", "SQL", "TypeScript", "JavaScript", "Kotlin", "Dart", "C++", "Java", "R"] },
+] as const;
 
 const About = () => {
-  const [activeSkillTab, setActiveSkillTab] = useState(skillGroups[0].value);
+  const { m, locale } = useLocale();
+  const t = m.about;
+  const ibrahimProfile = useProfile();
+  const [activeSkillTab, setActiveSkillTab] = useState<string>(skillGroups[0].value);
+  // Columns swap sides in RTL, so they slide in from their own edge.
+  const edge = locale === "ar" ? -1 : 1;
   return (
     <>
       <section className="py-12 sm:py-20 overflow-x-clip">
@@ -36,10 +42,10 @@ const About = () => {
               <span>{ibrahimProfile.title}</span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 text-balance">
-              About <span className="gradient-text">Ibrahim Abdelsattar</span>
+              {t.titleLead} <span className="gradient-text">{t.titleAccent}</span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-              A software engineer who owns the whole product: I turn an idea into requirements, architecture, code, tests and a running, secured deployment, with AI models and agents doing a large share of the work under my direction.
+              {t.intro}
             </p>
           </motion.div>
 
@@ -47,7 +53,7 @@ const About = () => {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 mb-12 sm:mb-20">
             {/* Left Column: Work Experience */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -30 * edge }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -55,7 +61,7 @@ const About = () => {
             >
               <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
                 <Briefcase className="w-6 h-6 text-primary" />
-                Work Experience
+                {t.workExperience}
               </h2>
               <div className="space-y-6">
                 {ibrahimProfile.experiences.map((job, index) => (
@@ -91,7 +97,7 @@ const About = () => {
 
             {/* Right Column: Bio & Core Focus */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 30 * edge }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -105,35 +111,25 @@ const About = () => {
                       <Cpu className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-semibold text-foreground">How I Work</h2>
-                      <p className="text-primary text-sm font-medium">Software Engineering, not a single stack</p>
+                      <h2 className="text-xl font-semibold text-foreground">{t.howIWork}</h2>
+                      <p className="text-primary text-sm font-medium">{t.howIWorkTagline}</p>
                     </div>
                   </div>
                   <div className="text-muted-foreground leading-relaxed space-y-4 text-sm md:text-base ">
                     <p>
-                      I describe myself as a <strong className="text-foreground">Software Engineer</strong> rather than a framework or language specialist. The language is a detail of the job; what I deliver is a working product: web platforms, mobile apps, AI services and the infrastructure that keeps them running.
+                      {t.howIWorkLead1} <strong className="text-foreground">{t.howIWorkRole}</strong>{t.howIWorkBody1}
                     </p>
 
-                    <h3 className="text-foreground font-semibold text-base mt-4 mb-2">What that looks like in practice:</h3>
+                    <h3 className="text-foreground font-semibold text-base mt-4 mb-2">{t.practiceTitle}</h3>
                     <ul className="space-y-2">
-                      <li className="flex gap-2">
-                        <span className="text-primary font-bold">🔹</span>
-                        <div>
-                          <strong className="text-foreground">Whole lifecycle, often solo:</strong> I write the spec, design the system, build the frontend, backend and data layer, test it, deploy it and keep it secure, without needing a separate team for each step.
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="text-primary font-bold">🔹</span>
-                        <div>
-                          <strong className="text-foreground">AI-native delivery:</strong> I plan and review while coding agents implement, using spec-driven development, small reviewable pull requests and one commit per finished change.
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="text-primary font-bold">🔹</span>
-                        <div>
-                          <strong className="text-foreground">Complex systems, not demos:</strong> Products like Wajehni, VoxMind and SupplyMind AI combine auth, billing, AI agents, sandboxed code execution, mobile clients and multi-service deployments.
-                        </div>
-                      </li>
+                      {t.practice.map((item) => (
+                        <li key={item.title} className="flex gap-2">
+                          <span className="text-primary font-bold">🔹</span>
+                          <div>
+                            <strong className="text-foreground">{item.title}</strong> {item.text}
+                          </div>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -144,21 +140,15 @@ const About = () => {
                 <div className="glass-card rounded-xl p-5 sm:p-6 hover-glow ">
                   <h3 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2 ">
                     <Target className="w-6 h-6 text-primary" />
-                    Why Work With Me?
+                    {t.whyTitle}
                   </h3>
                   <div className="space-y-3 text-sm ">
-                    <div className="flex gap-3">
-                      <span className="text-primary">✔️</span>
-                      <p className="text-muted-foreground"><strong className="text-foreground">Production, not prototypes:</strong> Containerized services, CI/CD, migrations, monitoring and rollback-friendly commits.</p>
-                    </div>
-                    <div className="flex gap-3">
-                      <span className="text-primary">✔️</span>
-                      <p className="text-muted-foreground"><strong className="text-foreground">Speed with AI:</strong> Agents handle the volume of the work, so a full feature, from spec to deployed and reviewed, moves fast without skipping tests or review.</p>
-                    </div>
-                    <div className="flex gap-3">
-                      <span className="text-primary">✔️</span>
-                      <p className="text-muted-foreground"><strong className="text-foreground">One owner, end to end:</strong> Product, architecture, code, cloud, DevOps and security handled by one person who understands how they fit together.</p>
-                    </div>
+                    {t.why.map((item) => (
+                      <div key={item.title} className="flex gap-3">
+                        <span className="text-primary">✔️</span>
+                        <p className="text-muted-foreground"><strong className="text-foreground">{item.title}</strong> {item.text}</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -179,7 +169,7 @@ const About = () => {
             className="mb-12 sm:mb-20"
           >
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground text-center mb-8 sm:mb-12">
-              Education
+              {t.education}
             </h2>
             <div className="card-surface max-w-3xl mx-auto">
               <div className="glass-card rounded-2xl p-5 sm:p-8 flex flex-col sm:flex-row items-start gap-4 sm:gap-6 hover-glow ">
@@ -187,12 +177,12 @@ const About = () => {
                   <GraduationCap className="w-7 h-7 sm:w-8 sm:h-8 text-primary" />
                 </div>
                 <div className=" min-w-0">
-                  <h3 className="text-lg sm:text-xl font-bold text-foreground">MTI University</h3>
-                  <p className="text-primary font-medium text-sm sm:text-base">Bachelor of Computer Science & Artificial Intelligence</p>
+                  <h3 className="text-lg sm:text-xl font-bold text-foreground">{t.educationSchool}</h3>
+                  <p className="text-primary font-medium text-sm sm:text-base">{ibrahimProfile.education.degree}</p>
                   <div className="flex flex-wrap gap-2 sm:gap-4 mt-3 text-xs sm:text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1 font-semibold text-foreground"><Target className="w-4 h-4 text-primary"/> GPA 3.5 / 4.0</span>
-                    <span className="flex items-center gap-1"><Briefcase className="w-4 h-4"/> Oct 2023 - Expected 2027</span>
-                    <span className="flex items-center gap-1">📍 Cairo, Egypt</span>
+                    <span className="flex items-center gap-1 font-semibold text-foreground"><Target className="w-4 h-4 text-primary"/> {t.gpaLabel} {ibrahimProfile.education.gpa}</span>
+                    <span className="flex items-center gap-1"><Briefcase className="w-4 h-4"/> {ibrahimProfile.education.period}</span>
+                    <span className="flex items-center gap-1">📍 {ibrahimProfile.location}</span>
                   </div>
                 </div>
               </div>
@@ -202,14 +192,14 @@ const About = () => {
           {/* Skills Section */}
           <Reveal className="mb-8 sm:mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground text-center mb-6 sm:mb-8">
-              Tools & <span className="gradient-text">Technologies</span>
+              {t.toolsLead} <span className="gradient-text">{t.toolsAccent}</span>
             </h2>
 
             <div className="max-w-3xl mx-auto">
               <AnimatedTabs
                 id="about-skills"
-                ariaLabel="Browse skills by category"
-                tabs={skillGroups.map(({ value, label }) => ({ value, label }))}
+                ariaLabel={t.skillsTabsLabel}
+                tabs={skillGroups.map(({ value }) => ({ value, label: t.skillGroups[value] }))}
                 value={activeSkillTab}
                 onChange={setActiveSkillTab}
               />
@@ -222,11 +212,11 @@ const About = () => {
                   >
                     <h3 className="text-base sm:text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
                       <group.icon className="w-5 h-5 text-primary" />
-                      {group.label}
+                      {t.skillGroups[group.value]}
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {group.items.map((skill, index) => (
-                        <SkillBadge key={skill} name={skill} index={index} />
+                        <SkillBadge key={skill} name={t.skillNames[skill] ?? skill} index={index} />
                       ))}
                     </div>
                   </AnimatedTabPanel>

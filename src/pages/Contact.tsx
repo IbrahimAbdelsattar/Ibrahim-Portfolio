@@ -5,9 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 const Contact = () => {
   const { toast } = useToast();
+  const { m, locale } = useLocale();
+  const t = m.contact;
+  const edge = locale === "ar" ? -1 : 1;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -44,16 +48,16 @@ const Contact = () => {
       });
 
       toast({
-        title: "Request submitted",
-        description: "Thank you for reaching out. You can also contact me directly by email.",
+        title: t.successTitle,
+        description: t.successText,
       });
 
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       console.error("Error sending message:", error);
       toast({
-        title: "Error",
-        description: "Something went wrong. Please try again later.",
+        title: t.errorTitle,
+        description: t.errorText,
         variant: "destructive",
       });
     } finally {
@@ -64,7 +68,7 @@ const Contact = () => {
   const contactInfo = [
     {
       icon: Mail,
-      label: "Email",
+      label: t.emailLabel,
       value: "ibrahimabdelsattar042@gmail.com",
       href: "mailto:ibrahimabdelsattar042@gmail.com",
     },
@@ -94,33 +98,33 @@ const Contact = () => {
             className="text-center mb-10 sm:mb-16"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4">
-              Get In <span className="gradient-text">Touch</span>
+              {t.titleLead} <span className="gradient-text">{t.titleAccent}</span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-              Have a project in mind or want to collaborate? Feel free to reach out!
+              {t.intro}
             </p>
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 max-w-6xl mx-auto">
             {/* Contact Form */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -30 * edge }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
               <div className="card-surface">
                 <div className="glass-card rounded-2xl p-5 sm:p-8 ">
-                  <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-5 sm:mb-6 ">Send a Message</h2>
+                  <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-5 sm:mb-6 ">{t.formTitle}</h2>
                   <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6 ">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                        Your Name
+                        {t.name}
                       </label>
                       <Input
                         id="name"
                         type="text"
-                        placeholder="John Doe"
+                        placeholder={t.namePlaceholder}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         required
@@ -129,12 +133,12 @@ const Contact = () => {
                     </div>
                     <div>
                       <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                        Your Email
+                        {t.email}
                       </label>
                       <Input
                         id="email"
                         type="email"
-                        placeholder="john@example.com"
+                        placeholder={t.emailPlaceholder}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         required
@@ -143,11 +147,11 @@ const Contact = () => {
                     </div>
                     <div>
                       <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                        Message
+                        {t.message}
                       </label>
                       <Textarea
                         id="message"
-                        placeholder="Tell me about your project..."
+                        placeholder={t.messagePlaceholder}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         required
@@ -163,10 +167,10 @@ const Contact = () => {
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? (
-                        "Sending..."
+                        t.sending
                       ) : (
                         <>
-                          Send Message
+                          {t.send}
                           <Send className="w-5 h-5" />
                         </>
                       )}
@@ -178,7 +182,7 @@ const Contact = () => {
 
             {/* Contact Info */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 30 * edge }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -186,7 +190,7 @@ const Contact = () => {
             >
               <div className="card-surface">
                 <div className="glass-card rounded-2xl p-5 sm:p-8 ">
-                  <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-5 sm:mb-6 ">Contact Information</h2>
+                  <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-5 sm:mb-6 ">{t.infoTitle}</h2>
                   <div className="space-y-4 ">
                     {contactInfo.map((item, index) => (
                       <motion.a
@@ -221,12 +225,12 @@ const Contact = () => {
                       <MapPin className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <div className="text-sm text-muted-foreground">Location</div>
-                      <div className="font-medium text-foreground">Egypt</div>
+                      <div className="text-sm text-muted-foreground">{t.location}</div>
+                      <div className="font-medium text-foreground">{t.locationValue}</div>
                     </div>
                   </div>
                   <p className="text-muted-foreground text-sm ">
-                    Available for remote work and collaborations worldwide.
+                    {t.availability}
                   </p>
                 </div>
               </div>

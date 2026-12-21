@@ -5,27 +5,30 @@ import { ArrowLeft, ExternalLink, Github, Lock, Layers, Cpu, Database, Boxes, Pl
 import ProjectCover from "@/components/project/ProjectCover";
 import TechBadge from "@/components/project/TechBadge";
 import ProjectStatusBadge from "@/components/project/ProjectStatusBadge";
-import { getProjectBySlug, projects } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import type { ProjectArchitecture } from "@/data/types";
 import Reveal from "@/components/Reveal";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { architectureLabel, categoryLabel, projectRoleLabel, useProjects } from "@/i18n/content";
 
 const ARCHITECTURE_SECTIONS: {
   key: keyof ProjectArchitecture;
-  label: string;
   icon: typeof Layers;
 }[] = [
-  { key: "frontend", label: "Frontend", icon: Layers },
-  { key: "backend", label: "Backend", icon: Boxes },
-  { key: "ai", label: "AI / ML", icon: Cpu },
-  { key: "database", label: "Data", icon: Database },
-  { key: "infrastructure", label: "Infrastructure", icon: Boxes },
-  { key: "integrations", label: "Integrations", icon: Plug },
+  { key: "frontend", icon: Layers },
+  { key: "backend", icon: Boxes },
+  { key: "ai", icon: Cpu },
+  { key: "database", icon: Database },
+  { key: "infrastructure", icon: Boxes },
+  { key: "integrations", icon: Plug },
 ];
 
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
-  const project = slug ? getProjectBySlug(slug) : undefined;
+  const { m, locale, to } = useLocale();
+  const t = m.projectDetail;
+  const projects = useProjects();
+  const project = slug ? projects.find((candidate) => candidate.id === slug) : undefined;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -35,31 +38,31 @@ const ProjectDetail = () => {
   // discoverable and linkable.
   useEffect(() => {
     if (!project) {
-      document.title = "Project not found — Ibrahim Abdelsattar";
+      document.title = `${t.notFoundTitle}${m.meta.titleSuffix}`;
       return;
     }
-    document.title = `${project.title} — Ibrahim Abdelsattar`;
+    document.title = `${project.title}${m.meta.titleSuffix}`;
     const meta = document.querySelector('meta[name="description"]');
     const previous = meta?.getAttribute("content") ?? null;
     meta?.setAttribute("content", project.tagline);
     return () => {
       if (previous !== null) meta?.setAttribute("content", previous);
     };
-  }, [project]);
+  }, [project, t, m]);
 
   if (!project) {
     return (
       <>
         <div className="container mx-auto px-4 lg:px-8 py-24 text-center">
-          <h1 className="text-3xl font-bold text-foreground mb-4">Project not found</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-4">{t.notFoundTitle}</h1>
           <p className="text-muted-foreground mb-8">
-            That project is not in the archive. It may have been renamed or removed.
+            {t.notFoundText}
           </p>
           <Link
-            to="/projects"
+            to={to("/projects")}
             className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 font-medium bg-primary text-primary-foreground hover:bg-primary/90"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to all projects
+            <ArrowLeft className="w-4 h-4" /> {t.backToAll}
           </Link>
         </div>
       </>
@@ -76,17 +79,17 @@ const ProjectDetail = () => {
       <article className="py-10 sm:py-16 overflow-x-clip">
         <div className="container mx-auto px-4 lg:px-8 max-w-5xl">
           <Link
-            to="/projects"
+            to={to("/projects")}
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            All projects
+            {t.allProjects}
           </Link>
 
           <header className="mb-10">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <ProjectStatusBadge status={project.status} />
-              <span className="text-xs font-medium text-primary/80">{project.category}</span>
+              <span className="text-xs font-medium text-primary/80">{categoryLabel(project.category, locale)}</span>
               <span className="text-xs text-muted-foreground">{project.year}</span>
             </div>
 
@@ -96,7 +99,7 @@ const ProjectDetail = () => {
             <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed">
               {project.tagline}
             </p>
-            <p className="font-mono text-xs text-muted-foreground mt-4 break-all">{project.repository}</p>
+            <p dir="ltr" className="font-mono text-xs text-muted-foreground mt-4 break-all text-start">{project.repository}</p>
 
             <div className="flex flex-wrap gap-3 mt-6">
               {project.liveUrl && (
@@ -107,7 +110,7 @@ const ProjectDetail = () => {
                   className="inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
                 >
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                  Live product
+                  {t.liveProduct}
                 </a>
               )}
               {project.githubUrl && (
@@ -118,13 +121,13 @@ const ProjectDetail = () => {
                   className="inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 font-medium border border-primary/40 text-primary hover:bg-primary/10 transition-all"
                 >
                   <Github className="w-4 h-4" aria-hidden="true" />
-                  Source code
+                  {t.sourceCode}
                 </a>
               )}
               {project.sourcePrivate && (
                 <span className="inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 font-medium border border-border text-muted-foreground">
                   <Lock className="w-4 h-4" aria-hidden="true" />
-                  Source kept private
+                  {t.sourcePrivate}
                 </span>
               )}
             </div>
@@ -132,9 +135,9 @@ const ProjectDetail = () => {
 
           {project.upstreamUrl && <Reveal>
             <section className="glass-card rounded-2xl p-5 mb-8">
-              <h2 className="text-sm font-semibold mb-2">Upstream project</h2>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3">This repository is a fork. Original authorship belongs to the upstream project and its contributors.</p>
-              <a href={project.upstreamUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-primary hover:underline break-all">
+              <h2 className="text-sm font-semibold mb-2">{t.upstreamTitle}</h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">{t.upstreamText}</p>
+              <a href={project.upstreamUrl} target="_blank" rel="noopener noreferrer" dir="ltr" className="inline-flex items-center gap-2 text-sm text-primary hover:underline break-all">
                 {project.upstreamUrl.replace("https://github.com/", "")} <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
             </section>
@@ -155,8 +158,8 @@ const ProjectDetail = () => {
               <div className="flex items-center gap-3 glass-card rounded-2xl px-5 py-4 mb-10">
                 <User className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
                 <p className="text-sm text-muted-foreground">
-                  <span className="text-foreground font-medium">Role: </span>
-                  {project.role}
+                  <span className="text-foreground font-medium">{t.role} </span>
+                  {projectRoleLabel(project.role, locale)}
                 </p>
               </div>
             </Reveal>
@@ -165,7 +168,7 @@ const ProjectDetail = () => {
           {project.problem && (
             <Reveal>
               <section className="mb-10">
-                <h2 className="text-xl font-bold text-foreground mb-3">The problem</h2>
+                <h2 className="text-xl font-bold text-foreground mb-3">{t.problem}</h2>
                 <p className="text-muted-foreground leading-relaxed">{project.problem}</p>
               </section>
             </Reveal>
@@ -173,7 +176,7 @@ const ProjectDetail = () => {
 
           <Reveal>
             <section className="mb-10">
-              <h2 className="text-xl font-bold text-foreground mb-3">Overview</h2>
+              <h2 className="text-xl font-bold text-foreground mb-3">{t.overview}</h2>
               <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
                 {project.description}
               </p>
@@ -183,7 +186,7 @@ const ProjectDetail = () => {
           {project.highlights.length > 0 && (
             <Reveal>
               <section className="mb-10">
-                <h2 className="text-xl font-bold text-foreground mb-4">Key capabilities</h2>
+                <h2 className="text-xl font-bold text-foreground mb-4">{t.capabilities}</h2>
                 <ul className="space-y-3">
                   {project.highlights.map((highlight) => (
                     <li key={highlight} className="flex gap-3">
@@ -202,16 +205,16 @@ const ProjectDetail = () => {
           {Object.keys(architecture).length > 0 && (
             <Reveal>
               <section className="mb-10">
-                <h2 className="text-xl font-bold text-foreground mb-4">Architecture</h2>
+                <h2 className="text-xl font-bold text-foreground mb-4">{t.architecture}</h2>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  {ARCHITECTURE_SECTIONS.map(({ key, label, icon: Icon }) => {
+                  {ARCHITECTURE_SECTIONS.map(({ key, icon: Icon }) => {
                     const items = architecture[key];
                     if (!items?.length) return null;
                     return (
                       <div key={key} className="glass-card rounded-2xl p-5">
                         <div className="flex items-center gap-2 mb-3">
                           <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
-                          <h3 className="text-sm font-semibold text-foreground">{label}</h3>
+                          <h3 className="text-sm font-semibold text-foreground">{t.architectureSections[key]}</h3>
                         </div>
                         <ul className="space-y-1.5">
                           {items.map((item) => (
@@ -219,7 +222,7 @@ const ProjectDetail = () => {
                               key={item}
                               className="text-sm text-muted-foreground before:content-['·'] before:mr-2 before:text-primary"
                             >
-                              {item}
+                              {architectureLabel(item, locale)}
                             </li>
                           ))}
                         </ul>
@@ -233,7 +236,7 @@ const ProjectDetail = () => {
 
           <Reveal>
             <section className="mb-10">
-              <h2 className="text-xl font-bold text-foreground mb-4">Technology</h2>
+              <h2 className="text-xl font-bold text-foreground mb-4">{t.technology}</h2>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
                   <TechBadge key={tech} tech={tech} />
@@ -245,7 +248,7 @@ const ProjectDetail = () => {
           {project.relatedRepos && project.relatedRepos.length > 0 && (
             <Reveal>
               <section className="mb-10">
-                <h2 className="text-xl font-bold text-foreground mb-4">Related repositories</h2>
+                <h2 className="text-xl font-bold text-foreground mb-4">{t.relatedRepos}</h2>
                 <ul className="space-y-2">
                   {project.relatedRepos.map((repo) => (
                     <li
@@ -253,7 +256,7 @@ const ProjectDetail = () => {
                       className="glass-card rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-foreground break-words">
+                        <p dir="ltr" className="text-sm font-medium text-foreground break-words text-start">
                           {repo.slug}
                         </p>
                         <p className="text-xs text-muted-foreground">{repo.role}</p>
@@ -266,12 +269,12 @@ const ProjectDetail = () => {
                           className="shrink-0 inline-flex items-center gap-1.5 text-xs text-primary hover:underline"
                         >
                           <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                          View
+                          {t.view}
                         </a>
                       ) : (
                         <span className="shrink-0 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                          Private
+                          {t.private}
                         </span>
                       )}
                     </li>
@@ -283,29 +286,29 @@ const ProjectDetail = () => {
 
           <nav className="flex flex-wrap justify-between items-center gap-4 pt-8 border-t border-border/40">
             <Link
-              to="/projects"
+              to={to("/projects")}
               className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              Back to all projects
+              {t.backToAll}
             </Link>
             <Link
-              to="/contact"
+              to={to("/contact")}
               className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
             >
-              Want something like this built? Get in touch
+              {t.contactCta}
             </Link>
           </nav>
 
           {project.notes?.length > 0 && <Reveal className="mt-10">
             <section className="glass-card rounded-2xl p-5 sm:p-6">
-              <h2 className="text-lg font-semibold mb-3">Project notes</h2>
+              <h2 className="text-lg font-semibold mb-3">{t.notes}</h2>
               <ul className="space-y-3 text-sm text-muted-foreground leading-relaxed">{project.notes.map((note) => <li key={note}>{note}</li>)}</ul>
             </section>
           </Reveal>}
 
           {relatedProjects.length > 0 && <section className="mt-16">
-            <h2 className="text-2xl font-semibold tracking-tight mb-6">Keep exploring</h2>
+            <h2 className="text-2xl font-semibold tracking-tight mb-6">{t.keepExploring}</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{relatedProjects.map((related, index) => <ProjectCard key={related.id} {...related} index={index} />)}</div>
           </section>}
         </div>

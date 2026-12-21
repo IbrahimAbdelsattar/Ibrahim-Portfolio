@@ -3,14 +3,19 @@ import { motion } from "framer-motion";
 import CertificationCard from "@/components/CertificationCard";
 import CertificationModal from "@/components/CertificationModal";
 
-import { certifications } from "@/data";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { useCertifications, type Certification } from "@/i18n/content";
 
 const Certifications = () => {
-  const [selectedCert, setSelectedCert] = useState<typeof certifications[0] | null>(null);
+  const { m } = useLocale();
+  const certifications = useCertifications();
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  // Track the selection by position so switching language keeps the same certificate open.
+  const selectedCert: Certification | null = selectedIndex === null ? null : certifications[selectedIndex] ?? null;
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleCertClick = (cert: typeof certifications[0]) => {
-    setSelectedCert(cert);
+  const handleCertClick = (index: number) => {
+    setSelectedIndex(index);
     setIsModalOpen(true);
   };
 
@@ -26,11 +31,10 @@ const Certifications = () => {
             className="text-center mb-10 sm:mb-16"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 text-balance">
-              My <span className="gradient-text">Certifications</span>
+              {m.certifications.titleLead} <span className="gradient-text">{m.certifications.titleAccent}</span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-              Professional certifications and courses that have enhanced my expertise 
-              in AI, machine learning, and data science
+              {m.certifications.intro}
             </p>
           </motion.div>
 
@@ -38,10 +42,10 @@ const Certifications = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
             {certifications.map((cert, index) => (
               <CertificationCard 
-                key={cert.title} 
+                key={cert.image} 
                 {...cert} 
                 index={index} 
-                onClick={() => handleCertClick(cert)}
+                onClick={() => handleCertClick(index)}
               />
             ))}
           </div>

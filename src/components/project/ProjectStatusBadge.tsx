@@ -1,4 +1,6 @@
 import { type ProjectStatus } from "@/data/types";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { statusLabel } from "@/i18n/content";
 
 const STATUS_STYLES: Record<ProjectStatus, string> = {
   Production: "border-primary/50 bg-primary/15 text-primary",
@@ -15,12 +17,15 @@ interface ProjectStatusBadgeProps {
   className?: string;
 }
 
-export const ProjectStatusBadge = ({ status, className = "" }: ProjectStatusBadgeProps) => (
+export const ProjectStatusBadge = ({ status, className = "" }: ProjectStatusBadgeProps) => {
+  const { locale } = useLocale();
+  return (
   <span
     className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium leading-tight ${STATUS_STYLES[status]} ${className}`}
   >
-    {status}
+    {statusLabel(status, locale)}
   </span>
-);
+  );
+};
 
 export default ProjectStatusBadge;

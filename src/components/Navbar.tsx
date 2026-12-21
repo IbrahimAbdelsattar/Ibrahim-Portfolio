@@ -3,21 +3,43 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Brain, Sun, Moon } from "lucide-react";
+import { Menu, X, Brain, Sun, Moon, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { localizePath } from "@/i18n/locale";
 
-const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Projects", path: "/projects" },
-  { name: "Certifications", path: "/certifications" },
-  { name: "Contact", path: "/contact" },
-];
+const navPaths = [
+  { key: "home", path: "/" },
+  { key: "about", path: "/about" },
+  { key: "projects", path: "/projects" },
+  { key: "certifications", path: "/certifications" },
+  { key: "contact", path: "/contact" },
+] as const;
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { m, locale, to, neutralPath } = useLocale();
+  const navLinks = navPaths.map(({ key, path }) => ({ name: m.nav[key], path }));
+  const isActive = (path: string) =>
+    neutralPath === path || (path === "/projects" && neutralPath.startsWith("/projects/"));
+  // The switch keeps the visitor on the same page, filters included.
+  const otherLocale = locale === "ar" ? "en" : "ar";
+  const switchHref = localizePath(`${neutralPath}${location.search}${location.hash}`, otherLocale);
+  const languageSwitch = (className: string, compact = false) => (
+    <Link
+      to={switchHref}
+      hrefLang={otherLocale}
+      lang={otherLocale}
+      aria-label={m.nav.switchLanguageAria}
+      title={m.nav.switchLanguageAria}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/30 text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors ${className}`}
+    >
+      <Languages className="w-4 h-4" aria-hidden="true" />
+      <span>{compact ? m.nav.switchLanguageShort : m.nav.switchLanguage}</span>
+    </Link>
+  );
   const desktop = useMediaQuery("(min-width: 1024px)");
   const reducedMotion = useReducedMotionPreference();
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -101,11 +123,11 @@ const Navbar = () => {
       <div className="container mx-auto px-4 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group min-h-[44px]" aria-label="Go to home">
+          <Link to={to("/")} className="flex items-center gap-2 group min-h-[44px]" aria-label={m.nav.goHome}>
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center group-hover:shadow-[0_0_20px_hsl(var(--primary)/0.3)] transition-all duration-300">
               <Brain className="w-5 h-5 text-primary" />
             </div>
-            <span className="font-semibold text-base sm:text-lg text-foreground">Ibrahim</span>
+            <span className="font-semibold text-base sm:text-lg text-foreground">{m.nav.brand}</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -113,15 +135,15 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <Link
                 key={link.path}
-                to={link.path}
-                aria-current={(location.pathname === link.path || (link.path === "/projects" && location.pathname.startsWith("/projects/"))) ? "page" : undefined}
+                to={to(link.path)}
+                aria-current={isActive(link.path) ? "page" : undefined}
                 className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-lg ${
-                  (location.pathname === link.path || (link.path === "/projects" && location.pathname.startsWith("/projects/")))
+                  isActive(link.path)
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {(location.pathname === link.path || (link.path === "/projects" && location.pathname.startsWith("/projects/"))) && (
+                {isActive(link.path) && (
                   <motion.div
                     layoutId="navbar-indicator"
                     className="absolute inset-0 bg-primary/10 rounded-lg border border-primary/20"
@@ -132,13 +154,15 @@ const Navbar = () => {
               </Link>
             ))}
             
+            {languageSwitch("ms-2 h-10 px-4")}
+
             {/* Theme Toggle Button (Desktop) */}
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              aria-label="Toggle theme"
-              className="ml-2 relative overflow-hidden rounded-full hover:bg-primary/10 hover:text-primary transition-colors duration-300"
+              aria-label={m.nav.toggleTheme}
+              className="ms-1 relative overflow-hidden rounded-full hover:bg-primary/10 hover:text-primary transition-colors duration-300"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -156,11 +180,12 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-1 sm:gap-2 lg:hidden">
+            {languageSwitch("min-h-[44px] min-w-[44px] px-3", true)}
             <Button
                 variant="ghost"
                 size="icon"
                 onClick={toggleTheme}
-                aria-label="Toggle theme"
+                aria-label={m.nav.toggleTheme}
                 className="rounded-full hover:bg-primary/10 hover:text-primary min-h-[44px] min-w-[44px]"
               >
                  <AnimatePresence mode="wait">
@@ -181,7 +206,7 @@ const Navbar = () => {
               size="icon"
               onClick={() => setIsOpen(!isOpen)}
               ref={menuButton}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-label={isOpen ? m.nav.closeMenu : m.nav.openMenu}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
               className="min-h-[44px] min-w-[44px]"
@@ -213,10 +238,10 @@ const Navbar = () => {
                   transition={{ duration: 0.15 }}
                 >
                   <Link
-                    to={link.path}
-                    aria-current={location.pathname === link.path ? "page" : undefined}
+                    to={to(link.path)}
+                    aria-current={isActive(link.path) ? "page" : undefined}
                     className={`block px-4 py-3.5 min-h-[48px] flex items-center rounded-xl text-[15px] font-medium transition-colors ${
-                      (location.pathname === link.path || (link.path === "/projects" && location.pathname.startsWith("/projects/")))
+                      isActive(link.path)
                         ? "bg-primary/10 text-primary border border-primary/20"
                         : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                     }`}
