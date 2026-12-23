@@ -95,7 +95,8 @@ const IbrahimChatbot = ({ isOpen, onClose, onLocaleChange }: ChatProps) => {
       presentation.stop();
       // Retain partial text for reading, but exclude this failed turn from future context.
       const notice = error instanceof ChatServiceError
-        ? error.code === "PROVIDER_RATE_LIMITED" ? chatUi[nextLocale].rateLimited : chatUi[nextLocale].busy
+        ? { PROVIDER_BUSY: chatUi[nextLocale].busy, PROVIDER_RATE_LIMITED: chatUi[nextLocale].rateLimited,
+          VISITOR_RATE_LIMITED: chatUi[nextLocale].visitorLimited }[error.code]
         : chatUi[nextLocale].unavailable;
       showReply(partialText ? `${partialText}\n\n${notice}` : notice, true);
     } finally {

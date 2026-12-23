@@ -126,7 +126,6 @@ export const projects: Project[] = [
       ]
     },
     "sourcePrivate": true,
-    "liveUrl": "https://wajehni-academy-843213893012.europe-west1.run.app",
     "image": "/project-images/wajehni-ai.jpg",
     "repository": "Nexus_Academy",
     "sourceKind": "project"
@@ -543,7 +542,6 @@ export const projects: Project[] = [
       "Motion"
     ],
     "sourcePrivate": true,
-    "liveUrl": "https://neuronix-843213893012.europe-west1.run.app",
     "image": "/project-images/dawrly-platform.jpg",
     "repository": "neuronix",
     "sourceKind": "project"

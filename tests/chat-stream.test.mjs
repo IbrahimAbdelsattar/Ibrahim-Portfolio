@@ -152,7 +152,7 @@ test('upstream rate limits stay 429 with Retry-After and are not blindly retried
   assert.ok(!JSON.stringify(body).includes('private-upstream-sentinel'));
 });
 
-test('requests from the same IP have no local quota and accept larger questions and previous replies', async () => {
+test('a long conversation from one visitor stays under the limit and accepts larger questions and previous replies', async () => {
   let calls = 0;
   globalThis.fetch = async (_, options) => {
     calls++;

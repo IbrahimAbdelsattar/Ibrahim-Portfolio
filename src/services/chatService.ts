@@ -10,9 +10,12 @@ export interface ChatMessage {
   isError?: boolean;
 }
 
+const chatErrorCodes = ["PROVIDER_BUSY", "PROVIDER_RATE_LIMITED", "VISITOR_RATE_LIMITED"] as const;
+export type ChatErrorCode = (typeof chatErrorCodes)[number];
+
 export class ChatServiceError extends Error {
-  readonly code: "PROVIDER_BUSY" | "PROVIDER_RATE_LIMITED";
-  constructor(code: "PROVIDER_BUSY" | "PROVIDER_RATE_LIMITED") {
+  readonly code: ChatErrorCode;
+  constructor(code: ChatErrorCode) {
     super("The AI provider is temporarily unavailable");
     this.name = "ChatServiceError";
     this.code = code;
@@ -49,7 +52,7 @@ export async function sendChatMessage(
     });
     if (!response.ok) {
       const error = await response.json().catch(() => null);
-      if (error?.code === "PROVIDER_BUSY" || error?.code === "PROVIDER_RATE_LIMITED") throw new ChatServiceError(error.code);
+      if (chatErrorCodes.includes(error?.code)) throw new ChatServiceError(error.code);
       throw new Error("The AI service is unavailable. Please try again later.");
     }
     if (response.headers.get("content-type")?.includes("text/event-stream") && response.body) {

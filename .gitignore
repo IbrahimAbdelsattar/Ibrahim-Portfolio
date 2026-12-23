@@ -28,3 +28,6 @@ dist-ssr
 public/optimized/
 public/assets/
 .env*
+
+# Python bytecode
+__pycache__/

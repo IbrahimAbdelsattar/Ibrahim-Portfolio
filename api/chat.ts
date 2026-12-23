@@ -2,10 +2,13 @@ import { buildAssistantContext, IBRAHIM_SYSTEM_PROMPT } from "../src/data/ibrahi
 import type { ConversationTurn } from "../src/data/ibrahimKnowledge.ts";
 import { readSseData } from "../src/lib/sse.ts";
 import { CHAT_HISTORY_CHARS, CHAT_HISTORY_TURNS, CHAT_MAX_MESSAGE_CHARS, CHAT_MAX_OUTPUT_TOKENS,
-  CHAT_MAX_REQUEST_BYTES, CHAT_PROVIDER_TIMEOUT_MS } from "../src/lib/chatLimits.ts";
+  CHAT_MAX_REQUEST_BYTES, CHAT_PROVIDER_TIMEOUT_MS, CHAT_RATE_WINDOWS } from "../src/lib/chatLimits.ts";
+import { createRateLimiter, visitorIp } from "../src/lib/rateLimit.ts";
 
 type ChatEnvironment = Record<string, string | undefined>;
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+const limitVisitor = createRateLimiter(CHAT_RATE_WINDOWS);
 
 function waitForRetry(ms: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -142,6 +145,14 @@ export async function fetchChat(request: Request, env: ChatEnvironment = process
   // compatible service in Vercel without a code change.
   const config = resolveChatProvider(env);
   if ("error" in config) return json({ error: config.error }, 503);
+  // Count only valid requests that are about to spend provider credit.
+  const ip = visitorIp(request);
+  const wait = ip ? limitVisitor(ip) : 0;
+  if (wait) {
+    const limited = json({ error: "Too many questions. Please try again later.", code: "VISITOR_RATE_LIMITED", retryAfter: wait }, 429);
+    limited.headers.set("Retry-After", String(wait));
+    return limited;
+  }
   const provider = { name: config.url.host, url: config.url.toString(), key: config.key, model: config.model };
   const deadline = Date.now() + CHAT_PROVIDER_TIMEOUT_MS;
   const controller = new AbortController();

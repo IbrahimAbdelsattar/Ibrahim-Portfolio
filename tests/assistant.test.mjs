@@ -47,7 +47,7 @@ test('retrieval covers the actual catalog, Arabic aliases and follow-up question
   assert.doesNotMatch(getAssistantResponse('SupplyMind'), /25%/);
   const context = JSON.parse(buildAssistantContext('OpenClaw'));
   assert.equal(context.repositoryDirectory.length, 67);
-  assert.equal(context.repositoryCounts.forks, 9);
+  assert.equal(context.repositoryCounts.forks, 10);
   assert.equal(context.relevantProjects[0].sourceKind, 'fork');
   assert.match(getAssistantResponse('OpenClaw'), /upstream authors/);
   for (const project of JSON.parse(buildAssistantContext('private projects')).relevantProjects)
