@@ -19,4 +19,3 @@ __pycache__/
 *.zip
 *.rar
 start.bat
-agent_server.py
