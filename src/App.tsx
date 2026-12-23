@@ -4,7 +4,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { Fragment, lazy, Suspense, useLayoutEffect } from "react";
+import { Fragment, Suspense, useLayoutEffect } from "react";
+import { lazyWithReload } from "./lib/chunkReload";
 import { MotionConfig, motion } from "framer-motion";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
@@ -12,12 +13,12 @@ import { LocaleProvider, useLocale } from "./i18n/LocaleProvider";
 import { ARABIC_PREFIX, localizePath } from "./i18n/locale";
 import { stripIsolates } from "./i18n/bidi";
 
-const About = lazy(() => import("./pages/About"));
-const Projects = lazy(() => import("./pages/Projects"));
-const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
-const Certifications = lazy(() => import("./pages/Certifications"));
-const Contact = lazy(() => import("./pages/Contact"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+const About = lazyWithReload(() => import("./pages/About"));
+const Projects = lazyWithReload(() => import("./pages/Projects"));
+const ProjectDetail = lazyWithReload(() => import("./pages/ProjectDetail"));
+const Certifications = lazyWithReload(() => import("./pages/Certifications"));
+const Contact = lazyWithReload(() => import("./pages/Contact"));
+const NotFound = lazyWithReload(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
