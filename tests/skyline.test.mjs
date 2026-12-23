@@ -41,6 +41,13 @@ test('serves every variant as a script-free SVG', async () => {
   }
 });
 
+test('motion=off serves a still', async () => {
+  const fetcher = async () => new Response(page(year(i => i % 9)));
+  const svg = async query => (await fetchSkyline(request(query), fetcher)).text();
+  assert.match(await svg('?motion=off'), /[^{]\*\{animation:none!important\}/);
+  assert.match(await svg(''), /reduced-motion:reduce\)\{\*\{animation:none/);
+});
+
 test('renders a year with no activity', () => {
   for (const render of [renderYear, renderDays]) assert.doesNotMatch(render(year(() => 0)), /NaN|undefined|Infinity/);
 });

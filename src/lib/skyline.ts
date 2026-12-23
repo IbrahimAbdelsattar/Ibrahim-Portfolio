@@ -5,7 +5,7 @@
 import { GLYPHS } from "./skylineGlyphs.ts";
 
 export interface Day { date: string; count: number }
-export interface SkylineOptions { theme?: "dark" | "light"; mobile?: boolean; now?: Date }
+export interface SkylineOptions { theme?: "dark" | "light"; mobile?: boolean; still?: boolean; now?: Date }
 
 const PALETTES = {
   dark: { bg0: "#091B31", bg1: "#0F2A4B", line: "#244873", ink: "#E7F0FA", body: "#A9C4E0", mute: "#7BA4D0",
@@ -88,11 +88,12 @@ function beacon(p: Palette, x: number, y: number, h: number, size: number) {
 }
 const BEACON_CSS = "@keyframes ring{0%{transform:scale(.5);opacity:1}100%{transform:scale(3);opacity:0}}@keyframes tip{50%{opacity:.35}}"
   + ".ring{animation:ring 2.8s ease-out infinite}.late{animation-delay:1.4s}.tip{animation:tip 1.4s ease-in-out infinite}";
-const STILL_CSS = "@media(prefers-reduced-motion:reduce){*{animation:none!important}.ring{opacity:.5}}";
+// Browsers do not pass the reduced-motion setting into <img>, so the README asks for a still by URL.
+const STILL_CSS = "*{animation:none!important}.ring{opacity:.5}";
 
-function frame(w: number, h: number, p: Palette, type: Type, title: string, desc: string, css: string, body: string, defs = "") {
+function frame(w: number, h: number, p: Palette, type: Type, title: string, desc: string, css: string, body: string, defs: string, still: boolean) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="a b"><title id="a">${title}</title><desc id="b">${desc}</desc>`
-    + `<style>${fills(p)}${css}${BEACON_CSS}${STILL_CSS}</style><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${p.bg0}"/><stop offset="1" stop-color="${p.bg1}"/></linearGradient>`
+    + `<style>${fills(p)}${css}${BEACON_CSS}${still ? STILL_CSS : `@media(prefers-reduced-motion:reduce){${STILL_CSS}}`}</style><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${p.bg0}"/><stop offset="1" stop-color="${p.bg1}"/></linearGradient>`
     + `<linearGradient id="fade" x2="0" y2="1"><stop offset=".72" stop-color="${p.bg0}"/><stop offset="1" stop-color="${p.bg0}" stop-opacity="0"/></linearGradient>`
     + `<clipPath id="clip"><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="15"/></clipPath>${defs}${type.defs()}</defs>`
     + `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="16" fill="url(#bg)" stroke="${p.line}"/>${body}</svg>`;
@@ -113,7 +114,7 @@ function levels(days: Day[]) {
 }
 
 /** The whole year: the camera follows the build week by week, then pulls back to show today. */
-export function renderYear(days: Day[], { theme = "dark", mobile = false, now = new Date() }: SkylineOptions = {}) {
+export function renderYear(days: Day[], { theme = "dark", mobile = false, still = false, now = new Date() }: SkylineOptions = {}) {
   const p = PALETTES[theme], type = new Type(), sum = summarize(days), scale = levels(days);
   const T = 20, SWEEP = 9;
   const [W, H, step, zoom, focus] = mobile ? [400, 440, 11.6, 1.3, [200, 312]] : [880, 470, 14.4, 1.5, [450, 345]];
@@ -174,11 +175,11 @@ export function renderYear(days: Day[], { theme = "dark", mobile = false, now = 
     + `${labels}${marker}</g><rect x="1" y="1" width="${W - 2}" height="${mobile ? 172 : 140}" fill="url(#fade)"/></g>`;
   return frame(W, H, p, type, "Contributions in the last year",
     `${sum.total.toLocaleString("en-US")} contributions in the last year. ${sum.today} today, current streak ${sum.streak} ${plural(sum.streak, "day")}, longest streak ${sum.longest}.`,
-    css, scene + head + foot, `<path id="top" d="${block.top}"/>`);
+    css, scene + head + foot, `<path id="top" d="${block.top}"/>`, still);
 }
 
 /** The last two weeks, one block per day, ending on today. */
-export function renderDays(days: Day[], { theme = "dark", mobile = false, now = new Date() }: SkylineOptions = {}) {
+export function renderDays(days: Day[], { theme = "dark", mobile = false, still = false, now = new Date() }: SkylineOptions = {}) {
   const p = PALETTES[theme], type = new Type(), sum = summarize(days), scale = levels(days);
   const shown = days.slice(mobile ? -9 : -14);
   const [W, H, gap, x0, base] = mobile ? [400, 308, 39.5, 48, 236] : [880, 204, 41, 312, 160];
@@ -210,5 +211,5 @@ export function renderDays(days: Day[], { theme = "dark", mobile = false, now = 
     + `<circle class="tip" cx="${nx + 5}" cy="${H - 24}" r="4" fill="${p.sig}"/>` + type.text(400, updated(now).replace("Live, updated ", "Live, "), 11.5, nx + 16, H - 20, p.mute);
   return frame(W, H, p, type, "The last two weeks",
     `${sum.today} ${plural(sum.today, "contribution")} today, ${sum.week} in the last 7 days, current streak ${sum.streak} ${plural(sum.streak, "day")}.`,
-    css, body + head, `<path id="top" d="${block.top}"/>`);
+    css, body + head, `<path id="top" d="${block.top}"/>`, still);
 }

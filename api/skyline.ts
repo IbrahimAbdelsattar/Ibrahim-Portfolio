@@ -49,7 +49,7 @@ export async function loadDays(fetcher: typeof fetch = fetch): Promise<{ days: D
 export async function fetchSkyline(request: Request, fetcher: typeof fetch = fetch): Promise<Response> {
   if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
   const query = new URL(request.url).searchParams;
-  const options = { theme: query.get("theme") === "light" ? "light" as const : "dark" as const, mobile: query.get("size") === "mobile" };
+  const options = { theme: query.get("theme") === "light" ? "light" as const : "dark" as const, mobile: query.get("size") === "mobile", still: query.get("motion") === "off" };
   try {
     const { days, source } = await loadDays(fetcher);
     return new Response((query.get("view") === "days" ? renderDays : renderYear)(days, options), { headers: {
