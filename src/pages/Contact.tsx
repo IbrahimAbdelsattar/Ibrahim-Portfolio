@@ -19,33 +19,18 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // ----------------------------------------------------------------------
-  // 🟢 STEP 1: Replace these with your Google Form details
-  // ----------------------------------------------------------------------
-  const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdxhyEHNGsVK5Czr7yWt4QvY6eBjAWR9Y02JM13l3T7vnbLTw/formResponse";
-
-  const FORM_ENTRY_IDS = {
-    name: "entry.1884265043",    // Name field
-    email: "entry.1212348438",   // Email field
-    message: "entry.813454657",  // Message field
-  };
-  // ----------------------------------------------------------------------
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     try {
-      const formBody = new FormData();
-      formBody.append(FORM_ENTRY_IDS.name, formData.name);
-      formBody.append(FORM_ENTRY_IDS.email, formData.email);
-      formBody.append(FORM_ENTRY_IDS.message, formData.message);
-
-      await fetch(GOOGLE_FORM_URL, {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        mode: "no-cors",
-        body: formBody,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
       });
+      // Keep what the visitor typed unless the message was really delivered.
+      if (!response.ok) throw new Error(`Contact request failed with ${response.status}`);
 
       toast({
         title: t.successTitle,
@@ -81,7 +66,7 @@ const Contact = () => {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      value: "linkedin.com/in/ibrahim",
+      value: "linkedin.com/in/ibrahim-abdelsattar",
       href: "https://www.linkedin.com/in/ibrahim-abdelsattar/",
     }
   ];
@@ -123,6 +108,7 @@ const Contact = () => {
                       </label>
                       <Input
                         id="name"
+                        maxLength={200}
                         type="text"
                         placeholder={t.namePlaceholder}
                         value={formData.name}
@@ -137,6 +123,7 @@ const Contact = () => {
                       </label>
                       <Input
                         id="email"
+                        maxLength={320}
                         type="email"
                         dir="ltr"
                         placeholder={t.emailPlaceholder}
@@ -152,6 +139,7 @@ const Contact = () => {
                       </label>
                       <Textarea
                         id="message"
+                        maxLength={5000}
                         placeholder={t.messagePlaceholder}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}

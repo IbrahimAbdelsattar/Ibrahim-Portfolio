@@ -26,6 +26,7 @@ A React portfolio presenting AI and data science projects, professional backgrou
 | [src/data/profile.ts](src/data/profile.ts) | Shared public employment, education, contact details, and skills. |
 | [src/data/ibrahimKnowledge.ts](src/data/ibrahimKnowledge.ts) | Grounding, repository retrieval, and bilingual local answers. |
 | [api/chat.ts](api/chat.ts) | Same-origin Vercel conversational endpoint. |
+| [api/contact.ts](api/contact.ts) | Delivers the contact form to Google Forms and reports real failures. |
 | [package.json](package.json) | Frontend scripts and dependencies. |
 
 ## Requirements and current limitations
@@ -123,6 +124,6 @@ All three must be set, or the API answers 503 without calling a provider. `VITE_
 
 Use `npm run check:chat` to verify live responses against `.env.vercel.local`; automated tests use controlled provider responses and do not prove that a real key works.
 
-`GET /api/chat` reports readiness; `POST /api/chat` accepts up to 10,000 characters and twelve conversation turns. Replies are not cached or persisted. There is no application request-count quota; the configured provider still enforces its own limits. Requests retain size validation, replies allow up to 4,096 output tokens, and the provider timeout is 120 seconds (the function allows 150 seconds).
+`GET /api/chat` reports readiness; `POST /api/chat` accepts up to 10,000 characters and twelve conversation turns. Replies are not cached or persisted. Each visitor may ask 60 questions per 10 minutes and 200 per day (`CHAT_RATE_WINDOWS` in `src/lib/chatLimits.ts`). The counters live in the memory of each function instance, so also set a spending limit at the provider. Requests retain size validation, replies allow up to 4,096 output tokens, and the provider timeout is 120 seconds (the function allows 150 seconds).
 
 Streaming text is forwarded as it arrives, then presented with a short adaptive animation buffer to smooth network bursts. The chat follows new text only while the reader is near the bottom; scrolling up preserves their reading position. Reduced-motion users receive text directly.
